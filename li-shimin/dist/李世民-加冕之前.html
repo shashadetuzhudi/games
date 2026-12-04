@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李世民：加冕之前</title>
+<style>
+/* ============================================================
+   李世民：加冕之前 · V1
+   墨底 · 朱砂 · 旧金
+   ============================================================ */
+
+:root{
+  --bg:#0b0c0e;
+  --bg2:#101216;
+  --panel:#14171b;
+  --panel2:#191d22;
+  --line:#272c33;
+  --line2:#1d2127;
+  --ink:#e8e2d6;
+  --ink2:#c2b9a8;
+  --muted:#7e7568;
+  --gold:#c2a05a;
+  --gold2:#e0c98d;
+  --gold3:#6d5a34;
+  --red:#a8443a;
+  --red2:#cf6a5c;
+  --red3:#4a201c;
+  --green:#7f9c81;
+  --blue:#8ea6c8;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",Georgia,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1000px 640px at 50% -18%,rgba(194,160,90,.07),transparent 62%),
+    radial-gradient(700px 500px at 88% 108%,rgba(168,68,58,.06),transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+#app{min-height:100vh}
+.screen{display:none}
+.screen.is-active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .screen.is-active{animation:none}
+  .page.in{animation:none}
+  *{scroll-behavior:auto!important}
+}
+
+/* ---------------- 首页 ---------------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:64px 24px 48px;
+}
+.seal{
+  width:54px;height:54px;display:grid;place-items:center;margin-bottom:34px;
+  border:1px solid var(--red);color:var(--red2);
+  font-family:var(--serif);font-size:24px;letter-spacing:0;
+  background:rgba(168,68,58,.06);
+  box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgba(168,68,58,.35);
+}
+.hero-title{
+  margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(44px,7.4vw,72px);letter-spacing:.2em;text-indent:.2em;line-height:1.15;
+}
+.hero-sub{
+  margin:16px 0 0;font-family:var(--serif);color:var(--ink2);
+  font-size:clamp(17px,2.3vw,22px);letter-spacing:.52em;text-indent:.52em;
+}
+.hero-rule{width:96px;height:1px;margin:40px 0 30px;background:linear-gradient(90deg,transparent,var(--gold3),transparent)}
+.hero-pitch{
+  margin:0 0 40px;font-family:var(--serif);font-size:16px;line-height:2.2;color:var(--ink2);
+}
+.hero-pitch b{color:var(--red2);font-weight:400}
+.hero-meta{
+  margin:0 0 40px;font-size:11.5px;letter-spacing:.22em;color:var(--muted);
+}
+.hero-actions{display:flex;flex-direction:column;gap:12px;width:100%;max-width:330px}
+.hero-row{display:flex;gap:12px}
+.hero-row .btn{flex:1}
+
+.btn{
+  appearance:none;font-family:var(--sans);font-size:13.5px;letter-spacing:.14em;
+  padding:13px 22px;border-radius:2px;border:1px solid var(--line);
+  background:transparent;color:var(--ink2);cursor:pointer;transition:.18s;width:100%;
+}
+.btn:hover{border-color:var(--gold3);color:var(--gold2);background:rgba(194,160,90,.06)}
+.btn.primary{border-color:var(--gold3);color:var(--gold2);background:rgba(194,160,90,.09);letter-spacing:.2em}
+.btn.primary:hover{background:rgba(194,160,90,.16);border-color:var(--gold)}
+.btn[hidden]{display:none}
+.hero-foot{margin:42px 0 0;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+
+/* ---------------- 顶栏 ---------------- */
+.readbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;
+  padding:13px 24px;background:rgba(11,12,14,.9);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line2);
+}
+.link{
+  appearance:none;background:none;border:none;color:var(--muted);
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.12em;cursor:pointer;padding:4px 0;transition:.16s;
+}
+.link:hover{color:var(--gold2)}
+.readbar-mid{flex:1;display:flex;align-items:center;gap:14px;justify-content:center;min-width:0}
+.readbar-mid>span{
+  font-family:var(--serif);font-size:12.5px;letter-spacing:.26em;color:var(--ink2);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.pbar{width:min(200px,24vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden;flex:0 0 auto}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold));transition:width .5s ease}
+
+/* ---------------- 属性条 ---------------- */
+.stats{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;
+  padding:0 24px;background:rgba(11,12,14,.72);border-bottom:1px solid var(--line2);
+  max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease;
+}
+.stats.open{max-height:120px;padding:12px 24px 14px}
+.stat{min-width:0}
+.stat-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:5px}
+.stat-name{font-family:var(--serif);font-size:11.5px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.stat-val{font-family:var(--serif);font-size:11.5px;color:var(--ink2);opacity:.75}
+.stat-bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.stat-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .45s ease,background .3s}
+.stat.danger .stat-bar i{background:var(--red2)}
+.stat.danger .stat-name{color:var(--red2)}
+.stat.up .stat-val{color:var(--green)}
+.stat.down .stat-val{color:var(--red2)}
+
+/* ---------------- 舞台 ---------------- */
+.stage{
+  min-height:calc(100vh - 56px);display:flex;justify-content:center;
+  padding:8vh 28px 132px;cursor:pointer;
+}
+.stage.static{cursor:default}
+.page{width:100%;max-width:660px}
+.page.in{animation:rise .32s ease}
+
+.para{
+  margin:0 0 1.55em;font-family:var(--serif);font-size:18.5px;line-height:2.05;
+  color:var(--ink);letter-spacing:.012em;text-align:justify;
+}
+.para.lead{color:var(--gold2)}
+.para.lead::first-letter{
+  float:left;font-size:52px;line-height:1;padding:.06em .12em 0 0;color:var(--red2);
+  font-family:var(--serif);
+}
+@media (max-width:520px){
+  .para{font-size:17.5px}
+}
+
+/* 章节页 */
+.chapter{text-align:center;padding-top:4vh}
+.ch-no{font-size:11.5px;letter-spacing:.4em;color:var(--muted);margin-bottom:26px}
+.ch-title{
+  margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.4vw,54px);
+  letter-spacing:.24em;text-indent:.24em;line-height:1.3;
+}
+.ch-meta{margin-top:20px;font-size:12px;letter-spacing:.24em;color:var(--muted)}
+.ch-rule{width:1px;height:56px;margin:34px auto;background:linear-gradient(180deg,var(--gold3),transparent)}
+.ch-epigraph{
+  max-width:440px;margin:0 auto;font-family:var(--serif);font-size:15.5px;line-height:2.1;
+  color:var(--ink2);letter-spacing:.04em;
+}
+.ch-num-ghost{
+  font-family:var(--serif);font-size:clamp(120px,26vw,220px);line-height:.8;
+  color:rgba(194,160,90,.05);margin-bottom:-.28em;user-select:none;
+}
+
+/* 抉择页 */
+.prompt{
+  margin:6vh 0 34px;font-family:var(--serif);font-size:21px;line-height:1.95;
+  color:var(--gold2);letter-spacing:.03em;text-align:center;
+}
+.choices{display:flex;flex-direction:column;gap:12px}
+.choice{
+  appearance:none;display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;
+  padding:17px 20px;border:1px solid var(--line);border-radius:2px;
+  background:rgba(255,255,255,.012);color:var(--ink);
+  font-family:var(--serif);font-size:16.5px;line-height:1.8;cursor:pointer;
+  transition:.16s;
+}
+.choice:hover{border-color:var(--gold3);background:rgba(194,160,90,.05);transform:translateX(2px)}
+.choice-key{
+  flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;margin-top:3px;
+  border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-family:var(--serif);
+  transition:.16s;
+}
+.choice:hover .choice-key{border-color:var(--gold3);color:var(--gold2)}
+
+/* 决策层级：标在节点上，整页统一，不再逐个选项染色 */
+.tier{
+  text-align:center;font-family:var(--serif);font-size:11px;
+  letter-spacing:.44em;text-indent:.44em;color:var(--muted);
+  margin-bottom:14px;
+}
+.tier::before,.tier::after{content:"·";margin:0 .9em;opacity:.55}
+.tier-pivot{color:var(--gold2)}
+.tier-fate{color:var(--red2)}
+
+/* 结果页 */
+.deltas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2vh 0 30px}
+.delta{
+  font-size:11.5px;letter-spacing:.14em;padding:4px 11px;border-radius:2px;
+  border:1px solid var(--line);color:var(--ink2);
+}
+.delta.up{border-color:rgba(127,156,129,.45);color:var(--green)}
+.delta.down{border-color:rgba(168,68,58,.45);color:var(--red2)}
+.brief{
+  margin:5vh auto 0;padding-top:22px;border-top:1px solid var(--line2);
+  max-width:520px;text-align:center;font-family:var(--serif);font-size:14.5px;
+  line-height:2;color:var(--muted);letter-spacing:.03em;
+}
+
+/* 继续箭头 */
+.hint{
+  position:fixed;left:50%;bottom:30px;transform:translateX(-50%);
+  color:var(--gold3);cursor:pointer;transition:color .2s;animation:bob 2.4s ease-in-out infinite;
+}
+.hint:hover{color:var(--gold)}
+.hint.hidden{display:none}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+/* ---------------- 结局页 ---------------- */
+.end-wrap{max-width:660px;margin:0 auto;padding:9vh 28px 90px;text-align:center}
+.end-rank{
+  display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:24px;
+  border:1px solid var(--gold3);color:var(--gold2);font-family:var(--serif);font-size:20px;
+  background:rgba(194,160,90,.05);
+}
+.end-rank.rank-S{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 24px rgba(194,160,90,.12)}
+.end-rank.rank-D{border-color:rgba(168,68,58,.6);color:var(--red2);background:rgba(168,68,58,.05)}
+.end-kind{font-size:11px;letter-spacing:.34em;color:var(--muted);margin-bottom:14px}
+.end-title{
+  margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.6vw,46px);
+  letter-spacing:.16em;text-indent:.16em;
+}
+.end-rule{width:56px;height:1px;margin:30px auto;background:linear-gradient(90deg,transparent,var(--gold3),transparent)}
+.end-text{text-align:left}
+.end-text .para{font-size:17px;line-height:2.05;color:var(--ink2)}
+.end-epitaph{
+  margin:38px auto 0;max-width:520px;font-family:var(--serif);font-size:15px;
+  line-height:2.1;color:var(--muted);letter-spacing:.05em;
+}
+.end-panel{
+  margin:52px auto 0;padding:26px 24px;border:1px solid var(--line2);text-align:left;
+  background:rgba(255,255,255,.012);
+}
+.end-panel h3{
+  margin:0 0 20px;font-family:var(--serif);font-size:12.5px;font-weight:400;
+  letter-spacing:.3em;color:var(--muted);
+}
+.final-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 20px}
+.fs{display:flex;flex-direction:column;gap:6px}
+.fs-top{display:flex;justify-content:space-between;align-items:baseline}
+.fs-name{font-family:var(--serif);font-size:12px;color:var(--muted);letter-spacing:.1em}
+.fs-val{font-family:var(--serif);font-size:13px;color:var(--ink2)}
+.fs-bar{height:2px;background:var(--line);overflow:hidden}
+.fs-bar i{display:block;height:100%;background:var(--gold)}
+.fs.danger .fs-bar i{background:var(--red2)}
+.fs.danger .fs-name{color:var(--red2)}
+.pivots{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.pivot{font-family:var(--serif);font-size:14px;line-height:1.9;color:var(--ink2)}
+.pivot b{color:var(--gold2);font-weight:400}
+.pivot span{display:block;color:var(--muted);font-size:12.5px;letter-spacing:.04em}
+.end-actions{display:flex;flex-direction:column;gap:11px;max-width:320px;margin:44px auto 0}
+
+/* ---------------- 结局图鉴 ---------------- */
+.gal-wrap{max-width:940px;margin:0 auto;padding:7vh 24px 90px}
+.gal-head{text-align:center;margin-bottom:46px}
+.gal-head h1{
+  margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:.2em;text-indent:.2em;
+}
+.gal-head p{margin:0;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.card{
+  text-align:left;padding:20px;border:1px solid var(--line2);background:rgba(255,255,255,.012);
+  display:flex;gap:14px;align-items:flex-start;min-height:104px;
+}
+.card.locked{opacity:.5}
+.card-rank{
+  flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--muted);font-family:var(--serif);font-size:13px;
+}
+.card.rank-S{border-color:rgba(194,160,90,.35)}
+.card.rank-S .card-rank{border-color:var(--gold3);color:var(--gold2)}
+.card-body{min-width:0}
+.card-title{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:6px;letter-spacing:.06em}
+.card-desc{font-size:12px;line-height:1.75;color:var(--muted)}
+
+/* ---------------- 状态抽屉 ---------------- */
+.drawer{
+  position:fixed;right:0;top:0;bottom:0;width:min(320px,86vw);z-index:60;
+  background:var(--panel);border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .28s ease;padding:26px 22px;overflow-y:auto;
+}
+.drawer.open{transform:none}
+.drawer-mask{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;opacity:0;pointer-events:none;transition:.25s;
+}
+.drawer-mask.open{opacity:1;pointer-events:auto}
+.drawer h2{
+  margin:0 0 22px;font-family:var(--serif);font-size:13px;font-weight:400;
+  letter-spacing:.3em;color:var(--muted);
+}
+.d-stat{margin-bottom:16px}
+.d-stat .stat-top{margin-bottom:6px}
+.d-flags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.d-flag{font-size:11px;letter-spacing:.1em;color:var(--gold2);border:1px solid var(--gold3);padding:3px 9px;border-radius:2px}
+.d-empty{font-size:12px;color:var(--muted);letter-spacing:.08em}
+
+/* ---------------- 触摸设备 ---------------- */
+/* 移动端浏览器会在点击后保留 :hover，看起来像按钮卡住了 */
+@media (hover:none){
+  .choice:hover{border-color:var(--line);background:rgba(255,255,255,.012);transform:none}
+  .choice:hover .choice-key{border-color:var(--line);color:var(--muted)}
+  .btn:hover{border-color:var(--line);color:var(--ink2);background:transparent}
+  .btn.primary:hover{background:rgba(194,160,90,.09);border-color:var(--gold3)}
+  .link:hover{color:var(--muted)}
+}
+@media (max-width:720px){
+/* ============================================================
+   手机布局
+   通用构建里包在 @media (max-width:720px) 中；
+   手机版构建里直接生效。
+   规则里不要再嵌 @media，避免嵌套条件规则。
+   ============================================================ */
+
+/* ---------- 视口与触摸 ---------- */
+body{
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+.stage,.choice,.btn,.link,.hint{touch-action:manipulation}
+.hero{min-height:100vh;min-height:100dvh}
+.stage{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px)}
+
+/* ---------- 顶栏 ---------- */
+.readbar{
+  padding:8px 12px;
+  padding-top:calc(8px + env(safe-area-inset-top));
+  gap:6px;
+}
+.link{
+  font-size:13px;padding:11px 6px;min-height:44px;
+  display:inline-flex;align-items:center;
+}
+.readbar-mid{gap:9px}
+.readbar-mid>span{font-size:11.5px;letter-spacing:.16em}
+.pbar{width:84px}
+
+/* ---------- 属性条：横向一行，可滑动 ---------- */
+.stats{
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:86px;
+  gap:10px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:9px 14px;
+  max-height:none;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.stats::-webkit-scrollbar{display:none}
+.stats.open{max-height:none;padding:9px 14px}
+.stat-name{font-size:10.5px}
+.stat-val{font-size:10.5px}
+.stat-bar{height:2px}
+
+/* ---------- 阅读区 ---------- */
+.stage{padding:5vh 18px calc(92px + env(safe-area-inset-bottom))}
+.para{font-size:17px;line-height:1.98;margin-bottom:1.4em}
+.para.lead::first-letter{font-size:44px;padding:.04em .1em 0 0}
+
+/* ---------- 章节页 ---------- */
+.chapter{padding-top:2vh}
+.ch-num-ghost{font-size:112px}
+.ch-no{font-size:11px;margin-bottom:18px}
+.ch-title{font-size:36px;letter-spacing:.18em;text-indent:.18em}
+.ch-meta{font-size:11px;letter-spacing:.18em}
+.ch-rule{height:38px;margin:24px auto}
+.ch-epigraph{font-size:14.5px;line-height:2}
+
+/* ---------- 抉择页 ---------- */
+.prompt{font-size:19px;line-height:1.9;margin:3.5vh 0 24px}
+.tier{margin-bottom:10px}
+.choices{gap:10px}
+.choice{
+  font-size:16.5px;padding:15px 14px;min-height:56px;gap:11px;
+  -webkit-user-select:none;user-select:none;
+}
+.choice-key{width:28px;height:28px;font-size:13px;margin-top:2px}
+.deltas{margin:1vh 0 22px;gap:6px}
+.delta{font-size:11px;padding:3px 9px}
+.brief{font-size:14px;margin-top:4vh}
+
+/* ---------- 继续箭头：避让 home indicator ---------- */
+.hint{bottom:calc(16px + env(safe-area-inset-bottom))}
+
+/* ---------- 结局 ---------- */
+.end-wrap{padding:6vh 20px calc(64px + env(safe-area-inset-bottom))}
+.end-rank{width:42px;height:42px;font-size:18px}
+.end-title{font-size:33px}
+.end-text .para{font-size:16.5px;line-height:1.98}
+.end-epitaph{font-size:14.5px}
+.end-panel{padding:20px 16px;margin-top:36px}
+.final-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.end-actions{max-width:none;margin-top:34px}
+
+/* ---------- 图鉴 ---------- */
+.gal-wrap{padding:5vh 16px calc(60px + env(safe-area-inset-bottom))}
+.gal-head{margin-bottom:30px}
+.gal-head h1{font-size:28px}
+.gal-grid{grid-template-columns:1fr;gap:10px}
+.card{padding:16px;min-height:0}
+
+/* ---------- 抽屉：小屏全宽 ---------- */
+.drawer{
+  width:100%;max-width:420px;
+  padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
+  overscroll-behavior:contain;
+}
+
+/* ---------- 首页 ---------- */
+.hero{padding:52px 22px 40px}
+.seal{width:48px;height:48px;font-size:21px;margin-bottom:26px}
+.hero-title{font-size:46px}
+.hero-sub{font-size:17px;letter-spacing:.4em;text-indent:.4em;margin-top:12px}
+.hero-rule{margin:32px 0 24px}
+.hero-pitch{font-size:15px;line-height:2.05;margin-bottom:32px}
+.hero-meta{font-size:11px;margin-bottom:32px}
+.hero-actions{width:100%;max-width:none;gap:10px}
+.btn{min-height:50px;font-size:14px;padding:14px 18px}
+.hero-foot{font-size:10.5px;margin-top:32px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="screen is-active" id="screen-home">
+    <div class="hero">
+      <div class="seal">唐</div>
+      <h1 class="hero-title">李世民</h1>
+      <p class="hero-sub">加冕之前</p>
+      <div class="hero-rule"></div>
+      <p class="hero-pitch">
+        598 年，他生在武功，是次子。<br>
+        没有兵，没有名分，上面还有一个太子。<br>
+        <b>二十八年之后，他坐在那把椅子上。</b>
+      </p>
+      <p class="hero-meta">六章 · 十六个抉择 · 十二种结局</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="btn-continue" hidden>继续上回</button>
+        <button class="btn primary" id="btn-start">开始</button>
+        <div class="hero-row">
+          <button class="btn" id="btn-gallery">结局图鉴</button>
+          <button class="btn" id="btn-rules">规则</button>
+        </div>
+      </div>
+      <p class="hero-foot" id="hero-foot"></p>
+    </div>
+  </section>
+
+  <!-- ==================== 阅读 ==================== -->
+  <section class="screen" id="screen-read">
+    <header class="readbar">
+      <button class="link" id="btn-home">← 退出</button>
+      <div class="readbar-mid">
+        <span id="chapter-label">第一章</span>
+        <div class="pbar"><i id="pbar-fill"></i></div>
+      </div>
+      <button class="link" id="btn-drawer">状态</button>
+    </header>
+    <div class="stats open" id="statbar"></div>
+    <main class="stage" id="stage">
+      <div class="page" id="page"></div>
+    </main>
+    <div class="hint" id="hint" title="继续">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 结局 ==================== -->
+  <section class="screen" id="screen-end">
+    <header class="readbar">
+      <button class="link" id="btn-home2">← 退出</button>
+      <div class="readbar-mid"><span>终局</span></div>
+      <button class="link" id="btn-gallery2">图鉴</button>
+    </header>
+    <div class="end-wrap" id="end-wrap"></div>
+  </section>
+
+  <!-- ==================== 图鉴 ==================== -->
+  <section class="screen" id="screen-gallery">
+    <header class="readbar">
+      <button class="link" id="btn-home3">← 退出</button>
+      <div class="readbar-mid"><span id="gal-counter">结局图鉴</span></div>
+      <button class="link" id="btn-gallery-back">返回</button>
+    </header>
+    <div class="gal-wrap">
+      <div class="gal-head">
+        <h1>结局图鉴</h1>
+        <p id="gal-sub"></p>
+      </div>
+      <div class="gal-grid" id="gal-grid"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="drawer-mask" id="drawer-mask"></div>
+<aside class="drawer" id="drawer">
+  <h2>当下</h2>
+  <div id="drawer-body"></div>
+</aside>
+<script>
+/* 故事数据。所有正文、选项、效果、结局都在这里。 */
+window.LSM_DATA = {
+  meta: {
+    title: "李世民：加冕之前",
+    subtitle: "六章 · 十六个抉择 · 十二种结局",
+    version: "1.0",
+    start: "N01",
+    chapterCount: 6,
+    notice: "历史推演，不是历史教科书。主干依史，分支为虚构。",
+    flagLabels: {
+      yuchi: "尉迟归心",
+      blood: "杀降",
+      douLive: "夏王未死",
+      jian: "纳谏之名",
+      tujue: "暗通突厥"
+    }
+  },
+
+  stats: {
+    prestige: { name: "威望", desc: "朝野眼里的分量", initial: 2 },
+    merit:    { name: "军功", desc: "战场上挣来的资本", initial: 0 },
+    heart:    { name: "人心", desc: "有多少人愿意为你死", initial: 3 },
+    wit:      { name: "谋略", desc: "看局、布局、识人", initial: 3 },
+    favor:    { name: "父宠", desc: "李渊对你的信任", initial: 4 },
+    rift:     { name: "嫌隙", desc: "与东宫的裂痕。越高，越近刀兵", initial: 1 }
+  },
+
+  chapters: [
+    { n: 1, title: "少年", year: "598 — 614", place: "武功 · 长安", epigraph: "他生下来的时候，这个家已经有太子了。" },
+    { n: 2, title: "雁门", year: "615", place: "河东 · 崞县", epigraph: "十六岁，他第一次看见十万人的阵。" },
+    { n: 3, title: "晋阳", year: "616 — 617", place: "太原 · 霍邑", epigraph: "父亲还在犹豫的时候，刀已经架在脖子上了。" },
+    { n: 4, title: "秦王", year: "618 — 621", place: "陇右 · 河东 · 洛阳", epigraph: "天下是他打下来的。打出天下的人，往往没有好下场。" },
+    { n: 5, title: "东宫", year: "621 — 626", place: "长安", epigraph: "同一个父亲，同一座城，两个人都在等对方先死。" },
+    { n: 6, title: "玄武门", year: "626 年 六月", place: "长安 · 太极宫", epigraph: "六月初四的早上，玄武门的门闩落下去，只响了一声。" }
+  ],
+
+  nodes: {
+
+    /* ============ 第一章 少年 ============ */
+
+    N01: {
+      id: "N01", chapter: 1, order: 1, title: "术士", place: "武功别馆",
+      beats: [
+        [
+          "开皇十八年冬天，你生在武功别馆。",
+          "接生的人说，这孩子的哭声很响。父亲李渊那天喝了酒，给次子取名世民——「济世安民」。这四个字太大，不像给一个刚出生的婴儿。",
+          "七岁那年，府里来了个游方术士。他端详了你一阵，才对你父亲说了一句话。",
+          "「此儿有天子相，必成大事。」"
+        ],
+        [
+          "父亲当天就把术士送走了，送得很客气，给了钱，还派两个家仆「护送」出城。",
+          "夜里，他把你叫进书房，关上门。",
+          "屋里只点了一支烛。他背对着你，手按在案上，问：「这话，你记住没有？」",
+          "你七岁。你知道这句话传出去，能抄掉这一家子。"
+        ],
+        [
+          "烛火跳了一下。父亲的影子在墙上拉得很长，一动不动。",
+          "他是唐国公，是隋室的姻亲，也是一个有四个儿子、一大家子人要养的人。",
+          "你听见自己心跳的声音。"
+        ]
+      ],
+      prompt: "你怎么答？",
+      choices: [
+        {
+          key: "甲", text: "「儿什么都没听见。爹说什么？」",
+          effects: { favor: 1, wit: 1 },
+          next: [{ to: "N02", outcome: [[
+            "父亲转过身来，目光在你脸上停了一会儿，才「嗯」了一声。",
+            "他把灯芯挑亮，说：「回去睡。出了这道门，你也没听过。」",
+            "你退出去，门在身后合上。走廊很黑。你听见他在屋里，轻轻叹了一口气。",
+            "这件事，从此在你家不存在了。"
+          ]], brief: "你选择了忘。这个家也就当它从没发生过。" }]
+        },
+        {
+          key: "乙", text: "「记住了。往后我要胜过大哥。」",
+          effects: { prestige: 1, rift: 1, favor: -1 },
+          next: [{ to: "N02", outcome: [[
+            "父亲转过身来，烛光把他的脸分成两半。",
+            "「胜过大哥。」他把这四个字念了一遍，「你才七岁。」",
+            "「儿知道。」",
+            "他盯着你，忽然把烛吹灭了。黑暗里他说：「回去。今晚的话，烂在肚子里。」",
+            "你摸着墙走出去。那天夜里你第一次知道，说真话是要付钱的。"
+          ]], brief: "你把心思说了出来。父亲记住了这句话，大哥将来也会记住。" }]
+        },
+        {
+          key: "丙", text: "「这话要是传出去，会害了全家。」",
+          effects: { wit: 1, favor: 1 },
+          next: [{ to: "N02", outcome: [[
+            "父亲的手停在案上。他回头看你，眼神变了——不是看儿子，是看一个能说话的人。",
+            "「谁教你的？」",
+            "「没人教。」",
+            "「那你怕什么？」",
+            "「怕爹出事。」",
+            "他很久没说话，最后说：「去睡吧。」",
+            "第二天，府里少了一个家仆。你没问去了哪里。"
+          ]], brief: "你把「我」换成了「全家」。父亲第一次把你当成一个能对话的人。" }]
+        },
+        {
+          key: "丁", text: "「术士看错了。爹才是这个家的天。」",
+          effects: { heart: 1, prestige: -1 },
+          next: [{ to: "N02", outcome: [[
+            "父亲笑了一声，笑得有点真。",
+            "「这话说得滑。」他把你拉起来，「不过滑得好。」",
+            "他给了你一块玉，让你回去。第二天你听说，那个术士在城外「病」了。",
+            "你握着那块玉，一晚上没睡好。"
+          ]], brief: "你让父亲笑了。这一夜你学到的是：话说得漂亮，比说得对活得久。" }]
+        }
+      ]
+    },
+
+    N02: {
+      id: "N02", chapter: 1, order: 2, title: "母丧", place: "长安",
+      beats: [
+        [
+          "大业九年，母亲窦氏病了。",
+          "她病了很久，久到府里的大夫换过三拨。父亲在外为官，哥哥李建成也在外头办事，家里的事落在你身上。",
+          "有一天，她让人扶着坐起来，叫所有人都出去，只留你一个。",
+          "「我这一生，看得最明白的一件事是：这个家不是靠血缘撑着的，是靠人撑着的。」她说得很慢，「你大哥是长子，将来承家业的是他。可这个家若要有分量，得靠你自己挣。」",
+          "她停下来，看着你：「别跟在你大哥后头，当影子。」"
+        ],
+        [
+          "屋里药味很重。窗外有蝉，叫得人心烦。",
+          "她伸出手，想握你的手，没握到。",
+          "「你听得懂吗？」"
+        ],
+        [
+          "三天后她走了。",
+          "父亲赶回来的时候，丧仪已经办完了。他在灵前站了很久，回头对你说：「你娘走得不安心。」",
+          "「娘很安心。」",
+          "「你怎知？」",
+          "「她临走前，把该说的都说了。」",
+          "父亲看了你一眼，到底没有问下去。"
+        ]
+      ],
+      prompt: "她盯着你，等你答。",
+      choices: [
+        {
+          key: "甲", text: "「听得懂。我不跟在谁后头。」",
+          effects: { prestige: 1, rift: 1, heart: 1 },
+          next: [{ to: "N03", outcome: [[
+            "她盯着你看了很久，屋里的灯烧得只剩一截。",
+            "末了，她没再说话，只把你握她的手翻过来，用手指在你手心里一下一下地按。",
+            "按了很久，才松开。"
+          ]], brief: "你把话说满了。这句话后来成了你的路，也成了你和你大哥之间的第一道缝。" }]
+        },
+        {
+          key: "乙", text: "「娘，这话不该说。大哥是长子。」",
+          effects: { favor: 1, heart: 1 },
+          next: [{ to: "N03", outcome: [[
+            "她笑了一下，笑得很轻：「你倒是懂规矩。」",
+            "「规矩是给外人看的。」她说，「家里人之间，讲的是谁站得住。」",
+            "她闭上眼睛，不再说话了。",
+            "你退到门口，回头看，她已经睡着了，或者不是。"
+          ]], brief: "你守住了规矩。父亲后来听人说起，点了点头。" }]
+        },
+        {
+          key: "丙", text: "「儿听不懂。儿只求娘活着。」",
+          effects: { heart: 2, prestige: -1 },
+          next: [{ to: "N03", outcome: [[
+            "她的眼睛一下就红了。",
+            "「傻孩子。」她把你的手拉过去，贴在脸上，「娘要是能活，就不说这些了。」",
+            "那天夜里她烧得厉害，说了些胡话，叫的都是你父亲的名字。",
+            "三天后她走了。你守在旁边，一直握着她的手。"
+          ]], brief: "你没有接住她的话，只接住了她的人。" }]
+        },
+        {
+          key: "丁", text: "不说话，只是握着她的手。",
+          effects: { wit: 1, heart: 1 },
+          next: [{ to: "N03", outcome: [[
+            "你握着她的手，不说话。",
+            "她等了一会儿，也没再问。母女父子之间，有些话问出口，就已经知道答案了。",
+            "后来她睡着了。你在床边坐到天亮。",
+            "那是你最后一次，和她单独待一整夜。"
+          ]], brief: "你什么都没许诺。她也就什么都没逼你。" }]
+        }
+      ]
+    },
+
+    /* ============ 第二章 雁门 ============ */
+
+    N03: {
+      id: "N03", chapter: 2, order: 3, title: "勤王", place: "河东",
+      beats: [
+        [
+          "大业十一年八月，突厥始毕可汗率数十万骑南下，把皇帝围在雁门。",
+          "雁门四十一城，破了三十九座。只剩雁门和崞县还在守。",
+          "檄文发到河东，募兵勤王。",
+          "父亲在衙署里坐了半宿，第二天召集家中子弟与部将。他没有问救不救，只问怎么救。"
+        ],
+        [
+          "李建成先开口：抽调本部精锐，稳守河东，等关中、河南各路兵马汇集，再做计较。",
+          "话说得四平八稳。几个部将点头。",
+          "父亲没点头。他手里转着一枚玉件，转得比平时慢，眼睛一直落在案上摊开的舆图上。",
+          "从雁门往南划，划到河东，又划回来。"
+        ],
+        [
+          "堂上安静下来。",
+          "父亲抬眼看你：「二郎，你怎么不说话？」"
+        ]
+      ],
+      prompt: "众人都看着你。",
+      choices: [
+        {
+          key: "甲", text: "「儿愿领本部骑从，先赴军前。」",
+          effects: { merit: 1, prestige: 1, favor: -1 },
+          next: [{ to: "N04", outcome: [[
+            "堂上有人轻笑了一声，很快收住。",
+            "父亲打量了你两眼：「你十七。」",
+            "「虚岁十八。」",
+            "他把玉件往案上一搁：「跟着云定兴去。带自家骑从三十人，编在前锋营。听他的号令，不许自作主张。」",
+            "你应下。退出去的时候，李建成在门口站着，替你把门帘掀开，什么也没说。"
+          ]], brief: "你争到了这趟差事。父亲给了你三十个人——刚好够你死，不够你赢。" }]
+        },
+        {
+          key: "乙", text: "「大哥说得稳。只是——稳到什么时候？」",
+          effects: { wit: 1, prestige: 1 },
+          next: [{ to: "N04", outcome: [[
+            "「突厥十万骑围在城下。各路勤王的兵，快的一个月，慢的三个月。」你说，「稳，是稳在河东。可这仗要是稳输了，河东往后就不姓李了。」",
+            "父亲那枚玉件停在手里，不转了。",
+            "「那你说怎么办。」",
+            "「儿去。带几十骑，不是去解围，是去让别人知道有援兵往雁门来。」"
+          ]], brief: "你没有正面顶撞大哥，只在他的「稳」字上开了一道口子。" }]
+        },
+        {
+          key: "丙", text: "「先遣斥候，摸清雁门城下有多少骑，再定进退。」",
+          effects: { wit: 1, favor: 1 },
+          next: [{ to: "N04", outcome: [[
+            "父亲点头：「这话是老成的话。」",
+            "他当场拨了二十骑给你，让你先走，探明虚实再报。",
+            "李建成在旁边补了一句：「二郎年轻，斥候的差事正合适。」",
+            "你听出来那话里的意思，也应下了。"
+          ]], brief: "你要的是信息，不是功劳。父亲喜欢这一点。" }]
+        },
+        {
+          key: "丁", text: "不表态，等父亲先定。",
+          effects: { favor: 1, prestige: -1 },
+          next: [{ to: "N04", outcome: [[
+            "你没说话。父亲看了你两眼，也没点你的名。",
+            "议到最后，他还是派了兵，也还是让你跟着去了——只是临走时补了一句：「去了多看，少说。」",
+            "这话是关照，也是敲打。"
+          ]], brief: "你把选择权交了回去。父亲给了你一个位置，但没给你主张。" }]
+        }
+      ]
+    },
+
+    N04: {
+      tier: "fate",
+      id: "N04", chapter: 2, order: 4, title: "崞县", place: "崞县道上",
+      beats: [
+        [
+          "前锋营在崞县扎下。云定兴召诸将议事，帐里争得厉害。",
+          "有人说该急进，趁突厥攻城疲惫；有人说该缓，等后面的大兵。",
+          "云定兴忽然点了你的名：「李家小郎，你说，怎么让别人知道援兵来了？」",
+          "「多张旗帜，夜则鸣鼓，白昼列阵于山。」你说，「不必真有多少兵。突厥以为大军已到，就会分兵回头。」",
+          "帐里静了一下。云定兴把手指在案上敲了三下：「就这么办。」"
+        ],
+        [
+          "三日后，崞县以南的山道上，旌旗多得像漫出来的水。",
+          "你带三十骑在最前面。夜里鼓声从东敲到西，从西敲回东，山谷里的回声乱撞。突厥的游骑远远看着，退了。",
+          "第五日，突厥分出一支骑，往南来探。双方在一条河谷里撞上。",
+          "前锋营被冲散。你的三十骑正在侧翼。身后是山，前面是突厥的骑，中间隔着一道浅水。"
+        ],
+        [
+          "河谷里全是人喊马嘶。前锋营的人被打成几段，有人往南跑，有人往山上爬。",
+          "你身后三十骑，没人说话，都在看你。"
+        ]
+      ],
+      prompt: "冲，还是不冲？",
+      choices: [
+        {
+          key: "甲", text: "冲上去，从侧后撞突厥的骑，替前锋营解围。",
+          effects: { merit: 2, heart: 1, prestige: 1 },
+          next: [
+            {
+              cond: { stat: "merit", op: ">=", value: 1 },
+              to: "N05",
+              outcome: [[
+                "你抽刀，三十骑跟着你冲进河谷。",
+                "突厥的骑没料到侧翼会来这一下，阵脚一乱。前锋营的残部趁势收拢，反身杀回来。",
+                "你亲手砍倒两个，肩上中了一箭，箭杆折在肉里，没拔。",
+                "天黑时突厥退了。清点人数，三十骑剩十九。前锋营活了三百多。",
+                "云定兴第二天在营中看见你，只说了一句：「你这条命，是自己挣回来的。」"
+              ]],
+              brief: "你赌赢了一次。但你自己也清楚：这一次赢，是因为你手里多少有点本钱。"
+            },
+            {
+              to: "E10",
+              outcome: [[
+                "你抽刀，三十骑跟着你冲进河谷。",
+                "三十骑撞进数万骑里，像一把石子撒进河里。",
+                "你砍倒了两个人，第三个人的枪从你肋下穿过去。你从马上掉下来的时候，还听见有人在喊你的名字，很远。",
+                "雁门的围后来解了。李家的二郎没有回来。"
+              ]]
+            }
+          ]
+        },
+        {
+          key: "乙", text: "不动，占住山口，等前锋营自己收拢。",
+          effects: { wit: 2, merit: 1, heart: -1 },
+          next: [{ to: "N05", outcome: [[
+            "你没动。三十骑占住山口，看着河谷里的人被杀、被抓、被追。",
+            "到日头偏西，突厥收兵北退。",
+            "前锋营清点人数，死了四十余，伤了近百。云定兴发令，赏了几个死战的，罚了几个先跑的。念到你时，他停了一下：",
+            "「李家小郎，占住山口，没有乱军。你守住了。可你若冲了，前锋营不至于死这些。」",
+            "「末将听令是前锋营，不是救前锋营。」",
+            "那天夜里，营里传开一句话：李家的小郎，心硬。"
+          ]], brief: "你保住了三十个人，丢下三百个人。军中从此知道你能算账。" }]
+        },
+        {
+          key: "丙", text: "往山上退，把旗子举高，继续做疑兵。",
+          effects: { wit: 1, prestige: 1 },
+          next: [{ to: "N05", outcome: [[
+            "你带三十骑往山上退，旗子举得比人还高。",
+            "突厥的骑追到山脚，看见山上旗子一片，没敢往上冲。",
+            "前锋营因此多跑出来一百多人。",
+            "战后云定兴问你：「你当时想的是什么？」",
+            "「想的是旗子比人值钱。」",
+            "他看了你一眼，没笑，也没骂。"
+          ]], brief: "你用一个假象，换了一百多条命。这个手法你后来还会用很多次。" }]
+        },
+        {
+          key: "丁", text: "派人回主力报信，自己留三十骑断后。",
+          effects: { heart: 1, merit: 1, prestige: 1 },
+          next: [{ to: "N05", outcome: [[
+            "你派两个人回主力报信，自己带剩下的人横在山口。",
+            "突厥的骑冲了两次，没冲开。第三次他们绕道走了。",
+            "天黑时云定兴的援兵到了。他下马，走到你面前，看了看你身后的三十骑，问：「还剩多少？」",
+            "「二十六个。」",
+            "他点点头：「够了。」"
+          ]], brief: "你没有抢功，也没有躲。断后这件事，军中记了很多年。" }]
+        }
+      ]
+    },
+
+    /* ============ 第三章 晋阳 ============ */
+
+    N05: {
+      id: "N05", chapter: 3, order: 5, title: "自晦", place: "太原",
+      beats: [
+        [
+          "大业十二年，父亲改任太原留守。",
+          "太原是要紧地方：北边是突厥，南边是河东，东边是太行，兵甲粮草都从这儿过。",
+          "朝廷派了两个副留守来——王威、高君雅。名义上是副手，实际上是眼睛。",
+          "上任不到半年，江都来了一道诏，问的是一件事：「唐国公李渊，与李氏族人往来何密？可具状以闻。」"
+        ],
+        [
+          "父亲把诏书压在案上，三天没提。",
+          "第四天夜里，他把你叫去。屋里还有一个人——晋阳令刘文静，四十来岁，眼睛很亮。",
+          "「江都那边，去年杀了一个人。李浑，申国公，一家三十二口。」父亲说，「杀他的由头，是方士说『李氏当为天子』。」",
+          "他停了停：「如今问到我头上。你说，怎么答。」"
+        ],
+        [
+          "刘文静没说话，只看着你。",
+          "窗外有更鼓，敲过三下。"
+        ]
+      ],
+      prompt: "这道诏，怎么回？",
+      choices: [
+        {
+          key: "甲", text: "「把家谱、往来、田产全都具上，让朝廷看个明白。」",
+          effects: { favor: 1, prestige: 1, wit: -1 },
+          next: [{ to: "N06", outcome: [[
+            "父亲照办了。奏表写了七天，厚厚一沓。",
+            "江都的回音过了两个月才到，四个字：知道了。",
+            "王威、高君雅从此对你家客气了些。可父亲知道，这不是信，是还没到时候。",
+            "「你把家底都摊给人家看了。」他后来对你说，「摊得越干净，人家越知道该从哪儿下刀。」"
+          ]], brief: "你选了最正的一条路。它没有错，只是把刀柄递了出去。" }]
+        },
+        {
+          key: "乙", text: "「不答。拖。江都自顾不暇，一道诏压不出什么。」",
+          effects: { wit: 1, rift: 1 },
+          next: [{ to: "N06", outcome: [[
+            "父亲没答。奏表一直压在案上，压到发黄。",
+            "江都催了两次，第二次的措辞已经不太好听了。",
+            "王威开始在城里走动，跟几个将领吃饭。你派人跟着，记下他去了谁家。",
+            "拖，是拖住了。可你也知道，拖到最后，总有一方要先动手。"
+          ]], brief: "你把时间换成了空间。代价是，对方也在用这段时间磨刀。" }]
+        },
+        {
+          key: "丙", text: "「让爹从此饮酒纳贿，不问兵事，做个不成器的人。」",
+          effects: { wit: 2, favor: 1, prestige: -1 },
+          next: [{ to: "N06", outcome: [[
+            "父亲听完，忽然笑了：「你是让我装个醉鬼。」",
+            "「朝廷要的不是忠心，是不成器。」你说，「一个只知道喝醉的人，不会有人想杀他。」",
+            "刘文静在旁边接了一句：「酒要喝得让人看见，贿要纳得让人知道。闭门喝闷酒，反倒可疑。」",
+            "此后半年，太原城里都知道唐国公好酒、好财、好说话；也都知道国公的二公子年轻气盛，带着几十骑在城外跑，不务正业。",
+            "王威往江都的密报，一封比一封写得轻。"
+          ]], brief: "你让父亲把自己弄脏了。脏一点的人，活得久一点。" }]
+        },
+        {
+          key: "丁", text: "「先不答。爹该先见一见突厥那边来的人。」",
+          effects: { merit: 1, favor: -1, rift: 1 },
+          flags: { tujue: true },
+          next: [{ to: "N06", outcome: [[
+            "父亲的脸色变了：「你知不知道这是什么话。」",
+            "「知道。」你说，「可北边那道门，早晚要开。是被人撞开，还是自己开，不一样。」",
+            "他把话听完了，没有骂你，也没有答应。",
+            "半个月后，马邑来了一个突厥的商队。父亲见了，谈了什么，你不知道。",
+            "你只知道，从那天起，家里的粮仓开始清点得比往年仔细。"
+          ]], brief: "你替父亲说了他不敢说的话。他记住了，也记恨了。" }]
+        }
+      ]
+    },
+
+    N06: {
+      tier: "fate",
+      id: "N06", chapter: 3, order: 6, title: "起兵", place: "晋阳",
+      beats: [
+        [
+          "大业十三年四月，刘武周引突厥南下，围马邑。父亲派高君雅与王仁恭出兵，大败，折了数千人。",
+          "五月，江都的诏到了：命唐国公李渊即赴江都待勘。",
+          "父亲把诏书拿在手里，指节发白。",
+          "夜里，晋阳宫一间偏厅里坐着三个人：父亲、刘文静、晋阳宫监裴寂。裴寂管着宫里的米粮与钱帛，是父亲的老朋友。"
+        ],
+        [
+          "裴寂先开口：「去江都，就是李浑的下场。不去，就是反。」他看向父亲，「明公，得挑一条。」",
+          "刘文静说：「不能等挑。王威、高君雅在城里，他们手里有兵。」",
+          "父亲没有立刻说话。",
+          "他看向你。"
+        ],
+        [
+          "窗外有风，吹得廊下的灯晃。",
+          "你知道这一夜之后，这个家就再也回不到从前了。"
+        ]
+      ],
+      prompt: "这一条路，怎么走？",
+      choices: [
+        {
+          key: "甲", text: "「先动手，杀王威、高君雅，占晋阳宫，举兵。」",
+          effects: { prestige: 2, merit: 1, favor: -1, rift: 1 },
+          next: [{ to: "N07", outcome: [[
+            "父亲从案上抬起头，只说了三个字：「照办。」",
+            "次日，他称病，在留守府见王威、高君雅。堂下站着长孙顺德、刘弘基，甲士藏在屏后。",
+            "刘文静当堂宣读：王威、高君雅「勾连突厥，私通外寇」。两个人被拖出去的时候还在喊。",
+            "当日午后，晋阳北城门外，斩首示众。",
+            "第三天，父亲登城，开仓放粮。太原的人这才慢慢明白过来：李家不装了。"
+          ]], brief: "你先动了刀。从这一刻起，李家只有一条路可走。" }]
+        },
+        {
+          key: "乙", text: "「再等等。等刘武周南下，朝廷就顾不上太原了。」",
+          effects: { favor: 1, merit: -1 },
+          next: [
+            {
+              cond: { stat: "wit", op: ">=", value: 4 },
+              to: "N07",
+              outcome: [[
+                "父亲按住了刀。",
+                "等了二十天，刘武周果然南下，马邑告急，江都的注意力被牵走。",
+                "这二十天里，你把城里的粮、兵、马匹都清点了一遍，还悄悄换掉了两个城门的守将。",
+                "等到动手那夜，王威才知道，他手底下已经没有几个人是他自己的了。"
+              ]],
+              brief: "你用耐心换了一个更干净的局。"
+            },
+            {
+              to: "E11",
+              outcome: [[
+                "父亲按住了刀。",
+                "你等了二十天。第二十一天夜里，王威先动了手。",
+                "留守府被围的时候，你还在睡。甲士冲进来，你连鞋都没穿好。",
+                "父亲被押上囚车，送往江都。你在城门口看见他最后一眼，他没有看你。"
+              ]]
+            }
+          ]
+        },
+        {
+          key: "丙", text: "「爹别动。儿子带兵出城，做防备突厥的样子，把兵权抓到手。」",
+          effects: { wit: 2, merit: 1, prestige: 1 },
+          next: [{ to: "N07", outcome: [[
+            "「三日。」父亲说，「三日之内，你把兵带出城。三日之后，我在城里『病』了，不能见客。」",
+            "刘文静低声问：「招兵的名目呢？」",
+            "「防备刘武周南下。」你说，「这个名目，朝廷挑不出错。」",
+            "裴寂忽然笑了一声：「小郎，你今年十八？」",
+            "三日后，你带兵出城，屯于城外兴国寺。旬日之间，招到数千人。",
+            "第七日夜里，刘文静来了，压低声音：「王威、高君雅要动手了。晋祠祈雨那日，请明公到场，就地拿人。」",
+            "你连夜调兵回城。第二天，王威、高君雅的人头挂上了北门。"
+          ]], brief: "你没有先杀人，先把兵拿在了手里。刀在谁手上，比谁先拔刀更要紧。" }]
+        },
+        {
+          key: "丁", text: "「劝父亲赴江都，自缚请罪。君臣之分，不能乱。」",
+          effects: { favor: 1, prestige: -2 },
+          next: [{ to: "E11", outcome: [[
+            "父亲看着你，像看着一个陌生人。",
+            "「你要我去送死。」",
+            "「儿愿随爹一起去。」",
+            "他没有再说话。第二天，他把兵符交给了裴寂，启程南下。",
+            "囚车走到半路，江都来的人已经在驿站等着了。",
+            "李家没有反。李家也就没有了。"
+          ]], brief: "你守住了臣子的本分。这个本分，要了全家的命。" }]
+        }
+      ]
+    },
+
+    N07: {
+      tier: "fate",
+      id: "N07", chapter: 3, order: 7, title: "霍邑", place: "霍邑城下",
+      beats: [
+        [
+          "七月，大军南下。父亲自称大将军，开府置官。李建成领左军，你领右军，沿汾水直指霍邑。",
+          "霍邑守将宋老生，兵精城坚，是南下第一道关。",
+          "出晋阳第七日，天开始下雨。",
+          "雨下了十天。汾水涨，道路断，粮车陷在泥里。军中的粮只剩几日。北边又传来消息：突厥的骑过了雁门，正在太原以北游弋。"
+        ],
+        [
+          "第八日夜里，父亲在中军帐召集诸将。",
+          "「粮尽，路断，后面被人抄。」他把军令牌放下，「我意已决，退兵回晋阳，守过这个秋天再说。」",
+          "帐里一片应和。刘文静想说话，看了父亲一眼，没有开口。",
+          "你站起来。"
+        ],
+        [
+          "父亲看着你，眼神很沉。",
+          "「你要三千人，是挡突厥，还是挡我？」"
+        ]
+      ],
+      prompt: "帐里都看着你。",
+      choices: [
+        {
+          key: "甲", text: "直说：「挡爹。这兵不能退。」",
+          effects: { prestige: 2, favor: -2, merit: 2 },
+          next: [{ to: "N08", outcome: [[
+            "帐里所有的人都抬起了头。",
+            "父亲慢慢站起来，把军令牌往案上一掼：「都出去。」",
+            "众人退出去。你走在最后，快到帐门口时，他在背后说：「你留下。」",
+            "「义兵一起，就没有回头路。」你说，「退一步，人心就散了。人心一散，回太原也守不住。宋老生性急轻敌，他若知道我们退，必出城追。追出来，城就是我们的。」",
+            "父亲听完，很久没有说话。",
+            "「你大哥刚才也来过。他劝我退。」他说，「你说得险。」他停了一下，把军令牌拿起来，递给你，「拿着。明日拔营，不退。」",
+            "雨停在第三天。大军直抵霍邑城下，掘渠断水，诱宋老生出城，一战破之。",
+            "宋老生死在阵中。南下的路，通了。"
+          ]], brief: "这一步是你逼出来的。成了，你是李家的功臣；败了，你是李家的罪人。" }]
+        },
+        {
+          key: "乙", text: "不求他改主意，只求三千人断后。",
+          effects: { wit: 2, merit: 1 },
+          next: [{ to: "N08", outcome: [[
+            "「退可以。」你说，「请拨我三千人留下。我在后面挡一挡，大军走得干净。」",
+            "父亲盯着你：「三千人挡突厥？」",
+            "「挡不了。可他们能看见我们的旗。」",
+            "他沉默了一阵，把军令牌扔给你：「三千。多一个没有。」",
+            "你带着三千人留在霍邑以北，白日列阵，夜里举火。突厥的游骑看了三天，没有南下。",
+            "父亲的大军趁这三天过了河。第四天，他派人传话回来：「回来吧。宋老生已经知道我们没退。」",
+            "你回头看了一眼霍邑的方向，把火把扔进了草里。"
+          ]], brief: "你没有改变他的决定，你只是替他把代价扛了一部分。" }]
+        },
+        {
+          key: "丙", text: "先附议，退下来再私下劝。",
+          effects: { favor: 1, merit: -1 },
+          next: [{ to: "N08", outcome: [[
+            "你没在帐里争。等人都散了，你才单独去见父亲。",
+            "他听完你的话，摇了摇头：「晚了。军令已经传下去了。」",
+            "大军退回晋阳。霍邑没打，河东的门没开。",
+            "那个秋天，你们守住了太原，也守住了「反贼」这两个字。",
+            "第二年再南下的时候，路比上一次难走得多。"
+          ]], brief: "你选了不伤和气的办法。和气保住了，时机没了。" }]
+        },
+        {
+          key: "丁", text: "「爹要退，儿子带自己那部走，不回头。」",
+          effects: { prestige: 1, favor: -2, merit: 1, rift: 1 },
+          next: [
+            {
+              cond: { stat: "favor", op: "<=", value: 2 },
+              to: "E11",
+              outcome: [[
+                "父亲看着你，脸上的血色一点点退干净。",
+                "「你要走。」",
+                "「儿不走，这仗就没法打。」",
+                "他没有拦你。你带兵出营的时候，中军没有一个人出来送。",
+                "三天后，你在半路上被前后夹住。前是宋老生，后是父亲派来「召回」你的人。",
+                "你死在中间那片野地里，到死都没弄明白，杀你的是敌人还是自己人。"
+              ]]
+            },
+            {
+              to: "N08",
+              outcome: [[
+                "父亲半晌没说话，忽然笑了，笑得很冷。",
+                "「好。你走。」",
+                "你带自己那部出了营。第二天，父亲的大军没有退——他改主意了。",
+                "有人说，是你把他逼到没有退路。也有人说，是他自己想通了。",
+                "霍邑破城那天，你在城下见到他。他没有提那一夜的事，只拍了拍你的肩。",
+                "你们父子之间，从那天起多了一样东西，也少了一样东西。"
+              ]]
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ============ 第四章 秦王 ============ */
+
+    N08: {
+      id: "N08", chapter: 4, order: 8, title: "浅水原", place: "陇右 · 高墌",
+      beats: [
+        [
+          "武德元年，父亲在长安称帝，国号唐。李建成为太子，你为秦王。",
+          "登基不到一个月，西边来了急报：陇右的薛举率兵东进，围泾州，兵锋直指长安。",
+          "你领十万兵西讨。临行前父亲只说了一句：「不许轻战。」",
+          "薛举的兵是羌胡骑，来去如风，利在速战，不利久守。他的粮从陇右来，走一千余里。"
+        ],
+        [
+          "大军屯于高墌。第八日，你病了。",
+          "帐里只知道秦王不能见人，军令由刘文静、殷开山代传。",
+          "第九日，几个部将聚在刘文静帐里，说薛举的兵看着骄，其实不整；说十万大军缩在城里，被几万胡骑围着，士气一天天往下掉。",
+          "刘文静和殷开山来见你，隔着帐子：「秦王，诸将请战。」"
+        ],
+        [
+          "你烧还没退。帐外的鼓声、马嘶、人声，一阵一阵涌进来。",
+          "你想起父亲临行前那四个字：不许轻战。"
+        ]
+      ],
+      prompt: "你怎么打这一仗？",
+      choices: [
+        {
+          key: "甲", text: "严令固守，谁也不许出。等他粮尽。",
+          effects: { wit: 2, merit: 2, heart: 1 },
+          next: [{ to: "N09", outcome: [[
+            "你把军令写在纸上，让人抬到营门口：「出营者斩，无论何人。」",
+            "薛举的兵在城外骂了半个月。半个月后，他们的粮没了，开始杀马。",
+            "八月，薛举病死。他儿子薛仁杲继位，比他父亲更狠，也更不得人心。",
+            "十一月，你再次西进。薛仁杲退守折墌城，一战而溃。",
+            "降卒一万两千。你只诛了薛仁杲和他的两个叔父，其余放归，愿留的收编。",
+            "陇右各州，十日内陆续开城。"
+          ]], brief: "你没有打一场漂亮仗，你只是没有输。有时候这就够了。" }]
+        },
+        {
+          key: "乙", text: "抱病出帐，亲自督阵，正面破他。",
+          effects: { merit: 2, prestige: 1, heart: -1 },
+          flags: { blood: true },
+          next: [{ to: "N09", outcome: [[
+            "你让人扶着出帐，甲胄穿到一半，手在抖。",
+            "你走到辕门外，亲自登上望楼。下面的兵看见秦王的旗动了，先是静了一下，然后开始喊。",
+            "那一仗从午后打到天黑，薛举的骑冲了七次，没冲开。",
+            "战后清点，唐军折了将近两万。降卒一万余，诸将说陇右反复，留着是祸。",
+            "你点了头。",
+            "坑杀的那天，你没有去看。夜里帐外有人在哭，哭了很久。",
+            "陇右平了。可你从此知道，有些账，是要还的。"
+          ]], brief: "你赢了，也脏了手。这一夜之后，你身上多了一样东西，洗不掉。" }]
+        },
+        {
+          key: "丙", text: "派人绕到敌后，煽动羌人部落，让他自己乱。",
+          effects: { wit: 2, merit: 1, prestige: 1, heart: 1 },
+          next: [{ to: "N09", outcome: [[
+            "你派了十几个人，扮成贩马的商人，绕到敌营后头。",
+            "羌人的部落散在折墌城以西。薛仁杲征收得狠，各部落怨气本来就重。半个月内，有三个部落派人来见你的前锋，说愿意「让路」。",
+            "消息传回薛仁杲营里，他先杀了几个人。杀完之后，营里更乱。",
+            "十一月末，他出兵来攻。阵前散了一半——散的不是被打散的，是自己走的。",
+            "折墌城当天开门。你收了降卒，打散编入各军，一个没杀。",
+            "房玄龄后来问你：「秦王怎么知道羌人一定会反？」",
+            "「我不知道。」你说，「我只知道，被人抢了十年的人，只要有人递个火，一定会着。」"
+          ]], brief: "你没有用刀解决这件事。你用的是别人心里的那口气。" }]
+        },
+        {
+          key: "丁", text: "分兵抄他粮道，正面只守不攻。",
+          effects: { merit: 1, wit: 1, heart: 1 },
+          next: [{ to: "N09", outcome: [[
+            "你把兵分成三股，两股守，一股绕到安定一带，专截粮车。",
+            "薛举的粮道一千余里，守不过来。半个月里，被截了七次。",
+            "他没粮了，只好退。退的时候你追了一程，吃掉他后队三千人。",
+            "薛举退到陇山，病死了。他儿子接着撑了半年，最后开城投降。",
+            "你没有打一场决定性的仗。你只是让对方每一天都比前一天更难受。"
+          ]], brief: "你把一场决战，拆成了一场漫长的失血。" }]
+        }
+      ]
+    },
+
+    N09: {
+      id: "N09", chapter: 4, order: 9, title: "介休", place: "河东 · 柏壁",
+      beats: [
+        [
+          "武德二年，河东出事。",
+          "刘武周在突厥的支持下南下，大将宋金刚攻并州。裴寂领兵去救，一战打崩，几乎全军覆没。并州失守。",
+          "朝堂上没人敢抬头。父亲把舆图铺在殿上，看了很久，说：「并州守不住，就把河东的兵都撤回来，守住关中的几处关口。」",
+          "你出班：「撤兵可以。请让儿臣去办这件事。」"
+        ],
+        [
+          "十一月，你领三万兵出关中，从龙门踏冰渡河，屯于柏壁。",
+          "宋金刚的兵在城外列阵，每日挑战。你闭营不出。",
+          "探马回来报：宋金刚的粮走雀鼠谷，中途屯在介休。护粮的是尉迟敬德。",
+          "「这个人怎样？」",
+          "「介休的城墙上换了三茬守兵，他天天亲自上城。城里的兵见了他不敢抬头，可没有一个逃的。」"
+        ],
+        [
+          "你写了一封信送去介休，信被原封退回。",
+          "三日后，你夜袭美良川，打散他一支别部，夺粮车三百辆。",
+          "又过三日，介休城头的旗换了。尉迟敬德出城，带的人不多。他走到你的马前，下马，解甲。",
+          "屈突通在你身后低声说：「此人骁勇，手下兵多，又刚降，心不可测。」"
+        ]
+      ],
+      prompt: "尉迟敬德站在你面前，甲已经脱了。",
+      choices: [
+        {
+          key: "甲", text: "「疑人不用。他若反，我担着。」当众赐马、赐酒。",
+          effects: { heart: 2, prestige: 1 },
+          flags: { yuchi: true },
+          next: [{ to: "N10", outcome: [[
+            "你抬手，让亲兵把刀放下。",
+            "你把自己的副马牵过来，缰绳递到尉迟敬德手里。酒是随身带的，倒了一碗，你先喝一半，递给他。",
+            "他接了，喝完，把碗往地上一摔，摔得粉碎。",
+            "「从今日起，末将的命，是秦王的。」",
+            "后来在洛阳，在虎牢，在玄武门，这句话都应验了。"
+          ]], brief: "你拿自己的命，换了一个人的命。这笔买卖，你一辈子没后悔过。" }]
+        },
+        {
+          key: "乙", text: "先分其兵，再授其职。稳一点。",
+          effects: { wit: 2, heart: -1 },
+          next: [{ to: "N10", outcome: [[
+            "你按屈突通的话办了。尉迟敬德的兵被打散，编入各部，他本人得了一个将军的名号，手里没有几个人。",
+            "他没有说什么，照旧上城，照旧打仗。",
+            "只是从那以后，他见你，礼数周全，话很少。",
+            "很多年后你才明白，那一碗酒你没递出去，就再也递不出去了。"
+          ]], brief: "你换来了稳妥，也换来了一个「降将」心里那点凉。" }]
+        },
+        {
+          key: "丙", text: "不受降。强攻介休，斩草除根。",
+          effects: { merit: 2, prestige: 1, heart: -1 },
+          next: [{ to: "N10", outcome: [[
+            "你挥了挥手，让攻城。",
+            "介休打了六天。城破的时候，尉迟敬德带着几十骑从北门冲出去，往突厥的方向跑了。",
+            "宋金刚没了粮，也没了退路，被你在雀鼠谷口截住，两万多人堵在谷口，降的降，散的散。",
+            "并州收复。可河东的城，一座一座都得用刀去开。",
+            "后来你听说，尉迟敬德在突厥那边过得很不好。你没有再打听。"
+          ]], brief: "你把一个能为你死的人，赶到了对面。这样的人，本来不用杀。" }]
+        },
+        {
+          key: "丁", text: "放他走。不勉强。",
+          effects: { heart: 1, merit: -1 },
+          next: [{ to: "N10", outcome: [[
+            "「你走吧。」你说，「我不留不愿留的人。」",
+            "尉迟敬德站着没动，看了你一会儿，忽然问：「秦王不问我去哪里？」",
+            "「你去哪里，是你的自由。你回来，我还给你这碗酒。」",
+            "他走了。半个月后，他又回来了，带着几十骑，从北门进的城。",
+            "他回来那天，你正在看舆图。抬头看见他，什么也没说，只让亲兵再添一副碗筷。"
+          ]], brief: "你没有逼他。他自己选了回来——这样的归顺，比投降结实。" }]
+        }
+      ]
+    },
+
+    N10: {
+      id: "N10", chapter: 4, order: 10, title: "虎牢", place: "洛阳 · 虎牢关",
+      beats: [
+        [
+          "武德三年七月，你率大军出潼关，东征王世充。",
+          "洛阳周边的城，一座一座地丢。到了九月，你的兵已经站在洛阳城下。",
+          "洛阳的城太厚。冲车撞上去，城砖只掉一层。城上往下浇油，火在城下烧了一夜。",
+          "围到第二年三月，城里开始吃人。王世充的粮尽了，他每天坐在殿上，念的不是兵书，是佛经。"
+        ],
+        [
+          "三月，两件事同时到了。",
+          "窦建德率三十万兵西来，已过虎牢，来救洛阳。",
+          "同一天，父亲的手诏到了军前：「窦建德举河北之众，其锋不可当。洛阳久攻不下，师老兵疲。宜班师回关中，再图后举。」",
+          "你把诏书看了三遍。房玄龄在旁边低声道：「秦王，这道诏，是给了台阶。」"
+        ],
+        [
+          "你接了诏，把伤病老弱辎重全数送回关中，自己带三千五百精骑东去虎牢。",
+          "临行前，李元吉问你：「哥，三千五百人去挡三十万？」",
+          "「虎牢是关，不是野地。」你说，「关里一次能摆开的兵，不过几千。他三十万，也是一次几千上来。」",
+          "虎牢关下，窦建德的营连了十几里。营里有女人、小孩、牛车，一路跟着。每天午后，他带人在营外一处土坛上祭天，兵都围着看。"
+        ]
+      ],
+      prompt: "三千五百对三十万。怎么打？",
+      choices: [
+        {
+          key: "甲", text: "冲其中军。他正在议事，就打那一刻。",
+          effects: { merit: 3, prestige: 2, heart: -1 },
+          flags: { blood: true },
+          next: [{ to: "N11", outcome: [[
+            "你等到了午后。",
+            "窦建德的兵从早上列阵到中午，没吃饭，没喝水，有人坐下去，有人往河边走。中军帐前聚了一堆车马，像在议事。",
+            "你回头看三百骑过河回来复命：「他的后阵已经乱了，中军车马停了一地。」",
+            "你把马一夹：「全军过河。不打他的前阵，打他的中军。」",
+            "三千五百骑踏着河水冲过去，正好撞进他还没归队的中军。三十万人，从中午散到天黑。",
+            "窦建德逃到牛口渚，被围住，抬到你面前时还在喊：「别伤我的兵。」",
+            "洛阳城里的王世充，第二天开城投降。",
+            "窦建德被押回长安。父亲下诏，斩于市。",
+            "河北的乱，从此又乱了三年。"
+          ]], brief: "一战定中原。可你杀了一个不该杀的人，河北记住了这笔账。" }]
+        },
+        {
+          key: "乙", text: "先谈。他要一个台阶，就给他一个台阶。",
+          effects: { wit: 2, merit: 1, heart: 2 },
+          flags: { douLive: true },
+          next: [{ to: "N11", outcome: [[
+            "你写了一封信：唐与夏，本无仇怨。夏王此来，为救洛阳；洛阳的事，是唐与郑的事。若夏王肯退兵，河北之地，唐不涉一兵。",
+            "信去了十二天。窦建德的回信一天比一天软。",
+            "第十二天，洛阳城里递出消息：王世充的守将开始缒城投降，一天十几个。",
+            "第十三天，夏军拔营，退回河北。",
+            "窦建德走的时候，派人送来一句话：「秦王守信，孤也守信。」",
+            "王世充开城投降。洛阳平了。",
+            "你没有杀窦建德。河北的旧部，也没有反。"
+          ]], brief: "你用十二天的耐心，换掉了一场三十万人的血战。" }]
+        },
+        {
+          key: "丙", text: "奉诏班师。这一仗，不打了。",
+          effects: { merit: -2, favor: 2, prestige: -1 },
+          next: [{ to: "N11", outcome: [[
+            "你接了诏，全军西还。",
+            "洛阳城下的营垒拆了三天。走的时候，城头上有人在笑，笑声传得很远。",
+            "窦建德进了洛阳，和王世充见了面。两家结了盟。",
+            "关中以东，从此多了一个对手。",
+            "父亲在长安接你，拍着你的肩说：「回来就好。」",
+            "你没有说话。你知道，这一趟白走了。"
+          ]], brief: "你听了话。听话的代价是，你打下的东西还了回去。" }]
+        },
+        {
+          key: "丁", text: "不打他，抄他的粮道。饿也把他饿退。",
+          effects: { merit: 2, wit: 1, heart: 1 },
+          flags: { douLive: true },
+          next: [{ to: "N11", outcome: [[
+            "你派轻骑绕到板渚，烧了他的粮船。",
+            "窦建德的三十万人，一天要吃多少粮，他自己最清楚。",
+            "粮道一断，营里开始杀马。第五天，他的将领先走了一批。",
+            "第十天，他拔营北退。你追到牛口渚，把他围住。",
+            "他坐在地上，腿断了，抬头看你：「你不杀我？」",
+            "「你回去。」你说，「河北的人认你。你回去，比死在这里有用。」",
+            "他怔了怔，忽然笑了：「秦王，你这个人，我记下了。」",
+            "洛阳随后开城。中原平了，河北也没有乱。"
+          ]], brief: "你没有杀他，也没有放他——你让他欠了你一条命。" }]
+        }
+      ]
+    },
+
+    /* ============ 第五章 东宫 ============ */
+
+    N11: {
+      tier: "pivot",
+      id: "N11", chapter: 5, order: 11, title: "归朝", place: "长安",
+      beats: [
+        [
+          "武德四年，你回长安。",
+          "洛阳、虎牢的捷报贴满了朱雀大街。百姓挤在街边，喊的是「秦王」。",
+          "父亲在太极殿见你。他老了，两年不见，头发白了大半。",
+          "「你打下的地方，比朕这一辈子打的都多。」他说。",
+          "「是陛下给的兵。」",
+          "「朕给的兵，你带出来的将。」他站起来，走到你面前，声音低下去，「二郎，天下不是一个人的。你懂不懂？」"
+        ],
+        [
+          "回到弘义宫，事情一件一件来了。",
+          "先是尉迟敬德：太子送了一车金银器皿到府上，附信说「愿与将军交」。尉迟敬德把车退回去了，附了一句话——「怀二心之人，秦王不要，太子敢用吗？」",
+          "半月后，齐王李元吉派了刺客。刺客夜里翻墙进来，尉迟敬德把几重门都开着，自己坐在堂上。刺客在门外站了半夜，走了。",
+          "然后是房玄龄、杜如晦被调走，然后是尉迟敬德改隶齐王府。",
+          "一道道敕书下来，你的秦王府，一天比一天空。"
+        ],
+        [
+          "父亲又召你。这一回，他说得更明白：",
+          "「你在长安，太子睡不安稳。你去洛阳吧。洛阳的兵给你，陕西的地给你，天子的旌旗也给你。」",
+          "他停了停：「只要你不在这座城里。」"
+        ]
+      ],
+      prompt: "功太高了。这一步，怎么退？",
+      choices: [
+        {
+          key: "甲", text: "交出兵权，退居王府。让父亲放心。",
+          effects: { favor: 2, merit: -1, rift: -2 },
+          next: [
+            {
+              cond: { stat: "merit", op: ">=", value: 7 },
+              to: "E07",
+              outcome: [[
+                "你交了兵符，搬回弘义宫，闭门读书。",
+                "头一年，父亲还常派人来问。第二年，问的人少了。第三年，你的名字只在节庆的名单上出现。",
+                "你打下的那些地方，换了别人去守。你带出来的将，一个一个被调走、被贬、被忘掉。",
+                "你活到了五十几岁。死的那天，长安下了雨，送葬的人不多。",
+                "史书上你是一行小字：「秦王世民，薨于第。」"
+              ]]
+            },
+            {
+              to: "N12",
+              outcome: [[
+                "你交了兵符，搬回弘义宫，闭门读书。",
+                "父亲松了一口气。太子也松了一口气。",
+                "可你手底下的那些人没有散——尉迟敬德、长孙无忌、房玄龄，他们隔三差五还是来。",
+                "「秦王交了兵，我们还在这里。」长孙无忌说，「这不是好事。」",
+                "你没有回答。你知道他说得对，可你也知道，退一步，未必就能活。"
+              ]],
+              brief: "你把刀放下了。放下刀的人，睡得着，也睡得浅。"
+            }
+          ]
+        },
+        {
+          key: "乙", text: "拒绝交权。兵是我的，将也是我的。",
+          effects: { prestige: 1, rift: 2, favor: -2 },
+          next: [
+            {
+              cond: { stat: "favor", op: "<=", value: 2 },
+              to: "E12",
+              outcome: [[
+                "你没有交。",
+                "半个月后，敕书下来：秦王世民，久病不愈，宜静养，秦王府护军，暂归齐王节制。",
+                "你的门口多了两队兵。他们不拦你出门，只跟着你。",
+                "你被关在自己的府里，听着外面的天下，一天天与自己无关。"
+              ]]
+            },
+            {
+              to: "N12",
+              outcome: [[
+                "你没有交。父亲沉默了很久，最后什么也没说。",
+                "第二天，敕书下来：秦王府的护军，仍旧归秦王节制。",
+                "你赢了这一回。可你也知道，父亲让步不是因为你，是因为他还没想好怎么处理你。",
+                "太子那边，从此再没有派人来送过东西。"
+              ]],
+              brief: "你保住了兵权。代价是，你和你父亲之间，从父子变成了两方。"
+            }
+          ]
+        },
+        {
+          key: "丙", text: "「好。我去洛阳。」",
+          effects: { prestige: 1, favor: -1, rift: 1 },
+          next: [
+            {
+              cond: { stat: "favor", op: ">=", value: 5 },
+              to: "E05",
+              outcome: [[
+                "你应了。",
+                "武德五年春天，你带着秦王府的人东去洛阳。走的那天，父亲送到城门。",
+                "洛阳的宫室修得比长安的还高。天子的旌旗立在城头，一半的天下，从这一天起姓李，也姓秦。",
+                "你在洛阳待了很多年。长安的诏书来了，你接；长安要兵，你给。可你一次也没有回去过。",
+                "父亲死的时候，你没有见到最后一面。"
+              ]]
+            },
+            {
+              to: "E12",
+              outcome: [[
+                "你应了。可你没能走成。",
+                "临行前一夜，敕书又变了：秦王不必就藩，留京养疾。",
+                "后来你才知道，是太子和齐王连夜进宫，跟父亲说了一句话——「秦王若去洛阳，就是放虎归山。」",
+                "你的门口多了两队兵。这一次，他们拦你出门。"
+              ]]
+            }
+          ]
+        },
+        {
+          key: "丁", text: "称病不出，暗中结交将领。",
+          effects: { wit: 1, rift: 1, favor: -1 },
+          next: [{ to: "N12", outcome: [[
+            "你上了一道表，说自己旧伤复发，不能视事。",
+            "表递上去，父亲派了御医来。御医走后，你在府里见了三个人：尉迟敬德、长孙无忌、侯君集。",
+            "「秦王称病，是为了什么？」",
+            "「为了让他们以为我病了。」",
+            "「然后呢？」",
+            "「然后，等一个他们先动手的日子。」"
+          ]], brief: "你把自己藏了起来。藏起来的人，可以等，也可以被等。" }]
+        }
+      ]
+    },
+
+    N12: {
+      id: "N12", chapter: 5, order: 12, title: "酒", place: "东宫",
+      beats: [
+        [
+          "武德七年，太子在东宫设宴，请你。",
+          "请帖是李建成亲笔写的，字很端正。末尾一句：「兄弟久不共饮，愿一叙。」",
+          "你去了。堂上摆着酒，李元吉也在，坐在下首。",
+          "李建成亲自给你斟了一杯。酒色很浅，杯子是玉的。",
+          "「这一杯，算我这个做兄长的，给弟弟赔个不是。」他说，「尉迟敬德的事，是我底下人不懂事。」"
+        ],
+        [
+          "你看着那杯酒。",
+          "李元吉在旁边笑：「二哥怎么不喝？怕酒里有东西？」",
+          "李建成没笑。他端着杯子，看着你，眼神很平。",
+          "「二郎，从小到大，我什么时候害过你？」"
+        ],
+        [
+          "窗外有乐声，是东宫的乐工在练一支旧曲。",
+          "你忽然想起小时候，他背着你走过雨后的泥地，怕你弄脏鞋子。"
+        ]
+      ],
+      prompt: "这杯酒。",
+      choices: [
+        {
+          key: "甲", text: "举杯，喝了。",
+          effects: { heart: 1, prestige: -1 },
+          next: [{ to: "N13", outcome: [[
+            "你举起杯，一饮而尽。",
+            "李建成看着你喝完，才把自己那一杯也喝了。",
+            "酒是温的，入口有点苦。你没在意。",
+            "回府的路上，你忽然心口一绞，从马上栽下来。",
+            "当夜吐血数升。御医来了三个，折腾到天亮。",
+            "父亲第二天亲自来看你，站在床边，很久没说话。临走时说了一句：「东宫的酒，往后不要喝了。」",
+            "你没有死。可这件事，长安城里人人都知道了。"
+          ]], brief: "你喝下了那杯酒，也喝下了一个「受害者」的名分。" }]
+        },
+        {
+          key: "乙", text: "举杯，不喝。「大哥，这一杯我记着。酒，我不喝。」",
+          effects: { rift: 2, prestige: 1 },
+          next: [{ to: "N13", outcome: [[
+            "你把杯子举起来，举到唇边，又放下。",
+            "「大哥，这一杯我记着。酒，我不喝。」",
+            "堂上安静了。李元吉站起来，被李建成按住了。",
+            "「你疑我。」李建成说。",
+            "「我疑这杯酒。」你说，「不疑大哥。」",
+            "他盯着那两杯酒看了一会儿，忽然把两杯都端起来，一口一杯喝干了。",
+            "「你放心了？」",
+            "「放心了。」",
+            "你起身告辞。走到门口，他在背后说：「二郎，我们回不去了。」",
+            "「早就回不去了。」"
+          ]], brief: "你把话挑明了。挑明之后，兄弟就只是对手。" }]
+        },
+        {
+          key: "丙", text: "转手把杯子递给李元吉：「四弟也喝一杯。」",
+          effects: { rift: 3, prestige: 1, heart: -1 },
+          next: [{ to: "N13", outcome: [[
+            "你端起那杯酒，转身递到李元吉面前。",
+            "「四弟也喝一杯。」",
+            "李元吉的脸一下涨红：「你什么意思？」",
+            "「没什么意思。大哥赐的酒，兄弟同饮。」",
+            "他一把把杯子打翻，玉碎在砖上，酒溅了一地。",
+            "李建成坐在上首，一动不动，看着地上的碎玉。",
+            "「够了。」他说。",
+            "你告退。走出东宫的时候，天已经黑了。你听见身后有摔东西的声音。"
+          ]], brief: "你当众折了齐王的面子。这一夜之后，想杀你的人多了一个。" }]
+        },
+        {
+          key: "丁", text: "起身就走。一句话也不留。",
+          effects: { rift: 1 },
+          next: [{ to: "N13", outcome: [[
+            "你站起来，整了整衣襟，转身就走。",
+            "李元吉在后面喊：「二哥这是什么意思？」",
+            "你没有回头。",
+            "走到二门外，你听见李建成在里面说：「算了。」",
+            "那两个字，跟你小时候犯错时他替你说话的语气一模一样。"
+          ]], brief: "你什么都没说。有些话，说出来就收不回去了。" }]
+        }
+      ]
+    },
+
+    N13: {
+      tier: "fate",
+      id: "N13", chapter: 5, order: 13, title: "昆明池", place: "长安 · 秦王府",
+      beats: [
+        [
+          "武德九年六月，突厥入寇。",
+          "父亲下诏，命齐王李元吉领兵北征。元吉上奏，请调秦王府的尉迟敬德、程知节、秦叔宝随军。",
+          "奏准了。",
+          "六月三日夜里，东宫率更丞王晊翻墙来见你，衣服上还挂着灰。",
+          "「秦王，臣今日说的话，出了这个门，臣就是个死人了。」"
+        ],
+        [
+          "「齐王出征前一晚，要在昆明池设宴，为秦王饯行。宴上埋了刀斧。」",
+          "他吞了口唾沫：「秦王若赴宴，就回不来了。宴罢，齐王就把秦王府的兵将，全数并入自己军中。」",
+          "屋里静了。烛火晃了一下。",
+          "长孙无忌先开口：「先发。」",
+          "尉迟敬德说：「大王再不动手，敬德不能留在这里等死。」"
+        ],
+        [
+          "房玄龄没急着说话。他问了一句：「大王若先发，杀谁？」",
+          "「建成、元吉。」",
+          "「杀他们两个不难，难的是杀完。」房玄龄说，「杀完，谁去跟陛下说？陛下若问『你杀你哥，是什么话』，怎么答？」",
+          "杜如晦在旁边道：「答不了，就不答。到那时候，陛下只有一条路可走。」"
+        ]
+      ],
+      prompt: "他们要在昆明池动手。你怎么走？",
+      choices: [
+        {
+          key: "甲", text: "先发。就在玄武门。",
+          effects: { prestige: 1, rift: 2, wit: 1 },
+          next: [{ to: "N14", outcome: [[
+            "「先发。就在玄武门。」",
+            "四个字说完，屋里没人动。尉迟敬德先跪下：「末将听令。」",
+            "房玄龄问：「玄武门的守将是谁？」",
+            "「常何。」长孙无忌说，「原是东宫的人，去年被我拉过来。」",
+            "「名目是什么？」",
+            "「秦王奉诏入宫，有人要害秦王。」",
+            "那一夜，秦王府的灯亮到天明。"
+          ]], brief: "你选了刀。刀出鞘之后，就没有「没杀成」这一说。" }]
+        },
+        {
+          key: "乙", text: "告发。明日面见父皇，把昆明池的事捅出去。",
+          effects: { favor: 1, prestige: 1, rift: 1 },
+          next: [
+            {
+              cond: { stat: "favor", op: ">=", value: 6 },
+              to: "N14",
+              outcome: [[
+                "你把王晊的话原原本本奏了上去。",
+                "父亲召你入宫，听完，脸色铁青。他当即下诏，召太子、齐王入宫对质。",
+                "李建成来了，跪在殿上，一句一句地驳。他说昆明池是家宴，说刀斧是护卫，说王晊是秦王府的人。",
+                "父亲听完，沉默了很久，最后说：「都是我的儿子。这件事，到此为止。」",
+                "到此为止。可你知道，没有到此为止这回事。",
+                "出宫的时候，李建成走在你前面。他回头看了你一眼，那眼神你一辈子忘不掉。"
+              ]],
+              brief: "你走了正路。正路走完之后，你还在原地。"
+            },
+            {
+              to: "E06",
+              outcome: [[
+                "你把王晊的话奏了上去。",
+                "父亲召你入宫，听完，问了一句：「王晊是什么人？」",
+                "「东宫率更丞。」",
+                "「东宫的人，来告东宫的状。」他慢慢地说，「二郎，你要朕信谁？」",
+                "三日后，诏书下来：秦王世民，交结东宫属官，离间骨肉，削爵，幽于别馆。",
+                "你在别馆里住了很多年。窗外有棵槐树，每年六月开一次花。"
+              ]]
+            }
+          ]
+        },
+        {
+          key: "丙", text: "走。连夜出长安，回洛阳。",
+          effects: { prestige: -1, rift: -1 },
+          next: [
+            {
+              cond: { stat: "favor", op: ">=", value: 5 },
+              to: "E04",
+              outcome: [[
+                "你连夜出了长安。",
+                "走的时候只带了三十骑，从春明门出去，守门的校尉看了你的令牌，什么也没问。",
+                "到洛阳的第十天，父亲的诏书到了：秦王世民，就藩洛阳，剑履上殿，赞拜不名。",
+                "你在洛阳活到了六十岁。有兵，有地，有酒。",
+                "长安的事，你再没有管过。有时候夜里会想起玄武门那道门闩，可那已经是很远的事了。"
+              ]]
+            },
+            {
+              to: "E09",
+              outcome: [[
+                "你连夜出了长安。",
+                "走到潼关，前头有人拦路。不是兵，是东宫的人，穿着便服，腰里都带着刀。",
+                "「太子请秦王回长安。」",
+                "「我要是不回呢？」",
+                "「那太子说，就只能请秦王的首级回去了。」",
+                "你带的人太少。"
+              ]]
+            }
+          ]
+        },
+        {
+          key: "丁", text: "按兵不动。他们未必真敢动手。",
+          effects: { wit: -1, rift: 1 },
+          next: [
+            {
+              cond: { stat: "rift", op: ">=", value: 6 },
+              to: "E09",
+              outcome: [[
+                "你没有动。",
+                "昆明池的宴，你称病没去。第二天，父亲下诏，说秦王久病，宜就藩。",
+                "你带着家眷出城的那天，天很好。走到临皋，路边忽然冲出一队人。",
+                "「奉太子令，送秦王上路。」",
+                "你到死都记得那句话里的「送」字。"
+              ]]
+            },
+            {
+              to: "N14",
+              outcome: [[
+                "你没有动。昆明池的宴，你称病没去。",
+                "宴会照常办了，刀斧没有用上。李元吉第二天照常出征，好像什么都没发生。",
+                "可你身边的人，一个接一个地来劝你。",
+                "「大王，这一次是运气。」长孙无忌说，「下一次呢？」",
+                "你没有回答。可那天夜里，你把他们留下来了。"
+              ]],
+              brief: "你赌他们不敢。他们这一次确实没敢。"
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ============ 第六章 玄武门 ============ */
+
+    N14: {
+      tier: "fate",
+      id: "N14", chapter: 6, order: 14, title: "前夜", place: "长安 · 秦王府",
+      beats: [
+        [
+          "六月初三夜。",
+          "你让人取来龟甲，想卜一卦。张公谨从外头进来，一把把龟甲按住了。",
+          "「卜以决疑。」他说，「不疑，何卜？」",
+          "你把手收回来，笑了一下：「说得是。」"
+        ],
+        [
+          "房玄龄和杜如晦是穿道士的衣服从后门进来的。朝廷有敕，他们不得与你往来。",
+          "「奏写好了。」房玄龄把一张纸放在案上，「只是这道奏，一旦递上去，往后就收不回来了。」",
+          "奏上写的是：太子建成、齐王元吉，淫乱后宫。",
+          "这是假的。",
+          "「陛下一查，查无此事，大王就是诬告储君。」",
+          "「那就让他明日当众查。」你说，「他一查，建成、元吉就要进宫对质。进了宫，才走玄武门。」"
+        ],
+        [
+          "常何那边已经应了。玄武门的门闩，明日会落得很慢。",
+          "尉迟敬德领七十骑，伏在门洞的阴影里。长孙无忌在你身后，手里攥着弓。",
+          "天快亮了。"
+        ]
+      ],
+      prompt: "怎么让他们进宫？",
+      choices: [
+        {
+          key: "甲", text: "递假奏，逼他们入宫自辩。",
+          effects: { wit: 2, prestige: 1 },
+          next: [{ to: "N15", outcome: [[
+            "奏递进宫。同时，一道口风从秦王府漏了出去。",
+            "漏到东宫的时候，李建成正在看舆图。他听完，把舆图合了，坐了半宿。",
+            "李元吉主张称病不入宫。李建成说不行——奏上说的是淫乱后宫，这是要命的名目，不去，就是认了。",
+            "六月初四，天没亮，两个人骑马进宫。"
+          ]], brief: "你用一个假名目，换了一个真机会。这道奏，永远洗不干净。" }]
+        },
+        {
+          key: "乙", text: "直陈昆明池之谋，请父皇召三人对质。",
+          effects: { favor: 1, prestige: 1, rift: 1 },
+          next: [{ to: "N15", outcome: [[
+            "你连夜进宫，把昆明池的事奏了。",
+            "父亲听完，坐在殿上很久没动。他让内侍传诏：明日一早，太子、齐王、秦王，三人入宫对质。",
+            "出宫的时候，天边已经发白。",
+            "你回头看了一眼玄武门。门洞很深，里面什么都看不见。"
+          ]], brief: "你把事情摊在了明处。可明处的刀，也是刀。" }]
+        },
+        {
+          key: "丙", text: "不等了。今夜就带兵围东宫。",
+          effects: { merit: 1, prestige: 1, heart: -2 },
+          next: [
+            {
+              cond: { stat: "merit", op: "<=", value: 4 },
+              to: "E08",
+              outcome: [[
+                "你带兵围了东宫。",
+                "东宫的兵比你想的多。他们关上门，从墙头往下射箭。",
+                "打到半夜，齐王的兵从北面压过来，把你夹在中间。",
+                "尉迟敬德死在东宫门口，身上中了十几箭。",
+                "天亮的时候，你被押到父亲面前。他没有看你，只说了一句：「朕的儿子，怎么成了这个样子。」"
+              ]]
+            },
+            {
+              to: "N15",
+              outcome: [[
+                "你带兵围了东宫。",
+                "东宫的门没有开。李建成站在门楼上，看着你，看了很久。",
+                "「二郎，你要杀我。」",
+                "「我要活。」",
+                "那一夜，长安城的百姓听见了刀兵声。天亮的时候，东宫破了。",
+                "李建成死在自己家门口。你走进那座你从小长大的宅子，闻到一股血腥味。"
+              ]],
+              brief: "你选择了最粗暴的一条路。它管用，但它让整座城都记住了这一夜。"
+            }
+          ]
+        },
+        {
+          key: "丁", text: "什么都别做了。连夜出城，回洛阳。",
+          effects: { prestige: -2 },
+          next: [
+            {
+              cond: { stat: "favor", op: ">=", value: 5 },
+              to: "E04",
+              outcome: [[
+                "你把写好的奏烧了。",
+                "天没亮，你带三十骑出春明门。守门的校尉看了你的令牌，什么也没问。",
+                "你去了洛阳。父亲没有追究，也没有召你回去。",
+                "很多年后你听说，玄武门那天空着，什么也没发生。"
+              ]]
+            },
+            {
+              to: "E09",
+              outcome: [[
+                "你把写好的奏烧了。",
+                "可是你没走成。天亮之前，常何来了，站在你门口，不敢进来。",
+                "「秦王，东宫的人……已经到玄武门了。」",
+                "你抬头看天。那天的太阳升得很慢。"
+              ]]
+            }
+          ]
+        }
+      ]
+    },
+
+    N15: {
+      tier: "fate",
+      id: "N15", chapter: 6, order: 15, title: "临湖殿", place: "玄武门内",
+      beats: [
+        [
+          "六月初四，清晨。",
+          "玄武门内，往北是临湖殿。你带人停在殿侧。",
+          "天光一点点亮起来。远处的马蹄声由远及近，不紧不慢。",
+          "李建成、李元吉带着几个从骑进了玄武门。"
+        ],
+        [
+          "走到临湖殿前，两个人停住了。",
+          "李建成忽然勒马，看看左右，又抬头看看殿上的瓦。他脸上起了疑。",
+          "李元吉先动了手。他回身一箭射来，箭从你耳边过去，钉在后面的树上。第二箭，弦断了。"
+        ],
+        [
+          "李建成在马上，正往门那边看。",
+          "门洞里的七十骑，还没动。",
+          "你手里有弓。"
+        ]
+      ],
+      prompt: "这一箭之后，就没有回头路了。",
+      choices: [
+        {
+          key: "甲", text: "放箭。射李建成。",
+          effects: { prestige: 2, heart: -1, rift: 2 },
+          next: [{ to: "N16", outcome: [[
+            "你举起弓。",
+            "李建成正在马上转身。箭出去的时候，他还在看门。",
+            "他中箭了，身子往前一栽，从马上掉下来，掉在离门不到十步的地方。",
+            "李元吉弃了弓，往马厩那边跑。尉迟敬德带着骑追过去。那边的喊声，一声比一声短，然后就断了。",
+            "尉迟敬德回来的时候，手里提着两个人的头。",
+            "他把头挂在城楼上。外面的兵喊了一阵，慢慢就散了。"
+          ]], brief: "你自己动的手。这一箭，你后来做了二十三年的皇帝，也没能把它忘掉。" }]
+        },
+        {
+          key: "乙", text: "先喊一声「大哥」。",
+          effects: { prestige: 1, heart: 1, rift: 1 },
+          next: [
+            {
+              cond: { stat: "heart", op: ">=", value: 7 },
+              to: "N16",
+              outcome: [[
+                "「大哥。」",
+                "你的声音不大，可门洞里静，他听见了。",
+                "李建成勒住马，回过头来。他脸上先是疑惑，然后忽然明白了什么。",
+                "「二郎……」他张了张嘴，没说完。",
+                "李元吉的第二箭射过来。尉迟敬德扑上去，箭射穿了他的手臂。",
+                "你的人冲上去，把元吉按倒。李建成坐在马上，一直没有动。",
+                "「你走吧。」你说。",
+                "他愣了半晌，忽然笑了，笑得很难看：「你放我走，明天我就得杀你。」",
+                "「那就明天再说。」",
+                "他走了。第二天，东宫上了表，请立秦王为太子。"
+              ]],
+              brief: "你喊了一声大哥，他就真的停下来了。有些事，原来可以不那样。"
+            },
+            {
+              to: "N16",
+              outcome: [[
+                "「大哥。」",
+                "李建成勒住马，回头。",
+                "李元吉的箭在这时候到了。尉迟敬德扑上去挡，箭射穿了他的手臂。",
+                "你抬手，一箭射出去。",
+                "李建成从马上掉下来。",
+                "他倒在地上的时候，眼睛还睁着，看着你的方向。"
+              ]],
+              brief: "你喊了他，他也回头了。可这一声大哥，终究只换来他一瞬的犹豫。"
+            }
+          ]
+        },
+        {
+          key: "丙", text: "先封门，再动手。",
+          effects: { wit: 2, prestige: 1 },
+          next: [{ to: "N16", outcome: [[
+            "你抬了抬手。",
+            "玄武门的大门在一阵闷响里合上，门闩落下去。",
+            "李建成听见声音，回过头，脸一下白了。他猛地抽马，往门那边冲。",
+            "李元吉先射了一箭，射偏。第二箭，弦断了。",
+            "你举起弓。李建成正在马上，往门那边看。",
+            "箭出去。他从马上掉下来，掉在离门不到十步的地方。",
+            "门外的东宫兵撞了两个时辰的门。尉迟敬德把头挂上城楼，他们就散了。"
+          ]], brief: "你先把门关上，再动手。这样，里面的事，外面的人就只能听着。" }]
+        },
+        {
+          key: "丁", text: "放他们走。今天不动手。",
+          effects: { prestige: -2, heart: 1 },
+          next: [
+            {
+              cond: { stat: "favor", op: ">=", value: 5 },
+              to: "E04",
+              outcome: [[
+                "你把手放下。",
+                "「让他们走。」",
+                "尉迟敬德回头看你，眼睛都红了：「大王！」",
+                "「让他们走。」",
+                "李建成和李元吉出了玄武门。他们走得很慢，一路回头。",
+                "三天后，父亲下诏：秦王世民，就藩洛阳。",
+                "你走了。长安的事，从此与你无关。"
+              ]]
+            },
+            {
+              to: "E09",
+              outcome: [[
+                "你把手放下。",
+                "「让他们走。」",
+                "李建成出了玄武门，没有回东宫，直接去了太极宫。",
+                "当天下午，诏书下来：秦王世民，谋逆，削爵，下狱。",
+                "你在狱里待了七天。第八天早上，有人送来一杯酒。"
+              ]]
+            }
+          ]
+        }
+      ]
+    },
+
+    N16: {
+      tier: "fate",
+      id: "N16", chapter: 6, order: 16, title: "海池", place: "太极宫",
+      beats: [
+        [
+          "东宫和齐王府的兵围在玄武门外，两千多人，撞门。",
+          "尉迟敬德提着两个人的头上了城楼，把头挂在城头。",
+          "外面的喊声先是乱，然后一点一点低下去。有人丢了兵器，有人往后退，退着退着就成了跑。",
+          "你上马，往宫内去。身上的甲没换，衣袖上有血。"
+        ],
+        [
+          "海池上，一条船。",
+          "父亲坐在船里，裴寂在侧，还有萧瑀、陈叔达。船停在水中央，桨不划了。",
+          "你的马蹄声到岸边，父亲抬起头。",
+          "「谁在外面？」",
+          "「臣李世民。」",
+          "船里静了。父亲从船里站起来，船晃了一下。他扶住船舷，看清了你身上的甲，还有血。",
+          "「你——」",
+          "「大哥、四弟谋乱，儿臣不得已，已诛之。」",
+          "父亲站在船里，很久没有坐下。水面上有风，吹得他衣角往一边翻。最后他慢慢坐回去，说了一句：「就依你们。」",
+          "内侍捧来笔墨。他的手抖，写了两遍才写清楚。手敕传出去的时候，玄武门外的兵，一队一队地退了。"
+        ],
+        [
+          "天黑了。秦王府里，人进人出。",
+          "东宫、齐王府的男丁，怎么处置。东宫的旧臣，比如那个叫魏征的，一直劝太子早些杀你的，怎么处置。齐王妃，怎么安置。",
+          "这几件事，都有人报了名目上来，等你一句话。",
+          "魏征被带到堂上，一身旧衣，站得笔直。",
+          "「你从前在东宫，几次劝太子杀我。」",
+          "「是。」",
+          "「为什么？」",
+          "「太子若听我的话，今日这堂上坐的，就不是秦王。」"
+        ]
+      ],
+      prompt: "这座城，现在是你的了。",
+      choices: [
+        {
+          key: "甲", text: "尽诛诸子，但用东宫旧臣。留魏征。",
+          effects: { prestige: 2, heart: 1 },
+          flags: { jian: true },
+          next: [{ to: "END", outcome: [[
+            "「男丁尽诛。旧臣，量才录用。」",
+            "堂上有人愣了一下：「魏征也留？」",
+            "「留。」你说，「他说的是实话。」",
+            "魏征看着你，看了很久，躬身下去：「臣，愿为陛下效死。」",
+            "那一夜，东宫和齐王府的十个孩子，一个也没有活下来。",
+            "你坐在堂上，听着外面的动静，一直坐到天亮。"
+          ]], brief: "你杀了所有的侄儿，却留下了一个敢骂你的人。这两件事，后来都写进了史书。" }]
+        },
+        {
+          key: "乙", text: "只诛首恶，幼者流放。旧臣量才录用。",
+          effects: { heart: 2, prestige: -1 },
+          flags: { jian: true },
+          next: [{ to: "END", outcome: [[
+            "「首恶已诛。诸子年幼的，流岭南，不要杀。」",
+            "「秦王，斩草不除根……」",
+            "「根不在孩子身上。」你说，「在我身上。」",
+            "魏征被带上来，你留了他，让他做谏议大夫。",
+            "朝中有人说你宽，宽得让人心里发凉。也有人说，这是做给天下看的。",
+            "你自己知道，这两样都有。"
+          ]], brief: "你留了活口，也留了后患。你赌的是，二十年后，他们记得的是你的宽。" }]
+        },
+        {
+          key: "丙", text: "尽诛诸子，旧臣一个不用。",
+          effects: { prestige: 2, heart: -2 },
+          next: [{ to: "END", outcome: [[
+            "「男丁尽诛。东宫旧臣，一个不留。」",
+            "魏征被押下去的时候，回头看了你一眼，什么也没说。",
+            "那一夜，长安城里杀了很多年。血从东宫一直流到街上。",
+            "第二天上朝，满殿的人低着头，没有一个人敢看你的眼睛。"
+          ]], brief: "你把所有可能反对你的人，都杀在了这一夜。往后，就真的没有人反对你了。" }]
+        },
+        {
+          key: "丁", text: "都交给父皇处置。我不碰。",
+          effects: { heart: 3, prestige: -2 },
+          next: [{ to: "END", outcome: [[
+            "「这些事，请父皇定。」",
+            "父亲在船上听了，很久没说话。最后他说：「你倒是干净。」",
+            "他下旨：诸子流放，旧臣不究，魏征放归田里。",
+            "朝野都说秦王仁厚。也有人私下说，秦王这是不敢担。",
+            "你听见了，没有辩解。"
+          ]], brief: "你把刀递给了父亲。干净是干净了，可这座城从此知道，你下不了手。" }]
+        }
+      ]
+    }
+
+  },
+
+  endings: {
+
+    E01: {
+      id: "E01", title: "贞观", rank: "S", kind: "皇帝", chapter: 6,
+      hint: "玄武门之后，人心未散，且用了东宫旧人。",
+      text: [
+        "武德九年八月，你即皇帝位。明年正月，改元贞观。",
+        "你留下魏征，让他做谏议大夫。第一次上朝，他就当着满殿的人驳了你的话。你脸都青了，散朝之后在殿上坐了很久，最后说了一句：「他说得对。」",
+        "此后二十三年，你杀过的人、认过的错、改过的诏，都写进了史书。有人说你是明君，有人说你手上血没干。",
+        "你自己知道，这两样都是你。"
+      ],
+      epitaph: "他杀兄逼父，然后用了二十三年，让这件事变得可以被原谅。"
+    },
+
+    E02: {
+      id: "E02", title: "天可汗", rank: "A", kind: "皇帝", chapter: 6,
+      hint: "得了天下，但人心未附。",
+      text: [
+        "武德九年八月，你即皇帝位。",
+        "你用兵如神，四夷来朝，西北诸部尊你为「天可汗」。版图比父亲在时大了一倍。",
+        "可朝堂上没有人敢驳你。你问一件事，满殿的人都说「陛下圣明」。",
+        "有一次你故意说错了一句话，想看看有没有人纠正。没有人。",
+        "你坐在那把椅子上，忽然想起很多年前，母亲说过的一句话：「这个家不是靠血缘撑着的，是靠人撑着的。」"
+      ],
+      epitaph: "他赢了所有的仗，也赢了所有人，只是没有人肯对他说一句真话。"
+    },
+
+    E03: {
+      id: "E03", title: "血冠", rank: "A", kind: "皇帝", chapter: 6,
+      hint: "得位，但人心尽失。",
+      text: [
+        "武德九年八月，你即皇帝位。",
+        "登基那天，满殿的人跪着，没有一个人抬头。",
+        "你杀的人太多了。东宫、齐王府、旧臣、降将，血迹从玄武门一直铺到太极殿。",
+        "头几年，天下很安静。安静得像一口井。",
+        "夜里你常常一个人在殿上坐着，听外面的风声。有一回你问身边的内侍：「你说，他们怕我，还是恨我？」",
+        "内侍跪下，不敢答。"
+      ],
+      epitaph: "他坐上了那把椅子，椅子底下是空的。"
+    },
+
+    E04: {
+      id: "E04", title: "善终的秦王", rank: "B", kind: "藩王", chapter: 6,
+      hint: "没有走进玄武门，带着兵去了封地。",
+      text: [
+        "你没有走进玄武门。",
+        "你交了兵，带着家眷去了封地。走的那天，长安下着小雨。",
+        "你在封地活到了六十岁。有酒，有马，有一群跟了你半辈子的旧部。",
+        "有一年秋天，你喝多了，跟身边的人说起玄武门那道门闩，说到一半，停住了。",
+        "「算了。」你说，「都过去了。」"
+      ],
+      epitaph: "他一生没有输过一场仗，除了那一场。"
+    },
+
+    E05: {
+      id: "E05", title: "洛阳天子", rank: "B", kind: "半壁之君", chapter: 5,
+      hint: "分陕而治，去了洛阳。",
+      text: [
+        "你去了洛阳。",
+        "天子的旌旗立在城头，陕西的地、洛阳的兵，都归你节制。半个天下，从这一天起姓李，也姓秦。",
+        "你在洛阳修了宫室，开了府库，招了学士。长安的诏书来了，你接；长安要兵，你给。",
+        "可你一次也没有回去过。",
+        "父亲死的那年，你在洛阳的城头上站了一夜。"
+      ],
+      epitaph: "他有了自己的天下，只是比原来那个小了一半。"
+    },
+
+    E06: {
+      id: "E06", title: "废为庶人", rank: "C", kind: "幽禁", chapter: 5,
+      hint: "告发失败，父亲不再信你。",
+      text: [
+        "你告发了昆明池的事。",
+        "父亲问了一句：「王晊是什么人？」",
+        "「东宫率更丞。」",
+        "「东宫的人，来告东宫的状。」他慢慢地说，「二郎，你要朕信谁？」",
+        "三日后，诏书下来：削爵，幽于别馆。",
+        "你在别馆里住了很多年。窗外有棵槐树，每年六月开一次花。"
+      ],
+      epitaph: "他算准了每一场仗，没算准父亲的心。"
+    },
+
+    E07: {
+      id: "E07", title: "功高不赏", rank: "C", kind: "闲废", chapter: 5,
+      hint: "交出兵权，且军功太高。",
+      text: [
+        "你交了兵符。",
+        "头一年，父亲还常派人来问。第二年，问的人少了。第三年，你的名字只在节庆的名单上出现。",
+        "你打下的那些地方，换了别人去守。你带出来的将，一个一个被调走、被贬、被忘掉。",
+        "你在府里读书，喝酒，偶尔在院子里射几箭。箭靶旧了，没人换。",
+        "死的那天，长安下了雨。送葬的人不多。"
+      ],
+      epitaph: "他替这个家打完了所有的仗，然后被这个家忘了。"
+    },
+
+    E08: {
+      id: "E08", title: "玄武门之败", rank: "D", kind: "身死", chapter: 6,
+      hint: "动手太早，手里的牌不够。",
+      text: [
+        "你动了手。",
+        "可你手里的兵太少，东宫和齐王府的兵比你想的多。",
+        "尉迟敬德死在门洞里，身上中了十几箭。你被押到父亲面前的时候，天已经亮了。",
+        "父亲没有看你。他只说了一句：「朕的儿子，怎么成了这个样子。」"
+      ],
+      epitaph: "他动了手，但动手那天，他手里没有足够的牌。"
+    },
+
+    E09: {
+      id: "E09", title: "东宫之刃", rank: "D", kind: "身死", chapter: 5,
+      hint: "没有先发，被人先动了手。",
+      text: [
+        "你没有动。",
+        "他们动了。",
+        "一杯酒，一场宴，一夜之间。你到死都没弄明白，是哪一步走错了。",
+        "后来史书上只写了一行：「秦王世民薨，年二十九。」"
+      ],
+      epitaph: "他什么都看明白了，只是没有动手。"
+    },
+
+    E10: {
+      id: "E10", title: "雁门不归", rank: "D", kind: "身死", chapter: 2,
+      hint: "十六岁，三十骑，冲进了数万骑。",
+      text: [
+        "三十骑冲进突厥的阵里，像一把石子撒进河里。",
+        "你没能回来。",
+        "雁门的围后来解了。李家的二郎没有回来。",
+        "父亲在晋阳接到消息，坐了一整夜。第二天照常升帐，只是从此不再提「二郎」这两个字。"
+      ],
+      epitaph: "他死在一场本来不该他打的仗里。"
+    },
+
+    E11: {
+      id: "E11", title: "晋阳之败", rank: "D", kind: "身死", chapter: 3,
+      hint: "起兵这一步，走错了。",
+      text: [
+        "晋阳的兵还没出城，就散了。",
+        "王威、高君雅的人围了留守府。父亲被押上囚车，送往江都。",
+        "你在城门口看见他最后一眼，他没有看你。",
+        "李家没有反。李家也就没有了。"
+      ],
+      epitaph: "他没能让父亲反，父亲也没能保住他。"
+    },
+
+    E12: {
+      id: "E12", title: "囚徒", rank: "D", kind: "幽禁", chapter: 5,
+      hint: "兵权被夺，困在府里。",
+      text: [
+        "你没有交出兵权，也没有走成。",
+        "敕书下来：秦王世民，久病不愈，宜静养，秦王府护军，暂归齐王节制。",
+        "你的门口多了两队兵。他们不拦你出门，只跟着你。",
+        "你被关在自己的府里，听着外面的天下，一天天与自己无关。"
+      ],
+      epitaph: "他被关在自己的府里，听着外面的天下，一天天与自己无关。"
+    }
+
+  }
+};
+
+</script>
+<script>
+/* 叙事引擎。不依赖 DOM 之外的库。 */
+/* ==================== 引擎 ==================== */
+(function () {
+  'use strict';
+
+  var DATA = window.LSM_DATA || {};
+  if (!DATA.nodes) { console.error('LSM_DATA 未加载'); return; }
+
+  var SAVE_KEY = 'lsm.v1.save';
+  var UNLOCK_KEY = 'lsm.v1.unlocked';
+
+  var STAT_KEYS = Object.keys(DATA.stats);
+  var CHAPTERS = {};
+  DATA.chapters.forEach(function (c) { CHAPTERS[c.n] = c; });
+
+  var NODE_LIST = Object.keys(DATA.nodes).sort(function (a, b) {
+    return DATA.nodes[a].order - DATA.nodes[b].order;
+  });
+  var TOTAL = NODE_LIST.length;
+
+  var CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  var state = null;
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------------- 存档 ---------------- */
+
+  function storeGet(k, fb) {
+    try {
+      var raw = localStorage.getItem(k);
+      return raw ? JSON.parse(raw) : fb;
+    } catch (e) { return fb; }
+  }
+  function storeSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+
+  function save() { if (state) storeSet(SAVE_KEY, state); }
+  function loadSave() { return storeGet(SAVE_KEY, null); }
+  function clearSave() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  }
+
+  function unlocked() { return storeGet(UNLOCK_KEY, []); }
+  function unlock(id) {
+    var a = unlocked();
+    if (a.indexOf(id) < 0) { a.push(id); storeSet(UNLOCK_KEY, a); }
+    renderHome();
+  }
+
+  /* ---------------- 状态 ---------------- */
+
+  function newState() {
+    var st = { stats: {}, flags: {}, history: [], chapter: 0, nodeId: null,
+               cursor: 0, ocursor: 0, phase: 'beat', showChapter: false,
+               deltas: [], last: null, endingId: null, v: 1 };
+    STAT_KEYS.forEach(function (k) { st.stats[k] = DATA.stats[k].initial; });
+    return st;
+  }
+
+  /* ---------------- 条件 ---------------- */
+
+  function condOK(cond) {
+    if (!cond) return true;
+    if (cond.all) return cond.all.every(condOK);
+    var v = state.stats[cond.stat] || 0;
+    switch (cond.op) {
+      case '>=': return v >= cond.value;
+      case '<=': return v <= cond.value;
+      case '>': return v > cond.value;
+      case '<': return v < cond.value;
+      case '==': return v === cond.value;
+      default: return true;
+    }
+  }
+
+  /* 决策层级属于节点，不属于单个选项。
+     节点上写了 tier 就用它；老数据若只标在选项上，取第一条作兜底。 */
+  function nodeTier(node) {
+    if (node.tier === 'fate' || node.tier === 'pivot') return node.tier;
+    for (var i = 0; i < node.choices.length; i++) {
+      var t = node.choices[i].tier;
+      if (t === 'fate' || t === 'pivot') return t;
+    }
+    return '';
+  }
+
+  function edgeOf(entry) {
+    var node = DATA.nodes[entry.node];
+    var choice = null;
+    for (var i = 0; i < node.choices.length; i++) {
+      if (node.choices[i].key === entry.key) { choice = node.choices[i]; break; }
+    }
+    return choice ? choice.next[entry.ei] : null;
+  }
+
+  /* ---------------- 渲染骨架 ---------------- */
+
+  function showScreen(name) {
+    $$('.screen').forEach(function (s) { s.classList.remove('is-active'); });
+    var el = document.getElementById('screen-' + name);
+    if (el) el.classList.add('is-active');
+    window.scrollTo(0, 0);
+  }
+
+  function render(html, opts) {
+    opts = opts || {};
+    var page = $('#page');
+    page.className = 'page' + (opts.cls ? ' ' + opts.cls : '');
+    page.innerHTML = html;
+    void page.offsetWidth;
+    page.classList.add('in');
+    window.scrollTo(0, 0);
+    $('#hint').classList.toggle('hidden', !!opts.noHint);
+    $('#stage').classList.toggle('static', !!opts.noHint);
+    renderStatBar();
+    updateProgress();
+  }
+
+  function updateProgress() {
+    if (!state) return;
+    var node = DATA.nodes[state.nodeId];
+    if (!node) return;
+    var pct = state.phase === 'ending' ? 100 : Math.round(((node.order - 1) / TOTAL) * 100);
+    $('#pbar-fill').style.width = pct + '%';
+    var c = CHAPTERS[node.chapter];
+    $('#chapter-label').textContent = '第' + (CN[c.n] || c.n) + '章 · ' + c.title;
+  }
+
+  function renderStatBar() {
+    if (!state) return;
+    var bar = $('#statbar');
+    bar.innerHTML = STAT_KEYS.map(function (k) {
+      var s = DATA.stats[k];
+      var v = state.stats[k];
+      var danger = (k === 'rift' && v >= 6) ? ' danger' : '';
+      return '<div class="stat' + danger + '" data-k="' + k + '">' +
+        '<div class="stat-top"><span class="stat-name">' + esc(s.name) + '</span>' +
+        '<span class="stat-val">' + v + '</span></div>' +
+        '<div class="stat-bar"><i style="width:' + (v * 10) + '%"></i></div></div>';
+    }).join('');
+  }
+
+  /* ---------------- 页 ---------------- */
+
+  function parasHTML(list, lead) {
+    return list.map(function (p, i) {
+      var cls = 'para' + (lead && i === 0 ? ' lead' : '');
+      return '<p class="' + cls + '">' + esc(p) + '</p>';
+    }).join('');
+  }
+
+  function renderChapterPage() {
+    var node = DATA.nodes[state.nodeId];
+    var c = CHAPTERS[node.chapter];
+    render(
+      '<div class="chapter">' +
+        '<div class="ch-num-ghost">' + (CN[c.n] || c.n) + '</div>' +
+        '<div class="ch-no">第' + (CN[c.n] || c.n) + '章</div>' +
+        '<h1 class="ch-title">' + esc(c.title) + '</h1>' +
+        '<div class="ch-meta">' + esc(c.year) + ' · ' + esc(c.place) + '</div>' +
+        '<div class="ch-rule"></div>' +
+        '<div class="ch-epigraph">「' + esc(c.epigraph) + '」</div>' +
+      '</div>',
+      { cls: 'is-chapter' }
+    );
+  }
+
+  function renderBeat() {
+    var node = DATA.nodes[state.nodeId];
+    render(parasHTML(node.beats[state.cursor], state.cursor === 0));
+  }
+
+  function renderChoice() {
+    var node = DATA.nodes[state.nodeId];
+    var t = nodeTier(node);
+    var tag = t === 'fate' ? '命途' : (t === 'pivot' ? '抉择' : '');
+    var html = (tag ? '<div class="tier tier-' + t + '">' + tag + '</div>' : '') +
+      '<p class="prompt">' + esc(node.prompt) + '</p><div class="choices">';
+    node.choices.forEach(function (c, i) {
+      html += '<button class="choice" data-i="' + i + '">' +
+        '<span class="choice-key">' + esc(c.key) + '</span>' +
+        '<span>' + esc(c.text) + '</span></button>';
+    });
+    html += '</div>';
+    render(html, { noHint: true, cls: 'is-choice' });
+
+    $$('.choice').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        choose(parseInt(btn.getAttribute('data-i'), 10));
+      });
+    });
+    state.phase = 'choice';
+    save();
+  }
+
+  function renderOutcome() {
+    var entry = state.last;
+    var edge = edgeOf(entry);
+    var list = edge.outcome;
+    var last = state.ocursor >= list.length - 1;
+
+    var html = '';
+    if (state.ocursor === 0 && state.deltas.length) {
+      html += '<div class="deltas">' + state.deltas.map(function (d) {
+        var nm = DATA.stats[d.key] ? DATA.stats[d.key].name : d.key;
+        return '<span class="delta ' + (d.d > 0 ? 'up' : 'down') + '">' +
+          nm + (d.d > 0 ? ' +' : ' ') + d.d + '</span>';
+      }).join('') + '</div>';
+    }
+    html += parasHTML(list[state.ocursor], false);
+    if (last && edge.brief) {
+      html += '<div class="brief">' + esc(edge.brief) + '</div>';
+    }
+    render(html, { noHint: !last });
+    state.phase = 'outcome';
+    save();
+  }
+
+  /* ---------------- 推进 ---------------- */
+
+  function enterNode(id) {
+    if (id === 'END') { finish('END'); return; }
+    if (DATA.endings[id]) { finish(id); return; }
+    var node = DATA.nodes[id];
+    if (!node) { finish('E11'); return; }
+
+    state.nodeId = id;
+    state.cursor = 0;
+    state.ocursor = 0;
+    state.phase = 'beat';
+    if (node.chapter !== state.chapter) {
+      state.chapter = node.chapter;
+      state.showChapter = true;
+    } else {
+      state.showChapter = false;
+    }
+    showScreen('read');
+    if (state.showChapter) renderChapterPage(); else renderBeat();
+    save();
+  }
+
+  function advance() {
+    if (!state || state.phase === 'ending') return;
+    if (state.showChapter) {
+      state.showChapter = false;
+      renderBeat();
+      return;
+    }
+    if (state.phase === 'choice') return;
+
+    if (state.phase === 'outcome') {
+      var edge = edgeOf(state.last);
+      state.ocursor++;
+      if (state.ocursor < edge.outcome.length) { renderOutcome(); return; }
+      var to = edge.to;
+      state.last = null;
+      state.ocursor = 0;
+      enterNode(to);
+      return;
+    }
+
+    var node = DATA.nodes[state.nodeId];
+    state.cursor++;
+    if (state.cursor < node.beats.length) {
+      renderBeat();
+    } else {
+      renderChoice();
+    }
+  }
+
+  function choose(i) {
+    if (!state || state.phase !== 'choice') return;
+    var node = DATA.nodes[state.nodeId];
+    var c = node.choices[i];
+    if (!c) return;
+
+    var ei = 0;
+    for (var j = 0; j < c.next.length; j++) {
+      if (condOK(c.next[j].cond)) { ei = j; break; }
+      ei = j;
+    }
+
+    var deltas = [];
+    Object.keys(c.effects || {}).forEach(function (k) {
+      var before = state.stats[k] || 0;
+      var after = clamp(before + c.effects[k], 0, 10);
+      if (after !== before) deltas.push({ key: k, d: after - before });
+      state.stats[k] = after;
+    });
+    Object.keys(c.flags || {}).forEach(function (k) {
+      if (c.flags[k]) state.flags[k] = true;
+    });
+
+    state.last = { node: node.id, key: c.key, ei: ei };
+    state.ocursor = 0;
+    state.deltas = deltas;
+    state.history.push({ node: node.id, key: c.key, ei: ei, deltas: deltas.slice() });
+
+    renderOutcome();
+  }
+
+  /* ---------------- 结局 ---------------- */
+
+  function resolveEnding() {
+    var s = state.stats, f = state.flags;
+    if (s.heart <= 3) return 'E03';
+    if (s.heart >= 7 && f.jian) return 'E01';
+    return 'E02';
+  }
+
+  function finish(id) {
+    if (id === 'END') id = resolveEnding();
+    var e = DATA.endings[id];
+    if (!e) e = DATA.endings.E02;
+
+    state.endingId = id;
+    state.phase = 'ending';
+    clearSave();
+    unlock(id);
+
+    var statsHTML = STAT_KEYS.map(function (k) {
+      var s = DATA.stats[k], v = state.stats[k];
+      var danger = (k === 'rift' && v >= 6) ? ' danger' : '';
+      return '<div class="fs' + danger + '">' +
+        '<div class="fs-top"><span class="fs-name">' + esc(s.name) + '</span>' +
+        '<span class="fs-val">' + v + '</span></div>' +
+        '<div class="fs-bar"><i style="width:' + (v * 10) + '%"></i></div></div>';
+    }).join('');
+
+    var flagKeys = Object.keys(state.flags).filter(function (k) { return state.flags[k]; });
+    var flagsHTML = flagKeys.length
+      ? '<div class="d-flags" style="margin-top:22px">' + flagKeys.map(function (k) {
+          return '<span class="d-flag">' + esc(DATA.meta.flagLabels[k] || k) + '</span>';
+        }).join('') + '</div>'
+      : '';
+
+    var pivots = state.history.filter(function (h) {
+      return nodeTier(DATA.nodes[h.node]) !== '';
+    }).map(function (h) {
+      var node = DATA.nodes[h.node];
+      var c = node.choices.filter(function (x) { return x.key === h.key; })[0];
+      return '<div class="pivot"><b>' + esc(node.title) + '</b>　' + esc(c.text) +
+        '<span>' + esc(edgeOf(h).brief || '') + '</span></div>';
+    }).join('');
+
+    var html =
+      '<div class="end-rank rank-' + esc(e.rank) + '">' + esc(e.rank) + '</div>' +
+      '<div class="end-kind">' + esc(e.kind) + '</div>' +
+      '<h1 class="end-title">' + esc(e.title) + '</h1>' +
+      '<div class="end-rule"></div>' +
+      '<div class="end-text">' + parasHTML(e.text, false) + '</div>' +
+      '<div class="end-epitaph">「' + esc(e.epitaph) + '」</div>' +
+      '<div class="end-panel">' +
+        '<h3>这一局，你留下了什么</h3>' +
+        '<div class="final-stats">' + statsHTML + '</div>' +
+        flagsHTML +
+        (pivots ? '<div class="pivots"><h3 style="margin:26px 0 12px">转折</h3>' + pivots + '</div>' : '') +
+      '</div>' +
+      '<div class="end-actions">' +
+        '<button class="btn primary" id="btn-again">再走一局</button>' +
+        '<button class="btn" id="btn-gal">结局图鉴</button>' +
+      '</div>';
+
+    $('#end-wrap').innerHTML = html;
+    showScreen('end');
+    $('#btn-again').addEventListener('click', startNew);
+    $('#btn-gal').addEventListener('click', function () { showScreen('gallery'); renderGallery(); });
+  }
+
+  /* ---------------- 首页 / 图鉴 ---------------- */
+
+  function renderHome() {
+    var un = unlocked();
+    var total = Object.keys(DATA.endings).length;
+    $('#hero-foot').textContent = un.length
+      ? '已解锁 ' + un.length + ' / ' + total + ' 种结局'
+      : '历史推演 · 主干依史，分支虚构';
+    var sv = loadSave();
+    $('#btn-continue').hidden = !sv;
+  }
+
+  function renderGallery() {
+    var un = unlocked();
+    var ids = Object.keys(DATA.endings);
+    $('#gal-counter').textContent = '结局图鉴 ' + un.length + ' / ' + ids.length;
+    $('#gal-sub').textContent = un.length >= ids.length
+      ? '全部结局已解锁。'
+      : '已解锁 ' + un.length + ' 种。每种结局都对应一条真实可达的路。';
+
+    $('#gal-grid').innerHTML = ids.map(function (id) {
+      var e = DATA.endings[id];
+      var got = un.indexOf(id) >= 0;
+      if (!got) {
+        return '<div class="card locked">' +
+          '<div class="card-rank">?</div>' +
+          '<div class="card-body"><div class="card-title">未解锁</div>' +
+          '<div class="card-desc">' + esc(e.hint || '还没有走到这里。') + '</div></div></div>';
+      }
+      return '<div class="card rank-' + esc(e.rank) + '">' +
+        '<div class="card-rank">' + esc(e.rank) + '</div>' +
+        '<div class="card-body"><div class="card-title">' + esc(e.title) + '</div>' +
+        '<div class="card-desc">' + esc(e.epitaph) + '</div></div></div>';
+    }).join('');
+  }
+
+  /* ---------------- 抽屉 ---------------- */
+
+  function renderDrawer() {
+    if (!state) return;
+    var html = STAT_KEYS.map(function (k) {
+      var s = DATA.stats[k], v = state.stats[k];
+      var danger = (k === 'rift' && v >= 6) ? ' danger' : '';
+      return '<div class="d-stat' + danger + '">' +
+        '<div class="stat-top"><span class="stat-name">' + esc(s.name) + '</span>' +
+        '<span class="stat-val">' + v + ' / 10</span></div>' +
+        '<div class="stat-bar"><i style="width:' + (v * 10) + '%"></i></div>' +
+        '<div style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.7">' +
+          esc(s.desc) + '</div></div>';
+    }).join('');
+
+    var fk = Object.keys(state.flags).filter(function (k) { return state.flags[k]; });
+    html += fk.length
+      ? '<div class="d-flags">' + fk.map(function (k) {
+          return '<span class="d-flag">' + esc(DATA.meta.flagLabels[k] || k) + '</span>';
+        }).join('') + '</div>'
+      : '<div class="d-empty" style="margin-top:14px">还没有留下任何印记。</div>';
+
+    $('#drawer-body').innerHTML = html;
+  }
+
+  function toggleDrawer(force, raw) {
+    var d = $('#drawer'), m = $('#drawer-mask');
+    var open = typeof force === 'boolean' ? force : !d.classList.contains('open');
+    d.classList.toggle('open', open);
+    m.classList.toggle('open', open);
+    if (open && !raw) {
+      if (state) renderDrawer();
+      else $('#drawer-body').innerHTML = '<div class="d-empty">先开始一局。</div>';
+    }
+  }
+
+  function showRules() {
+    $('#drawer-body').innerHTML =
+      '<h2 style="margin-bottom:18px">规则</h2>' +
+      '<div style="font-family:var(--serif);font-size:13.5px;line-height:2.1;color:var(--ink2)">' +
+      '<p style="margin:0 0 14px">六章，十六个抉择，十二种结局。</p>' +
+      '<p style="margin:0 0 14px">六项属性决定你能走多远：<b style="color:var(--gold2);font-weight:400">威望、军功、人心、谋略、父宠、嫌隙</b>。条在顶上，每次选择后即时变化。</p>' +
+      '<p style="margin:0 0 14px">「嫌隙」是危险值——越高，离刀兵越近。</p>' +
+      '<p style="margin:0 0 14px">标<b style="color:var(--red2);font-weight:400">「命途」</b>的抉择会把故事引向不同的结局；标<b style="color:var(--gold2);font-weight:400">「抉择」</b>的改变局势。</p>' +
+      '<p style="margin:0 0 14px">有些结局在第三章就结束了。走错一步，就没有玄武门。</p>' +
+      '<p style="margin:0;color:var(--muted);font-size:12px">历史推演，不是历史教科书。主干依史，分支虚构。</p>' +
+      '</div>';
+    toggleDrawer(true, true);
+  }
+
+  /* ---------------- 启动 ---------------- */
+
+  function startNew() {
+    state = newState();
+    enterNode(DATA.meta.start);
+  }
+
+  function resume(sv) {
+    state = sv;
+    if (!state.stats) state = newState();
+    if (!state.nodeId) { startNew(); return; }
+    showScreen('read');
+    if (state.phase === 'ending' && state.endingId) { finish(state.endingId); return; }
+    if (state.showChapter) renderChapterPage();
+    else if (state.phase === 'choice') renderChoice();
+    else if (state.phase === 'outcome' && state.last) renderOutcome();
+    else renderBeat();
+  }
+
+  function boot() {
+    $('#btn-start').addEventListener('click', function () {
+      clearSave();
+      startNew();
+    });
+    $('#btn-continue').addEventListener('click', function () {
+      var sv = loadSave();
+      if (sv) resume(sv);
+      else startNew();
+    });
+    $('#btn-gallery').addEventListener('click', function () { showScreen('gallery'); renderGallery(); });
+    $('#btn-rules').addEventListener('click', showRules);
+
+    $('#btn-home').addEventListener('click', function () { save(); showScreen('home'); renderHome(); });
+    $('#btn-home2').addEventListener('click', function () { showScreen('home'); renderHome(); });
+    $('#btn-home3').addEventListener('click', function () { showScreen('home'); renderHome(); });
+    $('#btn-gallery2').addEventListener('click', function () { showScreen('gallery'); renderGallery(); });
+    $('#btn-gallery-back').addEventListener('click', function () { showScreen('home'); renderHome(); });
+
+    $('#btn-drawer').addEventListener('click', function () { toggleDrawer(); });
+    $('#drawer-mask').addEventListener('click', function () { toggleDrawer(false); });
+
+    var stage = $('#stage');
+
+    /* 触摸：滚动时不误翻页，一次触摸只推进一次 */
+    var touch = { x: 0, y: 0, t: 0, moved: false, active: false };
+    var suppressClickUntil = 0;
+
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { touch.active = false; return; }
+      var p = e.touches[0];
+      touch.x = p.clientX; touch.y = p.clientY;
+      touch.t = Date.now(); touch.moved = false; touch.active = true;
+    }, { passive: true });
+
+    stage.addEventListener('touchmove', function (e) {
+      if (!touch.active || e.touches.length !== 1) return;
+      var p = e.touches[0];
+      if (Math.abs(p.clientX - touch.x) > 8 || Math.abs(p.clientY - touch.y) > 8) touch.moved = true;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', function (e) {
+      if (!touch.active) return;
+      touch.active = false;
+      if (touch.moved) return;
+      if (Date.now() - touch.t > 700) return;
+      if (e.target.closest && e.target.closest('.choice')) return;
+      if (!state || state.phase === 'choice' || state.phase === 'ending') return;
+      suppressClickUntil = Date.now() + 450;
+      advance();
+    });
+
+    stage.addEventListener('click', function (e) {
+      if (Date.now() < suppressClickUntil) return;
+      if (e.target.closest('.choice')) return;
+      if (!state || state.phase === 'choice' || state.phase === 'ending') return;
+      advance();
+    });
+    $('#hint').addEventListener('click', function (e) { e.stopPropagation(); advance(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if ($('#drawer').classList.contains('open')) { toggleDrawer(false); return; }
+        if ($('#screen-read').classList.contains('is-active')) { save(); showScreen('home'); renderHome(); }
+        return;
+      }
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        if ($('#screen-read').classList.contains('is-active')) {
+          e.preventDefault();
+          if (state && state.phase !== 'choice') advance();
+        }
+        return;
+      }
+      var n = parseInt(e.key, 10);
+      if (n >= 1 && n <= 4 && state && state.phase === 'choice') {
+        choose(n - 1);
+      }
+    });
+
+    renderHome();
+
+    var hash = (location.hash || '').replace('#', '');
+    var sv = loadSave();
+    if (hash === 'gallery') { showScreen('gallery'); renderGallery(); }
+    else if (sv) { renderHome(); }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  /* 调试入口：仅在 URL 带 ?dev=1 时挂出，正常游玩不触发 */
+  try {
+    if (typeof location !== 'undefined' && /[?&]dev=1/.test(location.search || '')) {
+      window.__LSM = {
+        start: startNew,
+        choose: choose,
+        advance: advance,
+        snap: function () { return state; },
+        unlocked: unlocked,
+        renderGallery: renderGallery,
+        DATA: DATA
+      };
+    }
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>

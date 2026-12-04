@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李世民：加冕之前（开发版）</title>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/mobile.css" media="(max-width:720px)">
+</head>
+<body>
+<div id="app">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="screen is-active" id="screen-home">
+    <div class="hero">
+      <div class="seal">唐</div>
+      <h1 class="hero-title">李世民</h1>
+      <p class="hero-sub">加冕之前</p>
+      <div class="hero-rule"></div>
+      <p class="hero-pitch">
+        598 年，他生在武功，是次子。<br>
+        没有兵，没有名分，上面还有一个太子。<br>
+        <b>二十八年之后，他坐在那把椅子上。</b>
+      </p>
+      <p class="hero-meta">六章 · 十六个抉择 · 十二种结局</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="btn-continue" hidden>继续上回</button>
+        <button class="btn primary" id="btn-start">开始</button>
+        <div class="hero-row">
+          <button class="btn" id="btn-gallery">结局图鉴</button>
+          <button class="btn" id="btn-rules">规则</button>
+        </div>
+      </div>
+      <p class="hero-foot" id="hero-foot"></p>
+    </div>
+  </section>
+
+  <!-- ==================== 阅读 ==================== -->
+  <section class="screen" id="screen-read">
+    <header class="readbar">
+      <button class="link" id="btn-home">← 退出</button>
+      <div class="readbar-mid">
+        <span id="chapter-label">第一章</span>
+        <div class="pbar"><i id="pbar-fill"></i></div>
+      </div>
+      <button class="link" id="btn-drawer">状态</button>
+    </header>
+    <div class="stats open" id="statbar"></div>
+    <main class="stage" id="stage">
+      <div class="page" id="page"></div>
+    </main>
+    <div class="hint" id="hint" title="继续">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 结局 ==================== -->
+  <section class="screen" id="screen-end">
+    <header class="readbar">
+      <button class="link" id="btn-home2">← 退出</button>
+      <div class="readbar-mid"><span>终局</span></div>
+      <button class="link" id="btn-gallery2">图鉴</button>
+    </header>
+    <div class="end-wrap" id="end-wrap"></div>
+  </section>
+
+  <!-- ==================== 图鉴 ==================== -->
+  <section class="screen" id="screen-gallery">
+    <header class="readbar">
+      <button class="link" id="btn-home3">← 退出</button>
+      <div class="readbar-mid"><span id="gal-counter">结局图鉴</span></div>
+      <button class="link" id="btn-gallery-back">返回</button>
+    </header>
+    <div class="gal-wrap">
+      <div class="gal-head">
+        <h1>结局图鉴</h1>
+        <p id="gal-sub"></p>
+      </div>
+      <div class="gal-grid" id="gal-grid"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="drawer-mask" id="drawer-mask"></div>
+<aside class="drawer" id="drawer">
+  <h2>当下</h2>
+  <div id="drawer-body"></div>
+</aside>
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+</body>
+</html>

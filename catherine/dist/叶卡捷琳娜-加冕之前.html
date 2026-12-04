@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叶卡捷琳娜：加冕之前</title>
+<meta name="description" content="八章，十二个抉择，十二种结局。一个关于叶卡捷琳娜二世上位之前的历史推演故事。">
+<style>
+/* ============================================================
+   叶卡捷琳娜：加冕之前 · 第三版
+   ============================================================ */
+
+:root {
+  --bg:        #0d0e11;
+  --bg-2:      #121419;
+  --panel:     #16181e;
+  --panel-2:   #1b1e25;
+  --line:      #2a2d36;
+  --line-soft: #21242b;
+  --ink:       #e8e1d3;
+  --ink-dim:   #c3baa8;
+  --muted:     #877f70;
+  --gold:      #c9a961;
+  --gold-2:    #e4cf98;
+  --gold-dim:  #6f5f3a;
+  --red:       #b06a63;
+  --green:     #7d9c80;
+  --blue:      #8fa9cf;
+  --serif:     "Songti SC", "Noto Serif SC", "SimSun", "Georgia", serif;
+  --sans:      -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono:      "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 600px at 50% -20%, rgba(201,169,97,.08), transparent 62%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#app { min-height: 100vh; }
+
+.screen { display: none; }
+.screen.is-active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.screen.is-active { animation: fadeIn .3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-active { animation: none; }
+  .page.in { animation: none; }
+  .hint { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* ============================================================ 首页 */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  line-height: 1.2;
+}
+
+.hero-sub {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.4vw, 24px);
+  letter-spacing: .5em;
+  text-indent: .5em;
+  color: var(--ink-dim);
+}
+
+.hero-rule {
+  width: 90px; height: 1px;
+  margin: 38px 0;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+.hero-pitch {
+  margin: 0 0 46px;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 2.1;
+  color: var(--ink-dim);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.hero-row { display: flex; gap: 12px; width: 100%; }
+.hero-row .btn { flex: 1; }
+
+.btn {
+  appearance: none;
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: .1em;
+  padding: 12px 24px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: .18s;
+  width: 100%;
+}
+
+.btn:hover { border-color: var(--gold-dim); color: var(--gold-2); background: rgba(201,169,97,.06); }
+
+.btn.primary {
+  border-color: var(--gold-dim);
+  color: var(--gold-2);
+  background: rgba(201,169,97,.1);
+  letter-spacing: .16em;
+}
+
+.btn.primary:hover { background: rgba(201,169,97,.18); border-color: var(--gold); }
+
+.hero-foot {
+  margin: 44px 0 0;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+
+/* ============================================================ 顶栏 */
+
+.readbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 26px;
+  background: rgba(13,14,17,.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.link {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: .16s;
+}
+
+.link:hover { color: var(--gold-2); }
+
+.readbar-mid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+}
+
+.readbar-mid > span {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .28em;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.pbar {
+  width: min(220px, 26vw);
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.pbar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  transition: width .5s ease;
+}
+
+.readbar-right { display: flex; gap: 12px; align-items: center; }
+
+.muted { color: var(--muted); font-size: 12px; letter-spacing: .1em; }
+
+/* ============================================================ 舞台（翻页） */
+
+.stage {
+  min-height: calc(100vh - 57px);
+  display: flex;
+  justify-content: center;
+  padding: 7vh 28px 130px;
+  cursor: pointer;
+}
+
+.stage.is-static { cursor: default; }
+
+.page {
+  width: 100%;
+  max-width: 700px;
+  align-self: flex-start;
+}
+
+.page.in { animation: pageIn .34s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.page.is-chapter {
+  align-self: center;
+  text-align: center;
+  padding-top: 2vh;
+}
+
+.page.is-choice {
+  align-self: center;
+  padding-top: 0;
+}
+
+/* 正文 */
+
+.para {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 2.1;
+  color: var(--ink-dim);
+  text-align: justify;
+  text-indent: 2em;
+  margin: 0 0 1.05em;
+}
+
+.para.lead { text-indent: 0; }
+
+.para.lead::first-letter {
+  font-size: 2.1em;
+  line-height: 1;
+  color: var(--gold-2);
+  margin-right: 2px;
+}
+
+.para.lead.ascii::first-letter {
+  font-size: 1em;
+  color: inherit;
+  margin: 0;
+}
+
+/* 章节页 */
+
+.ch-no {
+  font-size: 11px;
+  letter-spacing: .42em;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.ch-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-indent: .2em;
+}
+
+.ch-meta {
+  margin-top: 16px;
+  font-size: 11.5px;
+  letter-spacing: .22em;
+  color: var(--muted);
+}
+
+.ch-rule {
+  width: 1px;
+  height: 46px;
+  margin: 34px auto;
+  background: linear-gradient(180deg, var(--gold-dim), transparent);
+}
+
+.ch-epigraph {
+  margin: 0 auto;
+  max-width: 460px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-style: italic;
+  line-height: 2;
+  color: var(--gold-2);
+  opacity: .9;
+}
+
+/* 抉择页 */
+
+.prompt {
+  margin: 0 0 30px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--ink);
+  text-align: center;
+}
+
+.choices { display: flex; flex-direction: column; gap: 11px; }
+
+.choice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink-dim);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.7;
+  cursor: pointer;
+  transition: .16s;
+}
+
+.choice:hover {
+  border-color: var(--gold-dim);
+  background: var(--panel-2);
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.choice-key {
+  flex: none;
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+/* 结局页 */
+
+.ending-page { text-align: center; padding-top: 1vh; }
+
+.rank {
+  display: inline-grid;
+  place-items: center;
+  width: 56px; height: 56px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--serif);
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+.rank-S { color: var(--gold); }
+.rank-A { color: var(--gold-2); }
+.rank-B { color: var(--blue); }
+.rank-C { color: var(--muted); }
+.rank-D { color: var(--red); }
+
+.ending-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 32px;
+  letter-spacing: .1em;
+  text-indent: .1em;
+}
+
+.ending-kind {
+  margin: 10px 0 30px;
+  font-size: 11.5px;
+  letter-spacing: .3em;
+  color: var(--muted);
+}
+
+.ending-page .para { text-align: justify; }
+
+.epitaph {
+  margin: 32px auto 26px;
+  max-width: 520px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-style: italic;
+  line-height: 1.95;
+  color: var(--gold-2);
+}
+
+.ending-stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 26px 0 30px;
+}
+
+.ending-stat { min-width: 64px; }
+
+.ending-stat .k { font-size: 10.5px; letter-spacing: .2em; color: var(--muted); }
+.ending-stat .v { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+
+.ending-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* 下方箭头 */
+
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  color: var(--gold);
+  cursor: pointer;
+  opacity: .78;
+  z-index: 30;
+  animation: bob 1.7s ease-in-out infinite;
+  transform: translateX(-50%);
+  transition: color .2s, opacity .2s;
+  filter: drop-shadow(0 0 10px rgba(201,169,97,.25));
+}
+
+.hint svg { width: 36px; height: 36px; }
+
+.hint:hover { color: var(--gold); opacity: 1; }
+.hint.is-hidden { display: none; }
+
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 9px); }
+}
+
+/* ============================================================ 回顾 */
+
+.recap-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 44px 28px 90px;
+}
+
+.recap-block { margin-bottom: 40px; }
+
+.recap-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  color: var(--gold);
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.stats { display: flex; flex-direction: column; gap: 13px; }
+
+.stat-row { display: grid; grid-template-columns: 48px 1fr 28px; gap: 12px; align-items: center; }
+.stat-name { font-size: 12.5px; color: var(--ink-dim); letter-spacing: .1em; }
+.stat-bar { height: 4px; background: var(--panel-2); border-radius: 2px; overflow: hidden; }
+.stat-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); transition: width .4s; }
+.stat-row.is-danger .stat-bar i { background: linear-gradient(90deg, #6d3535, var(--red)); }
+.stat-row.is-danger .stat-val { color: var(--red); }
+.stat-val { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; }
+
+.flags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+
+.flag {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--ink-dim);
+  background: var(--panel);
+}
+
+.recap-list { display: flex; flex-direction: column; gap: 12px; }
+
+.recap-item {
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  padding: 16px 18px;
+  background: var(--panel);
+}
+
+.recap-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.recap-ch { font-size: 11px; letter-spacing: .18em; color: var(--gold); }
+.recap-node { font-family: var(--serif); font-size: 16px; }
+.recap-key {
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--gold-2);
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  padding: 1px 7px;
+}
+
+.recap-choice { font-size: 13.5px; color: var(--ink-dim); margin-bottom: 6px; }
+.recap-brief { font-size: 12.5px; color: var(--muted); line-height: 1.9; margin-bottom: 10px; }
+
+.deltas { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.delta {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.delta.up { color: var(--green); border-color: rgba(125,156,128,.4); }
+.delta.down { color: var(--red); border-color: rgba(176,106,99,.4); }
+
+.empty-note {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 2;
+  padding: 20px 0;
+}
+
+/* ============================================================ 图谱 */
+
+.graph-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  height: calc(100vh - 57px);
+}
+
+.graph-canvas {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  background:
+    radial-gradient(700px 500px at 20% 0%, rgba(201,169,97,.04), transparent 60%),
+    var(--bg-2);
+}
+
+.graph-canvas.is-dragging { cursor: grabbing; }
+
+#graph { display: block; width: 100%; height: 100%; }
+
+.graph-hint {
+  position: absolute;
+  left: 16px; bottom: 14px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--muted);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.graph-side {
+  border-left: 1px solid var(--line-soft);
+  padding: 26px 22px;
+  overflow-y: auto;
+  background: var(--panel);
+}
+
+.graph-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  gap: 14px;
+  padding: 40px;
+}
+
+.graph-empty p { margin: 0; font-size: 14px; line-height: 2; }
+
+.side-kicker { font-size: 11px; letter-spacing: .24em; color: var(--gold); margin-bottom: 8px; }
+.side-title { font-family: var(--serif); font-size: 22px; margin: 0 0 6px; letter-spacing: .06em; }
+.side-meta { font-size: 12px; color: var(--muted); letter-spacing: .1em; margin-bottom: 18px; }
+.side-text p { font-size: 13.5px; line-height: 1.9; color: var(--ink-dim); margin: 0 0 10px; }
+
+.g-edge { fill: none; stroke: #333a4a; stroke-width: 1.4; }
+.g-edge.cond { stroke-dasharray: 5 4; stroke: #46506a; }
+.g-edge.hot { stroke: var(--gold); stroke-width: 2.2; }
+
+.g-node rect {
+  fill: #191d26;
+  stroke: #3a4560;
+  stroke-width: 1.2;
+  transition: .16s;
+}
+
+.g-node:hover rect { fill: #202635; stroke: #7d93c0; }
+.g-node .n-title { fill: var(--ink); font-size: 13.5px; }
+.g-node .n-sub { fill: var(--muted); font-size: 10.5px; font-family: var(--mono); }
+
+.g-node.ending rect { fill: #221c14; stroke: #6b5a35; }
+.g-node.ending .n-title { fill: var(--gold-2); }
+.g-node.ending:hover rect { stroke: var(--gold); }
+
+.g-node.best rect { stroke: var(--gold); stroke-width: 1.8; }
+
+.g-node.ghost rect { fill: transparent; stroke: #2c3039; stroke-dasharray: 4 4; }
+.g-node.ghost .n-title { fill: var(--muted); }
+
+/* ============================================================ 结局图鉴 */
+
+.endings-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 44px 28px 80px;
+}
+
+.ending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.e-card {
+  padding: 26px 24px 22px;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+}
+
+.e-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+
+.e-rank {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  flex: none;
+}
+
+.e-title { margin: 0; font-family: var(--serif); font-size: 19px; letter-spacing: .06em; }
+
+.e-kind { font-size: 11px; letter-spacing: .18em; color: var(--muted); margin: 4px 0 14px; }
+
+.e-card p { font-size: 13.5px; line-height: 1.9; color: var(--ink-dim); margin: 0 0 9px; text-align: justify; }
+
+.e-epitaph {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--gold-2);
+}
+
+.ending-empty {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 2.2;
+  color: var(--muted);
+  padding: 80px 20px;
+  grid-column: 1 / -1;
+}
+
+/* ============================================================ 响应式 */
+
+@media (max-width: 860px) {
+  .graph-wrap { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .graph-side { border-left: none; border-top: 1px solid var(--line-soft); max-height: 230px; }
+}
+
+@media (max-width: 620px) {
+  .readbar { padding: 12px 16px; gap: 10px; }
+  .stage { padding: 5vh 20px 110px; }
+  .para { font-size: 17px; }
+  .ch-title { font-size: 30px; }
+  .hero-actions { max-width: 300px; }
+  .recap-wrap { padding: 30px 18px 70px; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="screen is-active" id="screen-home">
+    <div class="hero">
+      <h1 class="hero-title">叶卡捷琳娜</h1>
+      <p class="hero-sub">加冕之前</p>
+      <div class="hero-rule"></div>
+      <p class="hero-pitch">
+        1744 年，一个十四岁的德国公主被带到俄国。<br>
+        她没有钱，没有兵，没有靠山。<br>
+        八章之后，她将坐在那把椅子上。
+      </p>
+      <div class="hero-actions">
+        <button class="btn primary" id="btn-continue" hidden>继续上回</button>
+        <button class="btn primary" id="btn-start">开始游戏</button>
+        <div class="hero-row">
+          <button class="btn" id="btn-graph">分支图谱</button>
+          <button class="btn" id="btn-endings">结局图鉴</button>
+        </div>
+      </div>
+      <p class="hero-foot" id="hero-foot"></p>
+    </div>
+  </section>
+
+  <!-- ==================== 阅读 ==================== -->
+  <section class="screen" id="screen-read">
+    <header class="readbar">
+      <button class="link" id="btn-home">← 返回</button>
+      <div class="readbar-mid">
+        <span id="chapter-label">第一章</span>
+        <div class="pbar"><i id="pbar-fill"></i></div>
+      </div>
+      <button class="link" id="btn-recap">回顾</button>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="page" id="page"></div>
+    </main>
+
+    <div class="hint" id="hint" title="继续">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+        <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 回顾 ==================== -->
+  <section class="screen" id="screen-recap">
+    <header class="readbar">
+      <button class="link" id="btn-home4">← 返回</button>
+      <div class="readbar-mid"><span>回顾</span></div>
+      <div class="readbar-right"><span class="muted" id="recap-sub"></span></div>
+    </header>
+    <div class="recap-wrap">
+      <section class="recap-block">
+        <h2 class="recap-title">当前局势</h2>
+        <div class="stats" id="recap-stats"></div>
+        <div class="flags" id="recap-flags"></div>
+      </section>
+      <section class="recap-block">
+        <h2 class="recap-title">抉择回顾</h2>
+        <div id="recap-list" class="recap-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== 图谱 ==================== -->
+  <section class="screen" id="screen-graph">
+    <header class="readbar">
+      <button class="link" id="btn-home2">← 返回</button>
+      <div class="readbar-mid"><span>分支图谱</span></div>
+      <div class="readbar-right"><button class="link" id="btn-fit">适应</button></div>
+    </header>
+    <div class="graph-wrap">
+      <div class="graph-canvas" id="graph-canvas">
+        <svg id="graph" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="graph-hint">只显示你走到过的部分 · 拖拽平移 · 滚轮缩放</div>
+      </div>
+      <aside class="graph-side" id="graph-side"></aside>
+    </div>
+  </section>
+
+  <!-- ==================== 结局 ==================== -->
+  <section class="screen" id="screen-endings">
+    <header class="readbar">
+      <button class="link" id="btn-home3">← 返回</button>
+      <div class="readbar-mid"><span id="ending-counter">结局图鉴</span></div>
+      <button class="link" id="btn-graph3">图谱</button>
+    </header>
+    <div class="endings-wrap">
+      <div class="ending-grid" id="ending-grid"></div>
+      <p class="ending-empty" id="ending-empty" hidden>还没有解锁任何结局。<br>去把故事走完一遍吧。</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* 由 tools/build.py 自动生成，请勿手改。源文件：tools/content.py */
+window.CTG_DATA = {"meta":{"title":"叶卡捷琳娜：加冕之前","subtitle":"第四版 · 八章 · 十二个抉择 · 十二种结局","version":"4.0","start":"N01","chapterCount":8,"notice":"历史推演故事，不是历史教科书。","flagLabels":{"motherCut":"母亲被逐","peterHate":"彼得恨你","peterDebt":"彼得欠你","saltykov":"萨尔蒂科夫","maid":"阿芙多季娅","politicized":"转向政治","bestuzhev":"与首相结盟","loyal":"告发有功","toast":"那一杯酒"}},"stats":{"wit":{"name":"机敏","desc":"看人、看局、看风向的眼力","initial":3},"heart":{"name":"人心","desc":"让人愿意为你做事、为你死的能力","initial":2},"patience":{"name":"忍耐","desc":"熬得住的程度","initial":3},"fame":{"name":"声望","desc":"宫廷、军队与教会眼里的分量","initial":2},"suspicion":{"name":"嫌疑","desc":"当权者对你的警惕。越高，容错越低","initial":1}},"chapters":[{"n":1,"title":"雪原","year":"1744","place":"莫斯科","epigraph":"她来了，带着一身德国骨头和一本俄语课本。"},{"n":2,"title":"婚床","year":"1745—1752","place":"圣彼得堡","epigraph":"七年，一张床，两个人，谁也不肯先开口。"},{"n":3,"title":"皇孙","year":"1754","place":"夏宫","epigraph":"孩子生下来的第九分钟，就不属于她了。"},{"n":4,"title":"密信","year":"1757—1758","place":"皇村 · 冬宫","epigraph":"首相递来一张纸，纸上写着她的名字。"},{"n":5,"title":"死水","year":"1758—1761","place":"圣彼得堡","epigraph":"她什么都没做。这是她做过最难的事。"},{"n":6,"title":"新皇帝","year":"1762","place":"冬宫","epigraph":"他举杯，为敌人；她举杯，为死人。"},{"n":7,"title":"六月二十八","year":"1762","place":"彼得霍夫 · 圣彼得堡","epigraph":"凌晨两点，有人敲门。"},{"n":8,"title":"罗普沙","year":"1762","place":"冬宫","epigraph":"离彼得堡三十俄里，有一扇装了铁栏杆的窗。"}],"nodes":{"N01":{"id":"N01","chapter":1,"order":1,"title":"病榻","place":"莫斯科 · 戈洛文宫","beats":[["1744年2月，雪橇在冻硬的路面上滑了十一天。","你们从里加过来，一路换马。车厢里冷得像冰窖，母亲把三件斗篷都盖在你身上，自己缩在角落里，一边发抖一边抱怨：路太烂，饭太咸，俄国人身上的味道太重。","她抱怨的时候，手里还在写信。写给柏林，写给巴黎，写给一些你看不清名字的人。每到一个驿站，就有一个你不认识的随从把信接走，第二天那人就不见了。","你什么都没问。你只是把俄语课本又翻了一遍：伊丽莎白，彼得，别斯图热夫，舒瓦洛夫。你把这些人名一个一个念出声，念到舌头发麻。"],["戈洛文宫的门厅里点着几百支蜡烛，热得让人发晕。","伊丽莎白女皇比你想象中更高大。四十出头，皮肤白得反常，穿着一身男式军装改的骑装，腰上挂着剑。她看你的眼神像在看一匹小马：翻开口腔，看牙口。","“这就是那个孩子？”她用俄语问旁边的人，然后又用德语问你，“路上辛苦吗？”","你说：“能为陛下效劳，不辛苦。”你听见自己的声音，很稳，连你自己都有点意外。","她笑了。你母亲抢在前面说了一长串话，女皇听着，脸上的笑慢慢收了回去。"],["然后她把你推到一个人面前。","彼得·费奥多罗维奇，十五岁，瘦得像根芦苇，脸上有天花留下的浅坑，穿着一身不合身的霍尔斯泰因军服。他没有看你，正在用一根手指拨弄桌上的一排锡兵。","“这是你的未婚妻。”女皇说。","他抬起头，看了你一眼，用德语说：“我不喜欢俄国。这里的人都是野蛮人。”然后转身走了。","你母亲的脸白了。你站在原地，忽然意识到一件事：你要嫁的这个人，是个孩子。"],["三天后，你开始发烧。","起先只是喉咙痛。到了夜里，你烧到说胡话，胸口像压了一块石头。医生说是胸膜炎，放了一次血，你晕过去两次。","第五天，你母亲坐在床边，握着你的手哭。她说：“叫牧师来。”她指的是路德宗牧师，你从小受的就是路德宗教育。普鲁士随从已经在门口等着了。","就在这时候，走廊上传来俄语说话声。宫廷派来了一位东正教神父，还有一个女官。她们在门外站定，没有进来，等里面的人回话。"],["你母亲的脸一下变了。她压低声音，几乎是咬着牙说：“他们是来试探的。你要是现在认了他们的神，柏林会怎么看我们？”","你想说，柏林离这里有两千俄里。","但你烧得眼前发黑，只看见母亲的脸，门口普鲁士随从的靴子，和门外那一片听不清的俄语。","这个房间里站着的每一个人，都在等你说一句话，然后把它传出去。"]],"prompt":"你说什么，就会变成什么。","choices":[{"key":"A","text":"请路德宗牧师来。","effects":{"fame":-1,"suspicion":1},"flags":{},"next":[{"to":"N02","outcome":[["普鲁士牧师进来了。他念了很久的经，声音很响，像是故意让门外的人听见。","门外安静了一会儿，然后脚步声响起来，走了。","你母亲松了一口气，握着你的手说：“好孩子。”"],["第二天，宫里传开一句话：那个德国丫头，到底还是外人。","女皇没有再派人来。你的病好了，但你在戈洛文宫的第一印象，也就这样定了下来。"]]}],"brief":"你要的是母亲的安心，代价是这座宫廷的第一印象。"},{"key":"B","text":"请那位东正教神父进来。","effects":{"fame":1,"heart":1},"flags":{},"next":[{"to":"N02","outcome":[["进来的是西蒙·托多尔斯基，你的俄语老师。一个矮胖、戴眼镜、身上有旧羊皮纸味道的神父。","他跪在床边，没有先问你的信仰，只问了一句：“疼吗？”","你说疼。他说：“那就先不念经。”","他握住你的手，用俄语慢慢念祈祷文，念了很久。你跟着他念，一句一句，念错了他就停下来，重来。"],["第二天中午，女皇派人送来一件紫貂里子的斗篷，还有一张纸条，上面只有一行字：“好孩子，快点好起来。”","你母亲站在房间另一头，一动不动。等托多尔斯基走了，她才开口，声音发抖：“你知不知道你刚才做了什么？”","你说：“我在活命。”","她转身走了。当天夜里，你听见隔壁房间有摔东西的声音。"]]}],"brief":"你用一句俄语换了女皇的注意，也换了母亲的沉默。"},{"key":"C","text":"两个都请。谁也不得罪，先把命保住。","effects":{"wit":1,"suspicion":1},"flags":{},"next":[{"to":"N02","outcome":[["两个牧师在门口撞上了。一个说德语，一个说俄语，谁也听不懂谁，场面很难看。","最后是那个女官把两个人劝开，各自回去。","女皇听说后笑了一声：“这孩子倒是周全。”——你不知道那是夸奖还是刀子。"],["但从那天起，两边都不太把你当自己人。"]]}],"brief":"你谁也没得罪，也谁都没交下。"},{"key":"D","text":"谁也不见。只说一句“我累了”，把所有人赶出去。","effects":{},"flags":{},"next":[{"to":"E01","outcome":[["你让人把门关上。","夜里烧到四十度，医生放了三次血。第四天早上，你没有再醒过来。"]]}],"brief":"你把所有人都关在门外，包括能救你的人。"}]},"N02":{"id":"N02","chapter":1,"order":2,"title":"母亲的密信","place":"莫斯科 · 女皇书房","beats":[["你活下来了。","代价是，从今往后，你在所有人眼里都是“那个为了讨好女皇连信仰都能换的小姑娘”。有人佩服，有人不齿，更多的人在观察你下一步怎么走。","彼得照旧玩他的锡兵。他给每个锡兵起了名字，每天点名，谁碰一下他就发火。他从来没问过你病得怎么样。"],["你开始很用功地学俄语。每天夜里，侍女睡了，你还点着灯，背祷文，背宫廷里每一个人的名字和他们的关系。","你知道自己在这座宫里没有根。根要自己长。","七月的一个早上，你被叫到女皇的书房。","她坐在窗边，没有让你坐。桌上摊着一叠信纸，纸边已经磨毛，说明被翻过很多遍。"],["她拿起最上面一张，念了一个名字：拉舍塔迪侯爵。法国驻俄大使，两年前被赶出俄国，上个月又偷偷跑回来，然后被逮住了。","女皇把信纸推到你面前，用俄语问：“这些信，你母亲写给法国人的。你知不知道？”","你的手在裙子底下攥紧了。你母亲确实在写信，你确实见过那些信，你确实问过一次，她让你“别管大人的事”。"],["她不是个有耐心的人，而且她刚刚发现，自己身边有一个外国间谍的线人。","窗外是莫斯科的夏天，蝉在叫。你听见自己的心跳。"]],"prompt":"她等的不是一个答案，是一个可以把你也算进去的理由。","choices":[{"key":"A","text":"“我不知道。母亲从不跟我说这些。”","effects":{"heart":-1,"suspicion":1},"flags":{"motherCut":true},"next":[{"to":"N03","outcome":[["女皇没有立刻说话。她把信一张张收起来，对齐，压上一个铜镇纸。","“你知道吗，你母亲昨晚也是这么说的。一字不差。”她顿了顿，“但是，她说的时候在发抖。你没有。”","她挥了挥手，让你走。你走到门口，她在背后又说了一句：“会哭的人不可怕。”"],["九月底，你母亲被一队近卫骑兵“护送”到边境。官方说法是回国省亲。","你被允许在大公府的窗口看她上车。她穿了件灰斗篷，帽子压得很低，上车前抬头看了一眼窗户。","你不知道她看见你没有。你站在窗帘后面，没有动。","车走了。你站在那里，直到院子里只剩车辙印。然后你去吃了午饭。"]]}],"brief":"你保住了自己，也亲手把母亲送出了俄国。"},{"key":"B","text":"“我知道一些。我劝过她别写，她不听。”","effects":{"suspicion":2,"wit":1},"flags":{},"next":[{"to":"N03","outcome":[["女皇听完，久久不语。最后她说：“你至少比她诚实。但她还是得走。”","九月底，你母亲离开俄国。临走前她从里加托人带了一句话给你：“你会后悔的。你把自己变成了一件工具，还以为那是聪明。”","你把这句话记了很多年。"],["很多年后你才明白，她说对了一半。"]]}],"brief":"你说了半句真话，换来半句体谅。"},{"key":"C","text":"“信是我替她抄的。要罚罚我。”","effects":{},"flags":{},"next":[{"to":"E02","outcome":[["女皇看着你，很久，然后说：“好。那你跟她一起走。”","卫兵进来的时候，你母亲在门口哭得站不住。你没有哭。"]]}],"brief":"你把罪揽到自己身上，历史就把你一起划掉了。"},{"key":"D","text":"不回答，反问：“陛下，您想让我说什么？”","effects":{"wit":1,"suspicion":1},"flags":{},"next":[{"to":"N03","outcome":[["女皇愣了一下，然后笑了，笑得不太高兴。","“你倒会说话。”她说，“会说话的人，我见得多了。”","她让你走了。但你走出去的时候，背后那道目光一直没有移开。"],["九月底，你母亲还是走了。你在窗口看着那辆车，忽然觉得自己学会了一样东西：有些问题，不回答比回答更有用。"]]}],"brief":"你把问题推了回去，也把自己推到了她的视线里。"}]},"N03":{"id":"N03","chapter":2,"order":3,"title":"大婚之夜","place":"圣彼得堡 · 冬宫","beats":[["母亲走后，你在莫斯科又待了一年。","你学俄语、去教堂、记住每一个该记住的名字。没有人再替你说话了，你也不需要。","婚礼定在第二年八月。女皇亲自挑了日子，亲自看了礼服的样子，还亲自改了两处。她对你比从前和气，像一个终于把家具摆到位的女主人。"],["婚礼在喀山大教堂举行。圣彼得堡放了一下午的炮。","你穿着银线绣的礼服，头上压着一顶镶满钻石的小皇冠，重得脖子发酸。你从头到尾没有出错。","彼得站在你旁边，十七岁，脸涨得通红，一直在偷偷拽领口。他今天没带锡兵，因为女皇事先搜走了。"],["婚宴上，女皇喝了不少，笑得很大声。她拉着你的手说：“给我生个孙子。要个男孩。”","你说：“谨遵陛下旨意。”","她说：“不是旨意。是求你。”","你低头。你听见大厅另一头有人在笑，有人在碰杯，有人在看你。"],["按照俄国的规矩，宾客要看着新人上床。一群喝得半醉的贵族把你们送进卧室，笑着退出去，门在身后关上。","彼得坐在床沿，从枕头底下摸出一个小木盒。你以为是首饰。打开来，是一整队锡兵。","他一个个摆在床单上，开始跟你讲：这是第一团，这是第二团，这是他在霍尔斯泰因的城堡的防线图。他讲了大概二十分钟，讲得很高兴，眼睛发亮。","讲完之后，他打了个哈欠，说：“我今天喝多了。”然后抱着盒子，在床的另一头躺下，不到一分钟就睡着了。"]],"prompt":"你现在十六岁。你是大公夫人。你什么都没有，除了一个不肯碰你的丈夫。","choices":[{"key":"A","text":"天亮之前，主动过去。","effects":{"wit":1,"heart":-1},"flags":{"peterHate":true},"next":[{"to":"N04","outcome":[["你走过去。他躲开了，说：“别这样。”","第二天，他搬去了另一间房。此后七年，你们再也没有在同一张床上睡过。"],["你坐在空了一半的床上，天一点点亮起来。你听见窗外卫兵换岗的脚步声，忽然觉得这声音很陌生。"]]}],"brief":"你伸手了，他躲开了；这道缝从此没有合上。"},{"key":"B","text":"什么都不做，替他遮掩。","effects":{"patience":1},"flags":{"peterDebt":true},"next":[{"to":"N04","outcome":[["第二天早上，你对乔格洛科娃说：“我们很好。”","她看了你三秒，把手帕叠成那个特别的角，说：“那就好。”她一个字都不信，但她也没追问。"],["你替他保住了面子，也替自己换来七年安静。你不知道这算不算一笔划算的买卖。"]]}],"brief":"你替他遮了羞，他欠你一个人情，仅此而已。"},{"key":"C","text":"直接去找女皇，说实话。","effects":{"fame":1,"suspicion":1},"flags":{"peterHate":true},"next":[{"to":"N04","outcome":[["女皇把彼得叫去骂了半个时辰。","他回来后看你的眼神变了——不是羞愧，是恨。"],["从那天起，他做什么都背着你。你在他眼里，从一个无关的人，变成了一个敌人。"]]}],"brief":"你把问题交给了权力，权力解决了他，也解决不了你们。"},{"key":"D","text":"装病，把这件事拖过去。","effects":{"patience":1,"suspicion":-1},"flags":{},"next":[{"to":"N04","outcome":[["你对外说身体不适。乔格洛科娃半信半疑，但也没有追问。","你用一场病，换来了几个月的清净。"],["几个月之后，什么都没有变。"]]}],"brief":"你把时间买了下来，但时间不站在你这边。"}]},"N04":{"id":"N04","chapter":2,"order":4,"title":"萨尔蒂科夫","place":"圣彼得堡 · 夏园","beats":[["七年过去了。","宫廷医生被叫来过两次。彼得做过一次小手术。之后你们试过，很尴尬地试过，最后他以一句“我不舒服”结束了。","你开始真正地读书：孟德斯鸠、塔西佗、伏尔泰、贝尔的辞典。凡是能弄到手的，你都读。你读得很快，做完笔记，把想法藏在心里。"],["乔格洛科娃向女皇汇报：“大公夫人整天看书，不合群。”","女皇回了一句：“让她看。总比到处乱跑好。”","你听见这句话的时候，正在翻一本法语小说。你把书合上，笑了一下。"],["1752年夏天，狩猎场。你的马鞍松了。","一个高大的近卫军军官下马过来帮你紧，手指在皮带扣上停了一下，抬头说：“殿下，您骑马的样子，不像德国人。”","你说：“那我像什么？”他说：“像俄国人。”然后他笑了一下，退回去，上马，走了。","他叫谢尔盖·萨尔蒂科夫，二十九岁，家族在莫斯科很老，在近卫军里有实打实的关系。"],["他是彼得的朋友，常来大公府，给彼得讲波兰和库尔兰的八卦。他会在你经过的时候站起来，会在饭桌上替你挡酒，会在乔格洛科娃盯你的时候，跟乔格洛科娃聊圣徒传。","两个月后，在夏园的池塘边，他走在你旁边，忽然说：“殿下，您在宫里过得不快乐。这话谁都能说。但只有我能帮您。”","“您缺一双不属于乔格洛科娃的眼睛。”"]],"prompt":"你知道他在说什么。你也知道，一旦答应，就再也回不了头。","choices":[{"key":"A","text":"转身就走，把这件事永远掐死。","effects":{"patience":1,"heart":-1},"flags":{},"next":[{"to":"N05","outcome":[["你转身走了。他在原地站了很久。","第二天他照常来大公府，像什么都没发生过。"],["你继续读你的书。只是那年冬天，你把窗子关得很紧。"]]}],"brief":"你保住了名节，也把最后一扇窗关上了。"},{"key":"B","text":"答应做“盟友”，但划一条线。","effects":{"wit":1},"flags":{},"next":[{"to":"N05","outcome":[["你说：“你可以替我跑腿，但别越界。”","他笑了：“殿下，您真会做生意。”"],["从那天起，他替你打听消息，替你记人名，替你在饭桌上留意谁跟谁走得近。你们之间隔着一层纸，谁也没有捅破。"]]}],"brief":"你把感情谈成了一桩生意，安全，也冷。"},{"key":"C","text":"全答应。","effects":{"heart":1,"wit":1},"flags":{"saltykov":true,"maid":true},"next":[{"to":"N05","outcome":[["那晚他从仆人的侧梯上来。你听见三下敲门，停，两下。","你第一次觉得，这座宫里有人在替你睁着眼睛。"],["九月底的一个晚上，你的梳妆侍女阿芙多季娅在门口看见了两只酒杯。第二天，她头上多了一条新缎带。梳头梳到一半，她轻声说：“夫人，我妹妹在彼得堡城外，家里欠着债。”","你给了她钱。从那天起，她替你守门，替你收话。"]]}],"brief":"你买了一个男人，也买下了一个知情人的沉默。"},{"key":"D","text":"不置可否，让全宫廷都看见他在追你。","effects":{"fame":1,"suspicion":1},"flags":{},"next":[{"to":"N05","outcome":[["流言比你的理智跑得快。乔格洛科娃的汇报开始变得勤了。","女皇没有问你，但你看得出她在等你自己说。"],["你什么都没说。你只是让这场追逐停在一个刚好能被看见的地方。"]]}],"brief":"你把绯闻当成了一张牌，可牌桌不是你的。"}]},"N05":{"id":"N05","chapter":3,"order":5,"title":"皇孙","place":"圣彼得堡 · 夏宫","beats":[["1754年1月，你发现自己又怀上了。","你没有立刻说。你等了三个月，等到稳了，才让阿芙多季娅去通报乔格洛科娃。","乔格洛科娃当场跪下，哭了，说：“感谢圣母。”两个时辰后，女皇的马车就到了。","伊丽莎白进来的时候没有让人通报，直接走到你面前，看着你的肚子，然后看着你的脸，说了一句让你脊背发凉的话：“我知道这个孩子是怎么来的。我不在乎。我要的是这个孩子。”"],["1754年9月20日，生产持续了十四个小时。","房间里挤满了人：接生婆、医生、女皇、乔格洛科娃、几个女官。烛火烧得很旺，空气里全是血腥味和汗味。","你疼得咬破了嘴唇，有一度真的以为自己要死了。"],["凌晨，孩子出来了。一声哭。接生婆说：“是个男孩。”","女皇冲过去，把孩子裹进自己的披肩里，抱在怀里，哭了。她抱着孩子走到门口，回头说：“这是俄国的皇孙。”然后走了。","门在她们身后关上。"],["房间里的人陆续散了。接生婆收拾东西走了，医生走了，女官们跟着女皇走了，连乔格洛科娃也走了——她要去安排奶妈。","没有人留下来。","你躺在床上，身下是湿的，血还在流。窗户有一扇没关严，九月的夜风灌进来。你想叫人，嗓子哑得发不出声。你伸手去够床边的水杯，够不到。你在那里躺了大概两个时辰。"],["后来是阿芙多季娅偷偷跑回来，看见你这个样子，吓得脸都白了。她给你盖上被子，喂你水，一边喂一边掉眼泪。你说：“别哭。让人看见不好。”","第二天，彼得来看过你一次。他站在门口，没进来，说：“恭喜你。”然后说：“我听说孩子长得不像我。”笑了一下，走了。","第三天，宫里传开一句话，据说是彼得在酒桌上说的：“我不知道我老婆是怎么怀上的。”","这句话传到你耳朵里的时候，你正在喝粥。你把勺子放下，说：“知道了。”"]],"prompt":"你手里第一次有了真正的筹码——一个继承人。但筹码不在你手上。","choices":[{"key":"A","text":"完全顺从。孩子是女皇的，你认。","effects":{"patience":1,"fame":1},"flags":{},"next":[{"to":"N06","outcome":[["你对外说：“孩子是女皇的，女皇会养得比我好。”","你说这话的时候，脸上带着笑。"],["没有人再问你什么。你成了一个体面的、懂事的、没有威胁的母亲。"]]}],"brief":"你认了命，换来一个体面的名声。"},{"key":"B","text":"争。每天去婴儿房，哪怕被拦在门外。","effects":{"heart":1,"suspicion":2},"flags":{},"next":[{"to":"N06","outcome":[["宫里开始有人同情你。同情是种很轻的东西，但攒多了也有分量。","女皇听说后，只说了一句：“让她去。”"],["你每天站在门外，看着那扇门。你看不见孩子，但所有人都看见了你在看。"]]}],"brief":"你把委屈摆到明处，也把自己摆到了女皇的疑心里。"},{"key":"C","text":"不哭不闹，只是让所有人看见你站在门外。","effects":{"fame":2,"suspicion":1},"flags":{},"next":[{"to":"N06","outcome":[["你每天站一刻钟。不说话，不请求，只是站着。","一个月后，连舒瓦洛夫家的人都不太敢从那条走廊过了。"],["女皇什么都没说。但她让奶妈每天抱孩子出来晒一次太阳，走你窗前那条路。"]]}],"brief":"你把沉默变成了一种压力，女皇退了一小步。"},{"key":"D","text":"转向。孩子已经不在你手里了，把力气放到别处。","effects":{"wit":2,"heart":-1},"flags":{"politicized":true},"next":[{"to":"N06","outcome":[["你把力气全部转到情报、人脉、政治上。","你对自己说：孩子会回来的。等他回来的时候，我要有能接住他的东西。"],["你开始记人名，记关系，记谁欠谁。你的小本子越写越厚。"]]}],"brief":"你把母亲的身份收起来，换成了一个政治动物。"}]},"N06":{"id":"N06","chapter":4,"order":6,"title":"首相的密信","place":"皇村","beats":[["1757年9月，伊丽莎白在皇村的晚宴上突然倒下。中风。","有三天，整个宫廷屏住呼吸。医生进进出出，舒瓦洛夫兄弟守在门外，谁都不许靠近。传言说女皇不行了。","那三天，你做了很多事：让阿芙多季娅去打听病情，让波尼亚托夫斯基去问英国人，如果女皇死了，伦敦希望谁继位。你自己去了教堂，跪了两个小时，让所有人看见。"],["第三天夜里，别斯图热夫的人来了，借口送书。","书里夹着一张折起来的纸，字很小：“若陛下不测，臣愿拥立殿下为摄政，辅佐皇孙。彼得·费奥多罗维奇不宜承大统。请殿下焚此纸。”","秘书站在门口，等你回话。窗外是皇村的夜，安静得能听见喷泉的水声。"],["你知道这意味着什么。彼得是名正言顺的继承人。绕过他，就是叛国。","而如果女皇死了，彼得登基，第一件事很可能就是把你送进修道院。沃龙佐娃会成为皇后。你的儿子会被从你身边彻底夺走。","你也知道别斯图热夫是什么人。他不是为了你。他是为了他自己——彼得恨他，彼得一登基他就完了。他需要一个能保住他的摄政。"],["你把那张纸看了三遍。纸很薄，边角有点毛。","你想起女皇那句“我不信你，但我现在需要你”。","你想起罗普沙还没有发生，但你已经能看见它的影子。"]],"prompt":"一张纸，能要你的命，也能给你一条路。","choices":[{"key":"A","text":"答应他。","effects":{"wit":1,"suspicion":2},"flags":{"bestuzhev":true},"next":[{"to":"N07","outcome":[["你说：“臣妾愿与首相共扶社稷。”","然后你把那张纸烧了。"],["纸灰落在烛台上。你看着它，忽然觉得自己的手很稳。"]]}],"brief":"你接下了这根线，也接下了它末端的绞索。"},{"key":"B","text":"拒绝，但不上报。","effects":{"patience":1,"suspicion":1},"flags":{},"next":[{"to":"N07","outcome":[["你烧了纸，说：“告诉首相，我什么都没看见。”","两边都不得罪，两边都不欠。"],["秘书走了。你坐在原地，听见自己的心跳慢慢平下来。"]]}],"brief":"你选择了不沾手，但纸已经碰过你的手指。"},{"key":"C","text":"立刻上报。","effects":{"fame":2,"suspicion":-2},"flags":{"loyal":true},"next":[{"to":"N07","outcome":[["你把纸交到舒瓦洛夫手里。三个时辰后，别斯图热夫的宅子被围了。","女皇召见你，说：“你救了我。”她握着你的手，握得很紧。"],["你从冬宫出来的时候，天已经黑了。你知道自己刚刚用一个人的命，换了一个人的信任。"]]}],"brief":"你把首相卖了，换来女皇的一握。"},{"key":"D","text":"拖。先看女皇能不能挺过来。","effects":{"wit":1},"flags":{},"next":[{"to":"N07","outcome":[["你说：“容我想想。”秘书走了。","你什么也没答应，什么也没否认。"],["三天后，女皇睁开了眼睛。你松了一口气，又有一点说不清的失望。"]]}],"brief":"你等了一个晚上，把决定交给了时间。"}]},"N07":{"id":"N07","chapter":4,"order":7,"title":"审讯","place":"圣彼得堡 · 冬宫","beats":[["1758年2月，别斯图热夫被撤职，宅子被围。他的秘书被抓进秘密衙门，审了三天。","消息是阿芙多季娅带回来的。她跑得脸都红了：“听说——他们在查别斯图热夫这几年跟谁通过信。”","你端起茶杯，喝了一口。茶是温的。你把它放下了。"],["二月十九日下午，舒瓦洛夫家的人来请你：女皇要见你。","不是召见，是请。这个词让你心里凉了一下。","你换了件素净的衣服，没戴首饰，只戴了结婚戒指。"],["房间里只有三个人：伊丽莎白、彼得·舒瓦洛夫，和角落里一个穿黑衣的男人。桌上放着一叠纸。","女皇比去年老了十岁。右半边脸还有点垂，说话慢，但眼睛还是那双眼睛。","她没有让你坐。“叶卡捷琳娜，我把你从德国带回来的时候，你什么都不是。一个穷邦的公主，连像样的嫁妆都没有。是我给你名字，给你身份，给你一个儿子。”","“现在有人告诉我，你跟我最重要的首相通过信。在他准备废掉我侄子的时候。”"],["她把最上面那张纸推过来。你低头看：是别斯图热夫的字，提到了你的名字。不是那封信——是别的信，更早的，更含糊的，但足以让人想起很多事。","“说话。”她说。","角落里那个黑衣人在看你，眼神像在称东西。"]],"prompt":"此刻你说的每一个字，都会被记下来，放进一个你永远看不到的卷宗里。","choices":[{"key":"A","text":"全盘否认。“我从没收到过任何信。”","effects":{},"flags":{},"next":[{"to":"N08","outcome":[["“我从没收到过任何信。这些纸，要么是伪造的，要么是首相自己写的。”","女皇看了你很久，然后说：“我不信你。但我现在需要你。”","她挥手让你走。你活着走出了冬宫。"],["你回到房间，脱掉鞋子，在床上坐了很久，才发现自己的手一直在抖。"]],"cond":{"stat":"suspicion","op":"<=","value":7},"note":"嫌疑 ≤ 7"},{"to":"E03","outcome":[["“我从没收到过任何信。”","角落里那个黑衣人上前一步，把一张纸放在桌上——是秘书的口供。","女皇闭上眼睛，说：“带她下去。”"]]}],"brief":"你赌她需要一个能用的儿媳，赌注是你自己。"},{"key":"B","text":"承认收到过，但强调你拒绝了。","effects":{},"flags":{},"next":[{"to":"N08","outcome":[["“他来找过我，我回绝了，为的是不惊动病中的陛下。”","女皇听完，说：“你至少没有骗我。”","她让你走了。但从那天起，你房间里的侍女换了一批。"],["阿芙多季娅被调走的那天，你给了她一笔钱。她跪下来，你把她扶起来，说：“走吧。别回头。”"]],"cond":{"stat":"suspicion","op":"<=","value":6},"note":"嫌疑 ≤ 6"},{"to":"E03","outcome":[["“他来找过我，我回绝了。”","女皇问：“那你为什么不报？”","你答不上来。"]]}],"brief":"你说了实话，实话的代价是失去一双眼睛。"},{"key":"C","text":"反守为攻，指控别斯图热夫离间皇室。","effects":{},"flags":{},"next":[{"to":"N08","outcome":[["“陛下，别斯图热夫是在离间皇室。我瞒着，是怕陛下病中受惊。”","女皇的眼神动了一下。她让舒瓦洛夫把纸收起来。","你走出来的时候，舒瓦洛夫在你身后低声说：“殿下，您今天运气好。”"],["你知道那不是运气。"]],"cond":{"stat":"wit","op":">=","value":7},"note":"机敏 ≥ 7"},{"to":"E03","outcome":[["“他在离间皇室。”","女皇冷冷地说：“你倒是会说话。可我不需要一个会说话的儿媳。”"]]}],"brief":"你把刀口调转，但刀柄不在你手里。"},{"key":"D","text":"不谈事实，只谈感情。","effects":{},"flags":{},"next":[{"to":"N08","outcome":[["你跪下来：“陛下，我在这宫里十四年，我只有您。”","她伸手把你扶起来。她的手很凉。","你走出冬宫，天已经黑了。宫门口的卫兵向你行礼。你忽然想哭，但忍住了。"],["那天晚上你没有吃饭。你坐在窗前，看着花园里的雪。"]],"cond":{"stat":"heart","op":">=","value":4},"note":"人心 ≥ 4"},{"to":"E03","outcome":[["你跪下来哭。","她看着你，说：“眼泪我见得多了。”"]]}],"brief":"你把所有的牌都换成了感情，这是最险的一手。"}]},"N08":{"id":"N08","chapter":5,"order":8,"title":"死水","place":"圣彼得堡","beats":[["审讯之后，你在房间里坐了整整一夜。","天快亮的时候你才发现，自己的手一直在抖。"],["那年夏天，波尼亚托夫斯基被送回波兰。他走的那天，你在窗口看着他的马车。他抬头找了一下窗户，没找到，走了。","1759年3月，安娜死了。你那个不到两岁的女儿，发高烧，两天就没了。宫里没人敢跟你提这件事。你一个人在房间里坐了一整天，然后出来吃晚饭，跟平常一样。"],["1760、1761，你什么都没做。","你读书，去教堂，在女皇的病榻前守着，让自己看起来像一个没有野心、只剩下虔诚的女人。","宫里的新来的年轻人已经不太记得你曾经是什么样子。他们只知道皇后是个安静的人，说话很轻，从不参加晚宴之后的牌局。"],["你三十一岁了。你在这座宫里待了十七年，学会了三件事：话说得越少，别人越猜不透你；耐心不是美德，是武器；所有看起来无害的人，都在等一个时机。","可时机不会自己来。总得有人先去敲门。"]],"prompt":"你已经等了七年。还要再等多久？","choices":[{"key":"A","text":"继续蛰伏，等到女皇死。","effects":{"patience":2},"flags":{},"next":[{"to":"N09","outcome":[["你等了四年。","1761年12月25日，伊丽莎白死了。"],["你听到消息时，正在梳头。你把梳子放下，站起来，在房间里站了一会儿。"]]}],"brief":"你把所有筹码押在时间上。"},{"key":"B","text":"开始暗中接触近卫军军官。","effects":{"wit":1,"heart":1,"suspicion":1},"flags":{},"next":[{"to":"N09","outcome":[["你认识了奥尔洛夫家。起初只是几句闲话，几杯酒，几次“顺路”的拜访。","后来你们开始谈一些不能写在纸上的事。"],["格里高利·奥尔洛夫是炮兵军官，在曹恩多夫战役里负过三次伤。他第一次见你时跪下吻你的手，然后说：“殿下，我听过您的事。您跟这座宫里的人都不一样。”"]]}],"brief":"你开始给自己找刀。"},{"key":"C","text":"把波尼亚托夫斯基留下的关系网接过来。","effects":{"wit":1,"fame":1},"flags":{},"next":[{"to":"N09","outcome":[["英国人、波兰人、还有几个法国人，开始在你的客厅里出现。","他们带来消息，也带走消息。你成了这座宫里一个不显眼、但什么都知道的角落。"],["你学会了在外交辞令底下听真话。"]]}],"brief":"你把自己变成了一个情报节点。"},{"key":"D","text":"什么都不做，只是每天去教堂。","effects":{"fame":1,"suspicion":-1},"flags":{},"next":[{"to":"N09","outcome":[["你成了宫里最虔诚的女人。","这名声后来救了你。"],["也让你在很长一段时间里，被所有人低估。"]]}],"brief":"你用虔诚换了一张护身符。"}]},"N09":{"id":"N09","chapter":6,"order":9,"title":"一杯酒","place":"圣彼得堡 · 冬宫","beats":[["1761年12月25日，伊丽莎白·彼得罗芙娜死在冬宫，终年五十二岁。","你听到消息时，正在梳头。你把梳子放下，站起来，在房间里站了一会儿，然后去了教堂。","你跪在圣像前，很久没有起来。你不知道自己是在祈祷，还是在等。"],["彼得三世登基了。他做的第一件事，是把沃龙佐娃接进宫里，住在离他寝宫最近的一套房间。","第二件事，是把霍尔斯泰因的军队调到俄国来。第三件事，是跟腓特烈二世签和约。","俄国退出七年战争，放弃所有占领的土地，东普鲁士还给普鲁士。俄国士兵在那边流了四年的血，一夜之间全白流了。"],["消息传到彼得堡那天，整个宫廷像被人抽了一耳光。","有人在走廊里骂，有人在酒桌上哭。近卫军的军官们见面不说话，只是互相看一眼。","你什么都没说。你只是记住了那些眼神。"],["三月，彼得在冬宫办晚宴，请了所有近卫军的高级军官和宫廷贵族。","酒过三巡，他站起来，端着杯子：“为腓特烈国王的健康干杯！他是这个时代最伟大的君主！顺便说一句，我们俄国军队在战场上表现得像一群绵羊。”","整个大厅安静得能听见杯子放在桌上的声音。","彼得转过头来看你：“怎么，皇后？你不为普鲁士国王干杯吗？你可是德国人。”"]],"prompt":"几百双眼睛在等你：是德国公主，还是俄国皇后。","choices":[{"key":"A","text":"举杯，微笑，干了。","effects":{"patience":1},"flags":{},"next":[{"to":"N10","outcome":[["你举起杯子，笑了一下，喝了。","彼得满意了。大厅里有人低下了头。"],["那天晚上回去，你在镜子里看了自己很久。"]]}],"brief":"你咽下了这杯酒，也咽下了自己的名字。"},{"key":"B","text":"放下杯子，不喝。","effects":{"fame":1,"suspicion":1},"flags":{},"next":[{"to":"N10","outcome":[["你把杯子放回桌上，没有喝，也没有说话。","沉默持续了三秒。那三秒比你想象中长。"],["彼得盯着你。最后是他先移开了眼睛。"]]}],"brief":"你用沉默顶了他一下，他记住了。"},{"key":"C","text":"举杯，但说一句话。","effects":{"fame":2,"heart":1},"flags":{"toast":true},"next":[{"to":"N10","outcome":[["你站起来：“为陛下的健康。也为那些在普鲁士的土地上，没能回来的俄国士兵。”","大厅安静了三秒。然后你听见第一声杯子碰桌的声音——一个老上校站了起来，朝你鞠了一躬。","第二声，第三声。一片。彼得把杯子砸在桌上，走了。"],["那天晚上，有七个军官在宫门口等你出来，什么也没说，只是行礼。"]]}],"brief":"你用一句话，把自己变成了军队的人。"},{"key":"D","text":"起身离席。","effects":{"fame":1,"suspicion":2},"flags":{},"next":[{"to":"N10","outcome":[["你站起来，推开椅子，走了出去。","身后是死一样的安静，然后彼得砸了杯子。"],["你走到走廊尽头，才发现自己的手在抖——不是怕，是别的什么。"]]}],"brief":"你把不满摆到了台面上。"}]},"N10":{"id":"N10","chapter":6,"order":10,"title":"奥尔洛夫的条件","place":"圣彼得堡 · 大公府","beats":[["晚宴之后，彼得在你房间里等你。","“我已经问过律师了，”他说，“我可以跟你离婚。理由多得很。然后我把你送进修道院——不是那种舒服的修道院，是那种要干活的。”","“我要娶伊丽莎白。我要让保罗改姓。”","你看着他，说：“陛下说完了吗？”"],["阿列克谢·奥尔洛夫是在一个晚上来的，走的是仆人的侧梯。他没坐下，站在房间中间。","“陛下要跟您离婚。修道院的手续都问好了。我们有人，近卫军里，从团到营，有一半的人愿意为您拔刀。”","“不是为您这个人——是为了那杯酒。”"],["他顿了顿：“但是，您得先点头。您不点头，我们就是一群叛贼。您点了头，我们就是勤王。”","你手里有一群愿意为你拔刀的军人，一个不要命的奥尔洛夫，一个恨你的丈夫，和一个八岁的儿子。"]],"prompt":"而外面，整个俄国都在等着看，这个德国女人会做什么。","choices":[{"key":"A","text":"现在就点头，越快越好。","effects":{"wit":1,"suspicion":1},"flags":{},"next":[{"to":"N11","outcome":[["你说：“那就干。”","阿列克谢行了个礼，退出去。你听见他的脚步在楼梯上消失。"],["你坐在黑暗里，一夜没睡。"]]}],"brief":"你把命交给了一群军人。"},{"key":"B","text":"点头，但等他离开彼得堡再动手。","effects":{"wit":1,"patience":1},"flags":{},"next":[{"to":"N11","outcome":[["“等他离开彼得堡。”你说，“他走的那天，城里就是空的。”","阿列克谢看了你一会儿，点了下头：“那就六月。”"],["你松了一口气，又立刻后悔自己松了这口气。"]]}],"brief":"你要的是空城，不是血战。"},{"key":"C","text":"不点头。太危险了。","effects":{},"flags":{},"next":[{"to":"E09","outcome":[["你说：“我不干。”","房间里安静了很久。阿列克谢说：“陛下，您会后悔的。”然后他走了。"]]}],"brief":"你把最后一张牌扣下了。"},{"key":"D","text":"不置可否，让他们自己去准备。","effects":{"suspicion":1},"flags":{},"next":[{"to":"N11","outcome":[["你说：“我什么都不知道。”","阿列克谢懂了。他行了礼，退出去。"],["你既没有答应，也没有拒绝。你给自己留了一条可以否认的退路。"]]}],"brief":"你不点头，也不摇头，把责任留给了别人。"}]},"N11":{"id":"N11","chapter":7,"order":11,"title":"凌晨两点","place":"彼得霍夫 · 蒙普莱西尔宫","beats":[["彼得在六月初离开了彼得堡，去奥拉宁鲍姆避暑。带走了他的霍尔斯泰因卫队、他的狗、沃龙佐娃，还有一大群乐师。","城里空了。","你搬到了彼得霍夫，住在蒙普莱西尔宫。每天在花园里散步，喂天鹅，跟侍女说笑。阿列克谢每天晚上来一次，报告进展。他说话极短：“三团都好。”“要塞的钥匙拿到了。”“炮兵那边没问题。”"],["你每天晚上都睡不着。","你想过一百种失败的方式：有人在酒桌上说漏嘴；有人为了钱出卖名单；彼得突然回城；或者最简单的一种——你信任的某个人，其实从一开始就是别人的人。"],["6月27日凌晨两点，阿列克谢直接敲门。他身上有汗，衣服是皱的，靴子上有泥。","“出事了。帕塞克上尉被抓了。”","帕塞克，普列奥布拉任斯基团的尉官，一个话很多、很热心的年轻人。他知道名单上至少二十个人的名字。彼得堡卫戍司令亲自审的，现在还没动刑，但天亮之后没人敢保证。","“我们得今晚动手。”阿列克谢说，“现在。我的人已经准备好了，就差您一句话。或者——您走。往芬兰走，从那儿出海。您活着，我们死。”"]],"prompt":"窗外是黑的花园，天鹅在池塘边上睡着，一点声音都没有。","choices":[{"key":"A","text":"立刻动手。进城。","effects":{},"flags":{},"next":[{"to":"N12","outcome":[["“进城。”","你换了衣服。深色，素净，没有首饰。","马车在门口。费奥多尔·奥尔洛夫坐在驾驶位上，手里握着缰绳。你上车，阿列克谢坐在你对面。"],["车走了。彼得霍夫离彼得堡二十俄里，路上要走两个钟头。天还没亮，路上没有一个人。"]]}],"brief":"你把所有的赌注推到了桌子中央。"},{"key":"B","text":"先派人进城，探清楚帕塞克招了没有。","effects":{},"flags":{},"next":[{"to":"N12","outcome":[["你派人连夜进城。天亮前消息回来：帕塞克还没开口。","你还有时间。阿列克谢站在门口，等你的第二句话。天边已经开始发白。"],["你看着那片白光，忽然想起很多年前，你也是在这样的天光里，看着母亲的马车走出院子。"]],"cond":{"stat":"suspicion","op":"<=","value":6},"note":"嫌疑 ≤ 6"},{"to":"E08","outcome":[["天亮时消息回来：帕塞克招了。","名单上的人，一个接一个被抓。"]]}],"brief":"你想再确认一次，可时间不站在谨慎这边。"},{"key":"C","text":"走。出城，去芬兰，出海。","effects":{},"flags":{},"next":[{"to":"E04","outcome":[["你上了马车。往北，三天后上了船。"]]}],"brief":"你选择了活着，放弃了成为任何东西。"},{"key":"D","text":"先去奥拉宁鲍姆，向彼得告发。","effects":{},"flags":{},"next":[{"to":"E07","outcome":[["你把名单交给了彼得。他抱着你的肩膀哭了，说：“你救了我。”"]]}],"brief":"你把所有人卖了，换自己一张床。"}]},"N12":{"id":"N12","chapter":8,"order":12,"title":"罗普沙","place":"圣彼得堡 · 冬宫","beats":[["6月29日，彼得签了退位诏书。","他哭了，喝了很多酒，问能不能带走他的狗、他的小提琴、他的黑人仆从。阿列克谢说可以。","然后他被送到了罗普沙——离彼得堡三十俄里的狩猎行宫，窗户上有铁栏杆。"],["当天夜里，阿列克谢回来复命。","“陛下，人已经安顿好了。他不会再有用了。”","他停了一下：“但是他活着一天，就有人能拿他的名字做文章。他今天能签退位诏书，明天就能在别人的刀下面再签一份。”"],["他没有再说下去。你看着他。这个从凌晨三点起就替你杀出一条路的男人，此刻站在你面前，问你一件他自己不敢决定的事。"]],"prompt":"这是最后一个抉择。","choices":[{"key":"A","text":"公开审判。走法律程序。","effects":{"fame":1},"flags":{},"next":[{"to":"E10","outcome":[["你让参议院开庭。欧洲哑口无言。"]]}],"brief":"你要合法性，代价是让一个活人一直站在你对面。"},{"key":"B","text":"送进修道院，让他剃发为僧。","effects":{"suspicion":-1},"flags":{},"next":[{"to":"E11","outcome":[["你让彼得剃了发，送进一座偏远的修道院。"]]}],"brief":"你把他从历史里删掉，但删不掉钟声。"},{"key":"C","text":"让他“病故”。","effects":{},"flags":{},"next":[{"to":"E06","outcome":[["阿列克谢退出去的时候，你什么也没说。","八天后，罗普沙传来消息：他死了。"]],"cond":{"all":[{"stat":"heart","op":">=","value":5},{"stat":"fame","op":">=","value":6}]},"note":"人心 ≥ 5 且 声望 ≥ 6"},{"to":"E05","outcome":[["阿列克谢退出去的时候，你什么也没说。","八天后，罗普沙传来消息：他死了。"]]}],"brief":"你不说话，就是回答。"},{"key":"D","text":"放他去霍尔斯坦。","effects":{"heart":1},"flags":{},"next":[{"to":"E12","outcome":[["“让他走。”你说，“带着他的狗和小提琴。”","阿列克谢看了你很久，说：“陛下，您会后悔的。”"]]}],"brief":"你心软了一次，然后用二十年还债。"}]}},"endings":{"E01":{"id":"E01","title":"莫斯科的冬天","rank":"D","kind":"死亡","chapter":1,"hint":"第一章 · 病榻 · 选择“谁也不见”。","text":["你在戈洛文宫的客房里停止了呼吸。","伊丽莎白女皇下令举哀三日，然后把那口没用的棺材送回了安哈尔特。彼得娶了别的公主。历史上没有叶卡捷琳娜二世。"],"epitaph":"一个十四岁的女孩，死在别人的国都里，连名字都没有留下。"},"E02":{"id":"E02","title":"流放路上","rank":"D","kind":"失败","chapter":1,"hint":"第一章 · 母亲的密信 · 选择“信是我替她抄的”。","text":["你和母亲一起被押上马车，往西走。","此后二十年，你住在霍尔斯坦的一个小庄园，靠写信托人捎回俄国。没有人回信。"],"epitaph":"她替母亲顶了罪，然后被历史忘掉了。"},"E03":{"id":"E03","title":"施吕瑟尔堡的钟声","rank":"C","kind":"囚禁","chapter":4,"hint":"第四章 · 审讯 · 判定失败。","text":["秘密衙门的审讯记录上写着“皇后涉嫌通敌”。女皇没有公开审判——她把这件事压了下去，把你送进了施吕瑟尔堡的修道院。","你在那里活到七十岁，每天抄经。彼得登基后没有来看过你一次。"],"epitaph":"她活了下来，但她不再是任何人。"},"E04":{"id":"E04","title":"芬兰的路","rank":"D","kind":"逃亡","chapter":7,"hint":"第七章 · 凌晨两点 · 选择“走”。","text":["你出了城，往北走。三天后上了船。","瑞典收留了你，给了你一座小房子和一笔年金。你在那里活到很老，没有人再提起你的名字。"],"epitaph":"她活着，但她没有成为任何东西。"},"E05":{"id":"E05","title":"罗普沙的阴影","rank":"B","kind":"成功·代价","chapter":8,"hint":"第八章 · 选择“让他病故”，但人心或声望不足。","text":["你成了女皇。你在位三十四年，开疆拓土，修法办学，被称为大帝。","但你没有一个可以放心睡着觉的夜晚。罗普沙那件事，会跟着你进坟墓。保罗恨你，贵族怕你，欧洲的报纸画你的漫画。","你临死前说：“我这一生，从来没有为自己活过一天。”"],"epitaph":"她赢了所有的仗，输掉了所有的人。"},"E06":{"id":"E06","title":"叶卡捷琳娜大帝","rank":"S","kind":"成功·最佳","chapter":8,"hint":"第八章 · 选择“让他病故”，且人心 ≥ 5、声望 ≥ 6。","text":["你成了女皇。你在位三十四年：吞并克里米亚，瓜分波兰，起草《圣谕》，建学校，买画，跟伏尔泰通信。","你被称为大帝。罗普沙的事永远说不清，但你让俄国变成了欧洲牌桌上的一只手。","你死的时候，国库是空的，但国家是大的。"],"epitaph":"她从一个什么都没有的德国公主，变成了一个时代。"},"E07":{"id":"E07","title":"双头鹰","rank":"C","kind":"妥协","chapter":7,"hint":"第七章 · 选择“先去奥拉宁鲍姆告发”。","text":["你把名单交给了彼得。他抱着你的肩膀哭了，说：“你救了我。”","然后他把你留在宫里，给你最好的房间，最贵的衣服，最空的权力。沃龙佐娃住在东翼，你住在西翼。","你们三个人在同一个屋檐下，过了十年。"],"epitaph":"她保住了命，保住了头衔，也保住了笼子。"},"E08":{"id":"E08","title":"三个团的黄昏","rank":"D","kind":"失败","chapter":7,"hint":"第七章 · 选择“先探消息”，但嫌疑过高。","text":["天亮的时候，名单上的人已经被抓了一半。","阿列克谢·奥尔洛夫在营房门口被围住，拔刀，倒下。你被押到彼得面前。他看了你很久，说：“我早就知道。”","然后他签了命令：送你去修道院，永远不许出来。"],"epitaph":"她赌了一把，输了全部。"},"E09":{"id":"E09","title":"没有名字的皇后","rank":"C","kind":"放弃","chapter":6,"hint":"第六章 · 奥尔洛夫的条件 · 选择“不点头”。","text":["你说：“我不干。”奥尔洛夫兄弟走了。","三个月后，彼得签了离婚书。你被送进苏兹达尔的修道院，改名修女索菲娅。","你在那里活了三十年，没有人来看你。保罗长大后知道了这件事，但他什么也没做。"],"epitaph":"她看懂了所有的局，然后选择了不赌。"},"E10":{"id":"E10","title":"合法的女皇","rank":"A","kind":"成功·代价","chapter":8,"hint":"第八章 · 选择“公开审判”。","text":["你让参议院开庭，公开审判彼得。欧洲哑口无言。你赢了合法性，但没赢安宁。","彼得活着，被关在施吕瑟尔堡，成了所有反对者的一面旗。十年里，你破了三次未遂政变。","你死的时候，遗嘱上写着：“不要让保罗靠近我的房间。”"],"epitaph":"她什么都做对了，所以她什么都不敢睡。"},"E11":{"id":"E11","title":"钟楼里的皇帝","rank":"C","kind":"成功·代价","chapter":8,"hint":"第八章 · 选择“送进修道院”。","text":["你让彼得剃了发，送进一座偏远的修道院。东正教会抗议：皇帝不能做修士。你压下去了。","彼得在修道院里活到六十岁，学会了种菜，再也不提皇位。","而你每次经过教堂，都会听见钟声。"],"epitaph":"她把他从历史里删掉了，但钟声删不掉。"},"E12":{"id":"E12","title":"放虎归山","rank":"A","kind":"成功·代价","chapter":8,"hint":"第八章 · 选择“放他去霍尔斯坦”。","text":["你放他去了霍尔斯坦。他带走了狗、小提琴和沃龙佐娃。","三年后，一个自称“彼得三世”的人在乌拉尔起兵，打了两年。你镇压了，但从此每逢荒年，都会有人举着那个名字造反。"],"epitaph":"她心软了一次，然后用二十年还债。"}}};
+
+</script>
+<script>
+/* 由 tools/build.py 自动生成，请勿手改。 */
+window.CTG_STATS = {"chapters":8,"decisionNodes":12,"endingNodes":12,"choices":48,"edges":54,"conditionalEdges":6,"beats":140,"paragraphs":316,"chars":11729,"structuralPaths":5907460,"endingPaths":{"E01":1,"E02":3,"E03":9216,"E04":442368,"E05":884736,"E06":884736,"E07":442368,"E08":442368,"E09":147456,"E10":884736,"E11":884736,"E12":884736},"rankCount":{"A":2,"B":1,"C":4,"D":4,"S":1},"starter":{"机敏":3,"人心":2,"忍耐":3,"声望":2,"嫌疑":1}};
+
+</script>
+<script>
+/* ============================================================
+   叶卡捷琳娜：加冕之前 · 第三版
+   翻页式叙事引擎 + 回顾 + 解锁
+   依赖：../data/story.js / ../data/stats.js
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  var D = window.CTG_DATA;
+  var S = window.CTG_STATS || null;
+  if (!D) {
+    document.body.innerHTML = '<p style="padding:40px;color:#ccc">数据未加载：请确认 data/story.js 存在。</p>';
+    return;
+  }
+
+  var KEY_SAVE = 'ctg3.save.v1';
+  var KEY_SEEN_NODES = 'ctg3.seen.nodes.v1';
+  var KEY_SEEN_EDGES = 'ctg3.seen.edges.v1';
+  var KEY_UNLOCKED = 'ctg3.unlocked.v1';
+  var KEY_END_PARENT = 'ctg3.endparent.v1';
+
+  var STAT_KEYS = Object.keys(D.stats);
+  var CHAPTERS = {};
+  D.chapters.forEach(function (c) { CHAPTERS[c.n] = c; });
+  var CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  var state = null;
+  var lastAdvance = 0;
+  var replaying = false;
+
+  // ------------------------------------------------------------ 工具
+
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function chapterName(n) { return '第' + (CN[n] || n) + '章'; }
+
+  var MEM = {};
+
+  function storeGet(key, fb) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw !== null) return JSON.parse(raw);
+    } catch (e) { /* 退回内存 */ }
+    return (key in MEM) ? MEM[key] : fb;
+  }
+
+  function storeSet(key, val) {
+    MEM[key] = val;
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* noop */ }
+  }
+
+  // ------------------------------------------------------------ 状态
+
+  function newState() {
+    var st = {};
+    STAT_KEYS.forEach(function (k) { st[k] = D.stats[k].initial; });
+    return {
+      nodeId: D.meta.start,
+      chapter: 0,
+      phase: 'chapter',
+      cursor: 0,
+      ocursor: 0,
+      endingId: null,
+      stats: st,
+      flags: {},
+      history: [],
+      visited: []
+    };
+  }
+
+  function save() {
+    if (state) storeSet(KEY_SAVE, state);
+  }
+
+  function loadSave() {
+    var raw = storeGet(KEY_SAVE, null);
+    if (!raw || !raw.nodeId || !D.nodes[raw.nodeId]) return null;
+    return raw;
+  }
+
+  function clearSave() {
+    delete MEM[KEY_SAVE];
+    try { localStorage.removeItem(KEY_SAVE); } catch (e) { /* noop */ }
+  }
+
+  function seenNodes() { return storeGet(KEY_SEEN_NODES, []); }
+  function markNode(id) {
+    var a = seenNodes();
+    if (a.indexOf(id) === -1) { a.push(id); storeSet(KEY_SEEN_NODES, a); }
+  }
+  function seenEdges() { return storeGet(KEY_SEEN_EDGES, []); }
+  function markEdge(f, t) {
+    var a = seenEdges();
+    var k = f + '>' + t;
+    if (a.indexOf(k) === -1) { a.push(k); storeSet(KEY_SEEN_EDGES, a); }
+  }
+  function unlockedEndings() { return storeGet(KEY_UNLOCKED, []); }
+  function unlockEnding(id, parent) {
+    var a = unlockedEndings();
+    if (a.indexOf(id) === -1) { a.push(id); storeSet(KEY_UNLOCKED, a); }
+    var p = storeGet(KEY_END_PARENT, {});
+    if (parent) { p[id] = parent; storeSet(KEY_END_PARENT, p); }
+  }
+
+  // ------------------------------------------------------------ 判定
+
+  function evalCond(cond) {
+    if (!cond) return true;
+    if (cond.all) return cond.all.every(evalCond);
+    var v = state.stats[cond.stat] || 0;
+    switch (cond.op) {
+      case '<=': return v <= cond.value;
+      case '>=': return v >= cond.value;
+      case '<': return v < cond.value;
+      case '>': return v > cond.value;
+      case '==': return v === cond.value;
+      default: return true;
+    }
+  }
+
+  function pickEdgeIndex(choice) {
+    for (var i = 0; i < choice.next.length; i++) {
+      if (evalCond(choice.next[i].cond)) return i;
+    }
+    return choice.next.length - 1;
+  }
+
+  function getChoice(nodeId, key) {
+    var node = D.nodes[nodeId];
+    for (var i = 0; i < node.choices.length; i++) {
+      if (node.choices[i].key === key) return node.choices[i];
+    }
+    return null;
+  }
+
+  function lastEntry() { return state.history[state.history.length - 1]; }
+
+  function lastEdge() {
+    var e = lastEntry();
+    if (!e) return null;
+    var c = getChoice(e.node, e.key);
+    return c ? c.next[e.ei] : null;
+  }
+
+  // ------------------------------------------------------------ 渲染框架
+
+  function render(html, opts) {
+    opts = opts || {};
+    var page = $('#page');
+    page.className = 'page' + (opts.cls ? ' ' + opts.cls : '');
+    page.innerHTML = html;
+    void page.offsetWidth;
+    page.classList.add('in');
+    window.scrollTo(0, 0);
+
+    var hint = $('#hint');
+    if (hint) hint.classList.toggle('is-hidden', !!opts.noHint);
+    var stage = $('#stage');
+    if (stage) stage.classList.toggle('is-static', !!opts.noHint);
+
+    updateBar();
+  }
+
+  function paragraphHTML(paras, leadFirst) {
+    return paras.map(function (p, idx) {
+      var lead = leadFirst && idx === 0;
+      var ascii = lead && !/[\u4e00-\u9fff]/.test(String(p).charAt(0));
+      return '<p class="para' + (lead ? ' lead' : '') + (ascii ? ' ascii' : '') + '">' + esc(p) + '</p>';
+    }).join('');
+  }
+
+  function updateBar() {
+    if (!state) return;
+    var label = $('#chapter-label');
+    if (label) label.textContent = chapterName(state.chapter || 1);
+    var fill = $('#pbar-fill');
+    if (fill) {
+      var pct = state.phase === 'ending' ? 100 : Math.round(((state.chapter - 1) / D.meta.chapterCount) * 100);
+      fill.style.width = pct + '%';
+    }
+  }
+
+  // ------------------------------------------------------------ 翻页
+
+  function pageChapter() {
+    var c = CHAPTERS[state.chapter];
+    render(
+      '<div class="ch-no">' + chapterName(state.chapter) + '</div>' +
+      '<h1 class="ch-title">' + esc(c.title) + '</h1>' +
+      '<div class="ch-meta">' + esc(c.year) + ' · ' + esc(c.place) + '</div>' +
+      '<div class="ch-rule"></div>' +
+      '<div class="ch-epigraph">“' + esc(c.epigraph) + '”</div>',
+      { cls: 'is-chapter' }
+    );
+  }
+
+  function pageBeat() {
+    var node = D.nodes[state.nodeId];
+    var i = state.cursor - 1;
+    if (i < 0 || i >= node.beats.length) { showChoice(); return; }
+    render(paragraphHTML(node.beats[i], i === 0));
+  }
+
+  function pageChoice() {
+    var node = D.nodes[state.nodeId];
+    var html = '<p class="prompt">' + esc(node.prompt) + '</p><div class="choices">';
+    node.choices.forEach(function (c, i) {
+      html += '<button class="choice" data-i="' + i + '">' +
+        '<span class="choice-key">' + esc(c.key) + '</span>' +
+        '<span>' + esc(c.text) + '</span></button>';
+    });
+    html += '</div>';
+    render(html, { noHint: true, cls: 'is-choice' });
+
+    $$('.choice').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        choose(parseInt(btn.getAttribute('data-i'), 10));
+      });
+    });
+  }
+
+  function pageOutcome() {
+    var e = lastEdge();
+    if (!e) return;
+    var i = state.ocursor - 1;
+    if (i < 0 || i >= e.outcome.length) { finishEdge(); return; }
+    render(paragraphHTML(e.outcome[i], false));
+  }
+
+  function pageEnding() {
+    var e = D.endings[state.endingId];
+    if (!e) return;
+
+    var statsHTML = STAT_KEYS.map(function (k) {
+      return '<div class="ending-stat"><div class="k">' + esc(D.stats[k].name) + '</div>' +
+        '<div class="v">' + state.stats[k] + '</div></div>';
+    }).join('');
+
+    var html =
+      '<div class="rank rank-' + esc(e.rank) + '">' + esc(e.rank) + '</div>' +
+      '<h1 class="ending-title">' + esc(e.title) + '</h1>' +
+      '<div class="ending-kind">' + esc(e.kind) + '</div>' +
+      e.text.map(function (p) { return '<p class="para">' + esc(p) + '</p>'; }).join('') +
+      '<div class="epitaph">' + esc(e.epitaph) + '</div>' +
+      '<div class="ending-stats">' + statsHTML + '</div>' +
+      '<div class="ending-actions">' +
+        '<button class="btn primary" id="e-recap">查看这一局的回顾</button>' +
+        '<button class="btn" id="e-again">再来一局</button>' +
+        '<button class="btn" id="e-home">回到首页</button>' +
+      '</div>';
+
+    render(html, { noHint: true, cls: 'ending-page' });
+
+    $('#e-recap').addEventListener('click', function () { showScreen('recap'); renderRecap(); });
+    $('#e-again').addEventListener('click', function () { startNew(); });
+    $('#e-home').addEventListener('click', function () { showScreen('home'); renderHome(); });
+  }
+
+  // ------------------------------------------------------------ 推进
+
+  function enterNode(id) {
+    var node = D.nodes[id];
+    state.nodeId = id;
+    markNode(id);
+    if (state.visited.indexOf(id) === -1) state.visited.push(id);
+
+    if (state.chapter !== node.chapter) {
+      state.chapter = node.chapter;
+      state.phase = 'chapter';
+      state.cursor = 0;
+      pageChapter();
+      save();
+      return;
+    }
+
+    state.phase = 'pre';
+    state.cursor = 1;
+    pageBeat();
+    save();
+  }
+
+  function showChoice() {
+    state.phase = 'choice';
+    pageChoice();
+    save();
+  }
+
+  function showChapterThenFirstBeat() {
+    state.phase = 'pre';
+    state.cursor = 1;
+    pageBeat();
+    save();
+  }
+
+  function advance() {
+    if (!state) return;
+    var now = Date.now();
+    if (!replaying && now - lastAdvance < 200) return;
+    lastAdvance = now;
+
+    if (state.phase === 'chapter') {
+      showChapterThenFirstBeat();
+      return;
+    }
+
+    if (state.phase === 'pre') {
+      var node = D.nodes[state.nodeId];
+      if (state.cursor < node.beats.length) {
+        state.cursor += 1;
+        pageBeat();
+        save();
+      } else {
+        showChoice();
+      }
+      return;
+    }
+
+    if (state.phase === 'outcome') {
+      var e = lastEdge();
+      if (!e) return;
+      if (state.ocursor < e.outcome.length) {
+        state.ocursor += 1;
+        pageOutcome();
+        save();
+      } else {
+        finishEdge();
+      }
+    }
+  }
+
+  function choose(index) {
+    if (!state || state.phase !== 'choice') return;
+    var node = D.nodes[state.nodeId];
+    var c = node.choices[index];
+    if (!c) return;
+
+    var ei = pickEdgeIndex(c);
+
+    var deltas = [];
+    Object.keys(c.effects || {}).forEach(function (k) {
+      var before = state.stats[k] || 0;
+      var after = clamp(before + c.effects[k], 0, 10);
+      if (after !== before) {
+        state.stats[k] = after;
+        deltas.push({ key: k, delta: after - before });
+      }
+    });
+
+    var gained = [];
+    Object.keys(c.flags || {}).forEach(function (k) {
+      if (c.flags[k] && !state.flags[k]) {
+        state.flags[k] = true;
+        gained.push(k);
+      }
+    });
+
+    state.history.push({
+      node: node.id, key: c.key, ei: ei,
+      chapter: node.chapter, title: node.title,
+      deltas: deltas, flags: gained
+    });
+
+    markEdge(node.id, c.next[ei].to);
+
+    state.phase = 'outcome';
+    state.ocursor = 1;
+    pageOutcome();
+    save();
+  }
+
+  function finishEdge() {
+    var e = lastEdge();
+    if (!e) return;
+    var to = e.to;
+    markEdge(lastEntry().node, to);
+
+    if (D.endings[to]) {
+      unlockEnding(to, lastEntry().node);
+      state.endingId = to;
+      state.phase = 'ending';
+      pageEnding();
+      save();
+      return;
+    }
+
+    enterNode(to);
+  }
+
+  // ------------------------------------------------------------ 回顾
+
+  function renderRecap() {
+    if (!state) return;
+
+    var statsBox = $('#recap-stats');
+    if (statsBox) {
+      statsBox.innerHTML = STAT_KEYS.map(function (k) {
+        var v = state.stats[k];
+        var danger = (k === 'suspicion' && v >= 7) ? ' is-danger' : '';
+        return '<div class="stat-row' + danger + '">' +
+          '<span class="stat-name">' + esc(D.stats[k].name) + '</span>' +
+          '<span class="stat-bar"><i style="width:' + (v * 10) + '%"></i></span>' +
+          '<span class="stat-val">' + v + '</span></div>';
+      }).join('');
+    }
+
+    var flagsBox = $('#recap-flags');
+    if (flagsBox) {
+      var keys = Object.keys(state.flags).filter(function (k) { return state.flags[k]; });
+      flagsBox.innerHTML = keys.length
+        ? keys.map(function (k) {
+            return '<span class="flag">' + esc(D.meta.flagLabels[k] || k) + '</span>';
+          }).join('')
+        : '<span class="empty-note">还没有留下任何标签。</span>';
+    }
+
+    var list = $('#recap-list');
+    if (list) {
+      if (!state.history.length) {
+        list.innerHTML = '<p class="empty-note">还没有做出任何抉择。</p>';
+      } else {
+        list.innerHTML = state.history.map(function (h) {
+          var c = getChoice(h.node, h.key);
+          var deltaHTML = (h.deltas || []).map(function (d) {
+            var name = D.stats[d.key] ? D.stats[d.key].name : d.key;
+            var cls = d.delta > 0 ? 'up' : 'down';
+            return '<span class="delta ' + cls + '">' + (d.delta > 0 ? '+' : '') + d.delta + ' ' + esc(name) + '</span>';
+          }).join('') || '<span class="delta">无变化</span>';
+
+          var flagHTML = (h.flags || []).map(function (f) {
+            return '<span class="delta">标签：' + esc(D.meta.flagLabels[f] || f) + '</span>';
+          }).join('');
+
+          return '<article class="recap-item">' +
+            '<div class="recap-head">' +
+              '<span class="recap-ch">' + chapterName(h.chapter) + '</span>' +
+              '<span class="recap-node">' + esc(h.title) + '</span>' +
+              '<span class="recap-key">' + esc(h.key) + '</span>' +
+            '</div>' +
+            '<div class="recap-choice">' + esc(c ? c.text : '') + '</div>' +
+            '<div class="recap-brief">' + esc(c ? c.brief : '') + '</div>' +
+            '<div class="deltas">' + deltaHTML + flagHTML + '</div>' +
+            '</article>';
+        }).join('');
+      }
+    }
+
+    var sub = $('#recap-sub');
+    if (sub) {
+      sub.textContent = state.phase === 'ending'
+        ? '本局结束'
+        : chapterName(state.chapter) + ' · ' + state.history.length + ' 个抉择';
+    }
+  }
+
+  // ------------------------------------------------------------ 首页
+
+  function renderHome() {
+    var unlocked = unlockedEndings();
+    var seen = seenNodes();
+    var foot = $('#hero-foot');
+    if (foot) {
+      foot.textContent = '已解锁结局 ' + unlocked.length + ' / ' + Object.keys(D.endings).length +
+        ' · 已抵达 ' + seen.length + ' 个抉择点';
+    }
+    var cont = $('#btn-continue');
+    if (cont) {
+      var sv = loadSave();
+      cont.hidden = !sv || sv.phase === 'ending';
+    }
+  }
+
+  // ------------------------------------------------------------ 结局图鉴
+
+  function renderEndings() {
+    var grid = $('#ending-grid');
+    var empty = $('#ending-empty');
+    var unlocked = unlockedEndings();
+    var total = Object.keys(D.endings).length;
+
+    $('#ending-counter').textContent = '已解锁 ' + unlocked.length + ' / ' + total;
+
+    if (!unlocked.length) {
+      grid.innerHTML = '';
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+
+    grid.innerHTML = unlocked.map(function (id) {
+      var e = D.endings[id];
+      return '<article class="e-card">' +
+        '<div class="e-head">' +
+          '<span class="e-rank rank-' + esc(e.rank) + '">' + esc(e.rank) + '</span>' +
+          '<h3 class="e-title">' + esc(e.title) + '</h3>' +
+        '</div>' +
+        '<div class="e-kind">' + esc(e.kind) + '</div>' +
+        e.text.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        '<div class="e-epitaph">' + esc(e.epitaph) + '</div>' +
+        '</article>';
+    }).join('');
+
+    var more = document.getElementById('ending-more');
+    if (!more) {
+      more = document.createElement('p');
+      more.id = 'ending-more';
+      more.className = 'ending-empty';
+      more.style.padding = '36px 0 0';
+      grid.parentNode.appendChild(more);
+    }
+    if (unlocked.length < total) {
+      more.hidden = false;
+      more.textContent = '还有 ' + (total - unlocked.length) + ' 个结局没有解锁。换一条路试试。';
+    } else {
+      more.hidden = true;
+    }
+  }
+
+  // ------------------------------------------------------------ 图谱
+
+  var G = { nodes: [], width: 0, height: 0, byId: {}, rendered: false, bound: false };
+  var view = { x: 0, y: 0, k: 1 };
+
+  function renderGraph() {
+    var svg = $('#graph');
+    var side = $('#graph-side');
+    var canvas = $('#graph-canvas');
+    if (!svg) return;
+
+    var seen = seenNodes();
+    var seenSet = {};
+    seen.forEach(function (id) { seenSet[id] = true; });
+
+    var nodes = Object.keys(D.nodes)
+      .filter(function (id) { return seenSet[id]; })
+      .map(function (id) { return D.nodes[id]; })
+      .sort(function (a, b) { return a.order - b.order; });
+
+    if (!nodes.length) {
+      svg.innerHTML = '';
+      if (side) side.innerHTML = '<div class="graph-empty"><p>还没有走过任何分支。</p><p>去把第一章读完，这里就会开始长出来。</p></div>';
+      return;
+    }
+
+    var unlocked = unlockedEndings();
+    var parents = storeGet(KEY_END_PARENT, {});
+    var idx = {};
+    nodes.forEach(function (n, i) { idx[n.id] = i; });
+
+    var ROW = 88, TOP = 56, LEFT = 70;
+    var NW = 214, NH = 56, EW = 186, EH = 50;
+
+    nodes.forEach(function (n, i) {
+      n.x = LEFT;
+      n.y = TOP + i * ROW;
+      n.w = NW;
+      n.h = NH;
+    });
+
+    var ends = unlocked.filter(function (id) { return parents[id] && idx[parents[id]] !== undefined; })
+      .map(function (id) { return { e: D.endings[id], parent: parents[id], id: id }; })
+      .sort(function (a, b) {
+        return idx[a.parent] - idx[b.parent] || a.e.rank.localeCompare(b.e.rank);
+      });
+
+    var lastY = {};
+    ends.forEach(function (item) {
+      var py = TOP + idx[item.parent] * ROW + NH / 2;
+      var same = ends.filter(function (x) { return x.parent === item.parent; });
+      var order = same.indexOf(item);
+      var off = (order - (same.length - 1) / 2) * (EH + 14);
+      var y = py + off - EH / 2;
+      if (lastY[item.parent] !== undefined && y < lastY[item.parent] + EH + 10) y = lastY[item.parent] + EH + 10;
+      lastY[item.parent] = y;
+      item.x = LEFT + NW + 76;
+      item.y = y;
+    });
+
+    var maxY = TOP + (nodes.length - 1) * ROW + NH + 40;
+    ends.forEach(function (it) { maxY = Math.max(maxY, it.y + EH + 40); });
+    G.width = LEFT + NW + 76 + EW + 80;
+    G.height = maxY;
+
+    var html = '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs><g id="viewport">';
+
+    for (var i = 0; i < nodes.length - 1; i++) {
+      var a = nodes[i], b = nodes[i + 1];
+      if (seenEdges().indexOf(a.id + '>' + b.id) === -1) continue;
+      var cx = a.x + a.w / 2;
+      var y1 = a.y + a.h, y2 = b.y;
+      var dy = Math.max(22, (y2 - y1) * 0.45);
+      html += '<path class="g-edge" d="M' + cx + ',' + y1 + ' C' + cx + ',' + (y1 + dy) + ' ' + cx + ',' + (y2 - dy) + ' ' + cx + ',' + y2 + '" marker-end="url(#arrow)"/>';
+    }
+
+    ends.forEach(function (it) {
+      var p = null;
+      for (var k = 0; k < nodes.length; k++) if (nodes[k].id === it.parent) p = nodes[k];
+      if (!p) return;
+      var x1 = p.x + p.w, yy1 = p.y + p.h / 2;
+      var x2 = it.x, yy2 = it.y + EH / 2;
+      var dx = Math.max(40, (x2 - x1) * 0.5);
+      html += '<path class="g-edge hot" d="M' + x1 + ',' + yy1 + ' C' + (x1 + dx) + ',' + yy1 + ' ' + (x2 - dx) + ',' + yy2 + ' ' + x2 + ',' + yy2 + '" marker-end="url(#arrow)"/>';
+    });
+
+    nodes.forEach(function (n) {
+      html += '<g class="g-node" data-id="' + esc(n.id) + '" transform="translate(' + n.x + ',' + n.y + ')">' +
+        '<rect width="' + NW + '" height="' + NH + '" rx="2"/>' +
+        '<text class="n-title" x="14" y="' + Math.round(NH * 0.43) + '">' + esc(n.title) + '</text>' +
+        '<text class="n-sub" x="14" y="' + Math.round(NH * 0.75) + '">' + chapterName(n.chapter) + ' · ' + esc(CHAPTERS[n.chapter].year) + '</text>' +
+        '</g>';
+    });
+
+    ends.forEach(function (it) {
+      var cls = 'g-node ending' + (it.e.rank === 'S' ? ' best' : '');
+      html += '<g class="' + cls + '" data-end="' + esc(it.id) + '" transform="translate(' + it.x + ',' + it.y + ')">' +
+        '<rect width="' + EW + '" height="' + EH + '" rx="2"/>' +
+        '<text class="n-title" x="12" y="' + Math.round(EH * 0.44) + '">' + esc(it.e.rank + ' · ' + it.e.title) + '</text>' +
+        '<text class="n-sub" x="12" y="' + Math.round(EH * 0.76) + '">' + esc(it.e.kind) + '</text>' +
+        '</g>';
+    });
+
+    var last = nodes[nodes.length - 1];
+    var nextNode = Object.keys(D.nodes).map(function (id) { return D.nodes[id]; })
+      .filter(function (n) { return n.order > last.order; })
+      .sort(function (a, b) { return a.order - b.order; })[0];
+    if (nextNode && seenEdges().indexOf(last.id + '>' + nextNode.id) === -1) {
+      var gy = last.y + ROW;
+      html += '<g class="g-node ghost" transform="translate(' + LEFT + ',' + gy + ')">' +
+        '<rect width="' + NW + '" height="' + NH + '" rx="2"/>' +
+        '<text class="n-title" x="14" y="' + Math.round(NH * 0.43) + '">？？？</text>' +
+        '<text class="n-sub" x="14" y="' + Math.round(NH * 0.75) + '">尚未走到</text>' +
+        '</g>';
+      var gcx = LEFT + NW / 2;
+      html += '<path class="g-edge cond" d="M' + gcx + ',' + (last.y + NH) + ' L' + gcx + ',' + gy + '"/>';
+    }
+
+    html += '</g>';
+    svg.innerHTML = html;
+
+    G.nodes = nodes;
+    G.byId = {};
+    nodes.forEach(function (n) { G.byId[n.id] = n; });
+
+    $$('.g-node[data-id]').forEach(function (g) {
+      g.addEventListener('click', function () { showGraphNode(g.getAttribute('data-id')); });
+    });
+    $$('.g-node[data-end]').forEach(function (g) {
+      g.addEventListener('click', function () { showGraphEnding(g.getAttribute('data-end')); });
+    });
+
+    bindPanZoom();
+
+    var box = canvas.getBoundingClientRect();
+    svg.setAttribute('width', box.width);
+    svg.setAttribute('height', box.height);
+    fitGraph();
+
+    if (side) {
+      side.innerHTML = '<div class="graph-empty" style="height:auto;padding:10px 0;align-items:flex-start;text-align:left">' +
+        '<p>你走过的 ' + nodes.length + ' 个抉择点。</p>' +
+        '<p>未走到的分支不会出现。</p></div>';
+    }
+  }
+
+  function showGraphNode(id) {
+    var n = D.nodes[id];
+    var side = $('#graph-side');
+    if (!n || !side) return;
+    side.innerHTML =
+      '<div class="side-kicker">' + chapterName(n.chapter) + '</div>' +
+      '<h3 class="side-title">' + esc(n.title) + '</h3>' +
+      '<div class="side-meta">' + esc(n.place) + '</div>' +
+      '<div class="side-text">' + n.beats[0].map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+  }
+
+  function showGraphEnding(id) {
+    var e = D.endings[id];
+    var side = $('#graph-side');
+    if (!e || !side) return;
+    side.innerHTML =
+      '<div class="side-kicker">结局 · ' + esc(e.rank) + '</div>' +
+      '<h3 class="side-title">' + esc(e.title) + '</h3>' +
+      '<div class="side-meta">' + esc(e.kind) + '</div>' +
+      '<div class="side-text">' + e.text.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="e-epitaph">' + esc(e.epitaph) + '</div>';
+  }
+
+  function bindPanZoom() {
+    if (G.bound) return;
+    G.bound = true;
+    var svg = $('#graph');
+    var canvas = $('#graph-canvas');
+    var dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+    svg.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.g-node')) return;
+      dragging = true;
+      sx = e.clientX; sy = e.clientY; ox = view.x; oy = view.y;
+      canvas.classList.add('is-dragging');
+      svg.setPointerCapture(e.pointerId);
+    });
+
+    svg.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      view.x = ox + (e.clientX - sx);
+      view.y = oy + (e.clientY - sy);
+      applyView();
+    });
+
+    svg.addEventListener('pointerup', function (e) {
+      dragging = false;
+      canvas.classList.remove('is-dragging');
+      try { svg.releasePointerCapture(e.pointerId); } catch (err) { /* noop */ }
+    });
+
+    svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var r = svg.getBoundingClientRect();
+      var mx = e.clientX - r.left, my = e.clientY - r.top;
+      var k2 = clamp(view.k * (e.deltaY < 0 ? 1.12 : 1 / 1.12), 0.25, 2.4);
+      view.x = mx - (mx - view.x) * (k2 / view.k);
+      view.y = my - (my - view.y) * (k2 / view.k);
+      view.k = k2;
+      applyView();
+    }, { passive: false });
+  }
+
+  function applyView() {
+    var vp = $('#viewport');
+    if (vp) vp.setAttribute('transform', 'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')');
+  }
+
+  function fitGraph() {
+    var canvas = $('#graph-canvas');
+    if (!canvas || !G.width) return;
+    var r = canvas.getBoundingClientRect();
+    var k = Math.min(r.width / G.width, r.height / G.height) * 0.9;
+    view.k = clamp(k, 0.2, 1.4);
+    view.x = (r.width - G.width * view.k) / 2;
+    view.y = (r.height - G.height * view.k) / 2;
+    applyView();
+  }
+
+  // ------------------------------------------------------------ 屏幕
+
+  function showScreen(name) {
+    $$('.screen').forEach(function (s) {
+      s.classList.toggle('is-active', s.id === 'screen-' + name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // ------------------------------------------------------------ 开始 / 恢复
+
+  function startNew() {
+    clearSave();
+    state = newState();
+    showScreen('read');
+    enterNode(D.meta.start);
+  }
+
+  function resume(saved) {
+    state = saved;
+    showScreen('read');
+    if (state.phase === 'chapter') pageChapter();
+    else if (state.phase === 'choice') pageChoice();
+    else if (state.phase === 'outcome') pageOutcome();
+    else if (state.phase === 'ending') pageEnding();
+    else pageBeat();
+  }
+
+  // ------------------------------------------------------------ 启动
+
+  function boot() {
+    try {
+      bootInner();
+    } catch (err) {
+      var pre = document.createElement('pre');
+      pre.style.cssText = 'padding:32px;color:#e8a0a0;white-space:pre-wrap;font:13px/1.7 monospace';
+      pre.textContent = '启动失败：' + (err && err.message) + '\n\n' + ((err && err.stack) || '');
+      document.body.appendChild(pre);
+      document.title = 'ERR ' + (err && err.message);
+    }
+  }
+
+  function bootInner() {
+    renderHome();
+
+    $('#btn-start').addEventListener('click', startNew);
+    $('#btn-continue').addEventListener('click', function () {
+      var s = loadSave();
+      if (s) resume(s); else startNew();
+    });
+    $('#btn-graph').addEventListener('click', function () { showScreen('graph'); renderGraph(); });
+    $('#btn-endings').addEventListener('click', function () { showScreen('endings'); renderEndings(); });
+
+    $('#btn-home').addEventListener('click', function () { save(); showScreen('home'); renderHome(); });
+    $('#btn-home2').addEventListener('click', function () { showScreen('home'); renderHome(); });
+    $('#btn-home3').addEventListener('click', function () { showScreen('home'); renderHome(); });
+    $('#btn-home4').addEventListener('click', function () { showScreen('read'); if (state) { if (state.phase === 'ending') pageEnding(); else if (state.phase === 'choice') pageChoice(); else if (state.phase === 'outcome') pageOutcome(); else if (state.phase === 'chapter') pageChapter(); else pageBeat(); } });
+    $('#btn-graph3').addEventListener('click', function () { showScreen('graph'); renderGraph(); });
+    $('#btn-fit').addEventListener('click', fitGraph);
+    $('#btn-recap').addEventListener('click', function () { showScreen('recap'); renderRecap(); });
+
+    // 点击页面任意处翻页
+    var stage = $('#stage');
+    stage.addEventListener('click', function (e) {
+      if (e.target.closest('.choice') || e.target.closest('.btn')) return;
+      advance();
+    });
+
+    $('#hint').addEventListener('click', function (e) {
+      e.stopPropagation();
+      advance();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var reading = $('#screen-read').classList.contains('is-active');
+      if (!reading || !state) return;
+
+      if (state.phase === 'choice' && /^[1-4]$/.test(e.key)) {
+        var btns = $$('.choice');
+        var i = parseInt(e.key, 10) - 1;
+        if (btns[i]) { e.preventDefault(); btns[i].click(); }
+        return;
+      }
+
+      if ([' ', 'Enter', 'ArrowDown', 'ArrowRight', 'PageDown'].indexOf(e.key) !== -1) {
+        if (state.phase === 'choice' || state.phase === 'ending') return;
+        e.preventDefault();
+        advance();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (!$('#screen-graph').classList.contains('is-active')) return;
+      var svg = $('#graph'), canvas = $('#graph-canvas');
+      if (!svg || !canvas) return;
+      var r = canvas.getBoundingClientRect();
+      svg.setAttribute('width', r.width);
+      svg.setAttribute('height', r.height);
+    });
+
+    // 深链
+    var hash = (location.hash || '').replace('#', '');
+    if (hash === 'graph') { showScreen('graph'); renderGraph(); }
+    else if (hash === 'endings') { showScreen('endings'); renderEndings(); }
+    else if (hash === 'start') {
+      var sv = loadSave();
+      if (sv) resume(sv); else startNew();
+    } else if (hash === 'beat') {
+      startNew();
+      advance();
+    } else if (hash.indexOf('path=') === 0) {
+      var spec = hash.slice(5);
+      var target = '';
+      if (spec.indexOf('@') !== -1) {
+        var parts = spec.split('@');
+        spec = parts[0];
+        target = parts[1];
+      }
+      var keys = spec.replace(/[^A-D]/g, '').split('');
+      replaying = true;
+      startNew();
+      for (var ki = 0; ki < keys.length; ki++) {
+        var guard = 0;
+        while (state.phase !== 'choice' && state.phase !== 'ending' && guard++ < 60) advance();
+        if (state.phase === 'ending') break;
+        var nodeNow = D.nodes[state.nodeId];
+        var ci = -1;
+        nodeNow.choices.forEach(function (c, i) { if (c.key === keys[ki]) ci = i; });
+        if (ci >= 0) choose(ci);
+      }
+      var guard2 = 0;
+      while (state.phase !== 'choice' && state.phase !== 'ending' && guard2++ < 60) advance();
+      replaying = false;
+      if (target === 'graph') { showScreen('graph'); renderGraph(); }
+      else if (target === 'endings') { showScreen('endings'); renderEndings(); }
+      else if (target === 'recap') { showScreen('recap'); renderRecap(); }
+      else if (state.phase === 'ending') pageEnding();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

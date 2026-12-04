@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李世民：加冕之前 · 分支图谱</title>
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#14171b; --line:#272c33; --ink:#e8e2d6; --dim:#c2b9a8;
+    --muted:#7e7568; --gold:#c2a05a; --red:#a8443a;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;overflow:hidden}
+  #wrap{display:grid;grid-template-columns:1fr 330px;height:100vh}
+  #canvas{position:relative;overflow:hidden;cursor:grab}
+  #canvas.drag{cursor:grabbing}
+  svg{display:block;width:100%;height:100%}
+  #side{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:22px 20px}
+  #side h1{margin:0 0 4px;font-size:16px;font-weight:500;letter-spacing:.12em;
+    font-family:"Songti SC","SimSun",serif}
+  #side .sub{font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:20px}
+  .sec{font-size:11px;color:var(--muted);letter-spacing:.2em;margin:22px 0 10px}
+  .node-box{fill:#14171b;stroke:#333a44;stroke-width:1;rx:3}
+  .node-box.fate{stroke:#6d3a34}
+  .node-box.pivot{stroke:#5a4a2c}
+  .node-label{fill:#e8e2d6;font-size:13.5px;font-family:"Songti SC","SimSun",serif;pointer-events:none}
+  .node-id{fill:#6f6759;font-size:10px;letter-spacing:.1em;pointer-events:none}
+  .node-pt{fill:#8c8272;font-size:10.5px;pointer-events:none}
+  .edge{fill:none;stroke:#333a44;stroke-width:1.1}
+  .edge.fate{stroke:#5c3a34}
+  .edge.cond{stroke-dasharray:4 4}
+  .edge.dim{opacity:.12}
+  .edge.hi{stroke-width:2.2;opacity:1}
+  .end-box{stroke-width:1;fill:#12151a;rx:3}
+  .end-label{font-size:13px;font-family:"Songti SC","SimSun",serif;pointer-events:none}
+  .end-rank{font-size:9.5px;fill:#7e7568;letter-spacing:.14em;pointer-events:none}
+  .ch-band{fill:#ffffff;fill-opacity:.012}
+  .ch-label{fill:#5d5648;font-size:11px;letter-spacing:.28em;
+    font-family:"Songti SC","SimSun",serif}
+  .ch-year{fill:#494335;font-size:10px;letter-spacing:.12em}
+  #hud{position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center}
+  #hud button{appearance:none;background:rgba(20,23,27,.9);border:1px solid var(--line);
+    color:var(--dim);font-size:11.5px;letter-spacing:.1em;padding:6px 12px;border-radius:2px;cursor:pointer}
+  #hud button:hover{border-color:#6d5a34;color:#e0c98d}
+  #hud .tip{font-size:11px;color:var(--muted);letter-spacing:.06em}
+  #legend{position:absolute;right:14px;bottom:14px;background:rgba(20,23,27,.92);
+    border:1px solid var(--line);padding:12px 14px;font-size:11px;color:var(--muted);line-height:1.9}
+  #legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:7px}
+  @media (max-width:860px){
+    #wrap{grid-template-columns:1fr;grid-template-rows:1fr auto}
+    #side{border-left:none;border-top:1px solid var(--line);max-height:42vh;padding:16px}
+    #legend{display:none}
+    #hud{left:10px;top:10px}
+    #hud .tip{display:none}
+  }
+  .swatch{display:inline-block;width:7px;height:7px;border-radius:1px;margin-right:6px}
+  .dt{font-size:11.5px;color:var(--muted);margin:2px 0}
+  .key{display:inline-block;width:18px;height:18px;line-height:17px;text-align:center;
+    border:1px solid var(--line);color:var(--dim);font-size:10.5px;margin-right:8px}
+  .choice-row{padding:8px 0;border-bottom:1px solid #1d2127;font-size:12px;line-height:1.75}
+  .choice-row b{font-weight:500;color:var(--ink)}
+  .arrow{color:#5d5648}
+  .endrow{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid #1d2127;font-size:12px}
+  .rank-badge{font-size:9.5px;border:1px solid;padding:0 4px;line-height:15px}
+  a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="canvas">
+    <svg id="svg"></svg>
+    <div id="hud">
+      <button id="fit">适应窗口</button>
+      <button id="reset">重置</button>
+      <span class="tip">滚轮缩放 · 拖拽平移 · 点击节点看详情</span>
+    </div>
+    <div id="legend">
+      <div><i style="border-color:#333a44"></i>普通分支</div>
+      <div><i style="border-color:#5c3a34;border-top-style:dashed"></i>条件分支</div>
+      <div>
+        <span class="swatch" style="background:#c2a05a"></span>S
+        <span class="swatch" style="background:#8fa9cf"></span>A
+        <span class="swatch" style="background:#7f9c81"></span>B
+        <span class="swatch" style="background:#b08d6a"></span>C
+        <span class="swatch" style="background:#a8443a"></span>D
+      </div>
+    </div>
+  </div>
+  <aside id="side">
+    <h1>李世民：加冕之前</h1>
+    <div class="sub">分支图谱 · 6 章 · 16 节点 · 12 结局</div>
+    <div id="detail"></div>
+    <div class="sec">全部结局</div>
+    <div id="ending-list"></div>
+  </aside>
+</div>
+<script>
+const G = {"nodes":[{"id":"N01","title":"术士","chapter":1,"order":1,"place":"武功别馆","beats":3,"paras":11,"prompt":"你怎么答？","choices":[{"key":"甲","text":"「儿什么都没听见。爹说什么？」","tier":"","effects":{"favor":1,"wit":1},"flags":{},"next":[{"to":"N02","cond":null}]},{"key":"乙","text":"「记住了。往后我要胜过大哥。」","tier":"","effects":{"prestige":1,"rift":1,"favor":-1},"flags":{},"next":[{"to":"N02","cond":null}]},{"key":"丙","text":"「这话要是传出去，会害了全家。」","tier":"","effects":{"wit":1,"favor":1},"flags":{},"next":[{"to":"N02","cond":null}]},{"key":"丁","text":"「术士看错了。爹才是这个家的天。」","tier":"","effects":{"heart":1,"prestige":-1},"flags":{},"next":[{"to":"N02","cond":null}]}]},{"id":"N02","title":"母丧","chapter":1,"order":2,"place":"长安","beats":3,"paras":14,"prompt":"她盯着你，等你答。","choices":[{"key":"甲","text":"「听得懂。我不跟在谁后头。」","tier":"","effects":{"prestige":1,"rift":1,"heart":1},"flags":{},"next":[{"to":"N03","cond":null}]},{"key":"乙","text":"「娘，这话不该说。大哥是长子。」","tier":"","effects":{"favor":1,"heart":1},"flags":{},"next":[{"to":"N03","cond":null}]},{"key":"丙","text":"「儿听不懂。儿只求娘活着。」","tier":"","effects":{"heart":2,"prestige":-1},"flags":{},"next":[{"to":"N03","cond":null}]},{"key":"丁","text":"不说话，只是握着她的手。","tier":"","effects":{"wit":1,"heart":1},"flags":{},"next":[{"to":"N03","cond":null}]}]},{"id":"N03","title":"勤王","chapter":2,"order":3,"place":"河东","beats":3,"paras":10,"prompt":"众人都看着你。","choices":[{"key":"甲","text":"「儿愿领本部骑从，先赴军前。」","tier":"","effects":{"merit":1,"prestige":1,"favor":-1},"flags":{},"next":[{"to":"N04","cond":null}]},{"key":"乙","text":"「大哥说得稳。只是——稳到什么时候？」","tier":"","effects":{"wit":1,"prestige":1},"flags":{},"next":[{"to":"N04","cond":null}]},{"key":"丙","text":"「先遣斥候，摸清雁门城下有多少骑，再定进退。」","tier":"","effects":{"wit":1,"favor":1},"flags":{},"next":[{"to":"N04","cond":null}]},{"key":"丁","text":"不表态，等父亲先定。","tier":"","effects":{"favor":1,"prestige":-1},"flags":{},"next":[{"to":"N04","cond":null}]}]},{"id":"N04","title":"崞县","chapter":2,"order":4,"place":"崞县道上","beats":3,"paras":11,"prompt":"冲，还是不冲？","choices":[{"key":"甲","text":"冲上去，从侧后撞突厥的骑，替前锋营解围。","tier":"fate","effects":{"merit":2,"heart":1,"prestige":1},"flags":{},"next":[{"to":"N05","cond":{"stat":"merit","op":">=","value":1}},{"to":"E10","cond":null}]},{"key":"乙","text":"不动，占住山口，等前锋营自己收拢。","tier":"fate","effects":{"wit":2,"merit":1,"heart":-1},"flags":{},"next":[{"to":"N05","cond":null}]},{"key":"丙","text":"往山上退，把旗子举高，继续做疑兵。","tier":"fate","effects":{"wit":1,"prestige":1},"flags":{},"next":[{"to":"N05","cond":null}]},{"key":"丁","text":"派人回主力报信，自己留三十骑断后。","tier":"fate","effects":{"heart":1,"merit":1,"prestige":1},"flags":{},"next":[{"to":"N05","cond":null}]}]},{"id":"N05","title":"自晦","chapter":3,"order":5,"place":"太原","beats":3,"paras":10,"prompt":"这道诏，怎么回？","choices":[{"key":"甲","text":"「把家谱、往来、田产全都具上，让朝廷看个明白。」","tier":"","effects":{"favor":1,"prestige":1,"wit":-1},"flags":{},"next":[{"to":"N06","cond":null}]},{"key":"乙","text":"「不答。拖。江都自顾不暇，一道诏压不出什么。」","tier":"","effects":{"wit":1,"rift":1},"flags":{},"next":[{"to":"N06","cond":null}]},{"key":"丙","text":"「让爹从此饮酒纳贿，不问兵事，做个不成器的人。」","tier":"","effects":{"wit":2,"favor":1,"prestige":-1},"flags":{},"next":[{"to":"N06","cond":null}]},{"key":"丁","text":"「先不答。爹该先见一见突厥那边来的人。」","tier":"","effects":{"merit":1,"favor":-1,"rift":1},"flags":{"tujue":true},"next":[{"to":"N06","cond":null}]}]},{"id":"N06","title":"起兵","chapter":3,"order":6,"place":"晋阳","beats":3,"paras":10,"prompt":"这一条路，怎么走？","choices":[{"key":"甲","text":"「先动手，杀王威、高君雅，占晋阳宫，举兵。」","tier":"fate","effects":{"prestige":2,"merit":1,"favor":-1,"rift":1},"flags":{},"next":[{"to":"N07","cond":null}]},{"key":"乙","text":"「再等等。等刘武周南下，朝廷就顾不上太原了。」","tier":"fate","effects":{"favor":1,"merit":-1},"flags":{},"next":[{"to":"N07","cond":{"stat":"wit","op":">=","value":4}},{"to":"E11","cond":null}]},{"key":"丙","text":"「爹别动。儿子带兵出城，做防备突厥的样子，把兵权抓到手。」","tier":"fate","effects":{"wit":2,"merit":1,"prestige":1},"flags":{},"next":[{"to":"N07","cond":null}]},{"key":"丁","text":"「劝父亲赴江都，自缚请罪。君臣之分，不能乱。」","tier":"fate","effects":{"favor":1,"prestige":-2},"flags":{},"next":[{"to":"E11","cond":null}]}]},{"id":"N07","title":"霍邑","chapter":3,"order":7,"place":"霍邑城下","beats":3,"paras":10,"prompt":"帐里都看着你。","choices":[{"key":"甲","text":"直说：「挡爹。这兵不能退。」","tier":"fate","effects":{"prestige":2,"favor":-2,"merit":2},"flags":{},"next":[{"to":"N08","cond":null}]},{"key":"乙","text":"不求他改主意，只求三千人断后。","tier":"fate","effects":{"wit":2,"merit":1},"flags":{},"next":[{"to":"N08","cond":null}]},{"key":"丙","text":"先附议，退下来再私下劝。","tier":"fate","effects":{"favor":1,"merit":-1},"flags":{},"next":[{"to":"N08","cond":null}]},{"key":"丁","text":"「爹要退，儿子带自己那部走，不回头。」","tier":"fate","effects":{"prestige":1,"favor":-2,"merit":1,"rift":1},"flags":{},"next":[{"to":"E11","cond":{"stat":"favor","op":"<=","value":2}},{"to":"N08","cond":null}]}]},{"id":"N08","title":"浅水原","chapter":4,"order":8,"place":"陇右 · 高墌","beats":3,"paras":10,"prompt":"你怎么打这一仗？","choices":[{"key":"甲","text":"严令固守，谁也不许出。等他粮尽。","tier":"","effects":{"wit":2,"merit":2,"heart":1},"flags":{},"next":[{"to":"N09","cond":null}]},{"key":"乙","text":"抱病出帐，亲自督阵，正面破他。","tier":"","effects":{"merit":2,"prestige":1,"heart":-1},"flags":{"blood":true},"next":[{"to":"N09","cond":null}]},{"key":"丙","text":"派人绕到敌后，煽动羌人部落，让他自己乱。","tier":"","effects":{"wit":2,"merit":1,"prestige":1,"heart":1},"flags":{},"next":[{"to":"N09","cond":null}]},{"key":"丁","text":"分兵抄他粮道，正面只守不攻。","tier":"","effects":{"merit":1,"wit":1,"heart":1},"flags":{},"next":[{"to":"N09","cond":null}]}]},{"id":"N09","title":"介休","chapter":4,"order":9,"place":"河东 · 柏壁","beats":3,"paras":13,"prompt":"尉迟敬德站在你面前，甲已经脱了。","choices":[{"key":"甲","text":"「疑人不用。他若反，我担着。」当众赐马、赐酒。","tier":"","effects":{"heart":2,"prestige":1},"flags":{"yuchi":true},"next":[{"to":"N10","cond":null}]},{"key":"乙","text":"先分其兵，再授其职。稳一点。","tier":"","effects":{"wit":2,"heart":-1},"flags":{},"next":[{"to":"N10","cond":null}]},{"key":"丙","text":"不受降。强攻介休，斩草除根。","tier":"","effects":{"merit":2,"prestige":1,"heart":-1},"flags":{},"next":[{"to":"N10","cond":null}]},{"key":"丁","text":"放他走。不勉强。","tier":"","effects":{"heart":1,"merit":-1},"flags":{},"next":[{"to":"N10","cond":null}]}]},{"id":"N10","title":"虎牢","chapter":4,"order":10,"place":"洛阳 · 虎牢关","beats":3,"paras":12,"prompt":"三千五百对三十万。怎么打？","choices":[{"key":"甲","text":"冲其中军。他正在议事，就打那一刻。","tier":"","effects":{"merit":3,"prestige":2,"heart":-1},"flags":{"blood":true},"next":[{"to":"N11","cond":null}]},{"key":"乙","text":"先谈。他要一个台阶，就给他一个台阶。","tier":"","effects":{"wit":2,"merit":1,"heart":2},"flags":{"douLive":true},"next":[{"to":"N11","cond":null}]},{"key":"丙","text":"奉诏班师。这一仗，不打了。","tier":"","effects":{"merit":-2,"favor":2,"prestige":-1},"flags":{},"next":[{"to":"N11","cond":null}]},{"key":"丁","text":"不打他，抄他的粮道。饿也把他饿退。","tier":"","effects":{"merit":2,"wit":1,"heart":1},"flags":{"douLive":true},"next":[{"to":"N11","cond":null}]}]},{"id":"N11","title":"归朝","chapter":5,"order":11,"place":"长安","beats":3,"paras":14,"prompt":"功太高了。这一步，怎么退？","choices":[{"key":"甲","text":"交出兵权，退居王府。让父亲放心。","tier":"pivot","effects":{"favor":2,"merit":-1,"rift":-2},"flags":{},"next":[{"to":"E07","cond":{"stat":"merit","op":">=","value":7}},{"to":"N12","cond":null}]},{"key":"乙","text":"拒绝交权。兵是我的，将也是我的。","tier":"pivot","effects":{"prestige":1,"rift":2,"favor":-2},"flags":{},"next":[{"to":"E12","cond":{"stat":"favor","op":"<=","value":2}},{"to":"N12","cond":null}]},{"key":"丙","text":"「好。我去洛阳。」","tier":"pivot","effects":{"prestige":1,"favor":-1,"rift":1},"flags":{},"next":[{"to":"E05","cond":{"stat":"favor","op":">=","value":5}},{"to":"E12","cond":null}]},{"key":"丁","text":"称病不出，暗中结交将领。","tier":"pivot","effects":{"wit":1,"rift":1,"favor":-1},"flags":{},"next":[{"to":"N12","cond":null}]}]},{"id":"N12","title":"酒","chapter":5,"order":12,"place":"东宫","beats":3,"paras":11,"prompt":"这杯酒。","choices":[{"key":"甲","text":"举杯，喝了。","tier":"","effects":{"heart":1,"prestige":-1},"flags":{},"next":[{"to":"N13","cond":null}]},{"key":"乙","text":"举杯，不喝。「大哥，这一杯我记着。酒，我不喝。」","tier":"","effects":{"rift":2,"prestige":1},"flags":{},"next":[{"to":"N13","cond":null}]},{"key":"丙","text":"转手把杯子递给李元吉：「四弟也喝一杯。」","tier":"","effects":{"rift":3,"prestige":1,"heart":-1},"flags":{},"next":[{"to":"N13","cond":null}]},{"key":"丁","text":"起身就走。一句话也不留。","tier":"","effects":{"rift":1},"flags":{},"next":[{"to":"N13","cond":null}]}]},{"id":"N13","title":"昆明池","chapter":5,"order":13,"place":"长安 · 秦王府","beats":3,"paras":14,"prompt":"他们要在昆明池动手。你怎么走？","choices":[{"key":"甲","text":"先发。就在玄武门。","tier":"fate","effects":{"prestige":1,"rift":2,"wit":1},"flags":{},"next":[{"to":"N14","cond":null}]},{"key":"乙","text":"告发。明日面见父皇，把昆明池的事捅出去。","tier":"fate","effects":{"favor":1,"prestige":1,"rift":1},"flags":{},"next":[{"to":"N14","cond":{"stat":"favor","op":">=","value":6}},{"to":"E06","cond":null}]},{"key":"丙","text":"走。连夜出长安，回洛阳。","tier":"fate","effects":{"prestige":-1,"rift":-1},"flags":{},"next":[{"to":"E04","cond":{"stat":"favor","op":">=","value":5}},{"to":"E09","cond":null}]},{"key":"丁","text":"按兵不动。他们未必真敢动手。","tier":"fate","effects":{"wit":-1,"rift":1},"flags":{},"next":[{"to":"E09","cond":{"stat":"rift","op":">=","value":6}},{"to":"N14","cond":null}]}]},{"id":"N14","title":"前夜","chapter":6,"order":14,"place":"长安 · 秦王府","beats":3,"paras":13,"prompt":"怎么让他们进宫？","choices":[{"key":"甲","text":"递假奏，逼他们入宫自辩。","tier":"fate","effects":{"wit":2,"prestige":1},"flags":{},"next":[{"to":"N15","cond":null}]},{"key":"乙","text":"直陈昆明池之谋，请父皇召三人对质。","tier":"fate","effects":{"favor":1,"prestige":1,"rift":1},"flags":{},"next":[{"to":"N15","cond":null}]},{"key":"丙","text":"不等了。今夜就带兵围东宫。","tier":"fate","effects":{"merit":1,"prestige":1,"heart":-2},"flags":{},"next":[{"to":"E08","cond":{"stat":"merit","op":"<=","value":4}},{"to":"N15","cond":null}]},{"key":"丁","text":"什么都别做了。连夜出城，回洛阳。","tier":"fate","effects":{"prestige":-2},"flags":{},"next":[{"to":"E04","cond":{"stat":"favor","op":">=","value":5}},{"to":"E09","cond":null}]}]},{"id":"N15","title":"临湖殿","chapter":6,"order":15,"place":"玄武门内","beats":3,"paras":10,"prompt":"这一箭之后，就没有回头路了。","choices":[{"key":"甲","text":"放箭。射李建成。","tier":"fate","effects":{"prestige":2,"heart":-1,"rift":2},"flags":{},"next":[{"to":"N16","cond":null}]},{"key":"乙","text":"先喊一声「大哥」。","tier":"fate","effects":{"prestige":1,"heart":1,"rift":1},"flags":{},"next":[{"to":"N16","cond":{"stat":"heart","op":">=","value":7}},{"to":"N16","cond":null}]},{"key":"丙","text":"先封门，再动手。","tier":"fate","effects":{"wit":2,"prestige":1},"flags":{},"next":[{"to":"N16","cond":null}]},{"key":"丁","text":"放他们走。今天不动手。","tier":"fate","effects":{"prestige":-2,"heart":1},"flags":{},"next":[{"to":"E04","cond":{"stat":"favor","op":">=","value":5}},{"to":"E09","cond":null}]}]},{"id":"N16","title":"海池","chapter":6,"order":16,"place":"太极宫","beats":3,"paras":22,"prompt":"这座城，现在是你的了。","choices":[{"key":"甲","text":"尽诛诸子，但用东宫旧臣。留魏征。","tier":"fate","effects":{"prestige":2,"heart":1},"flags":{"jian":true},"next":[{"to":"END","cond":null}]},{"key":"乙","text":"只诛首恶，幼者流放。旧臣量才录用。","tier":"fate","effects":{"heart":2,"prestige":-1},"flags":{"jian":true},"next":[{"to":"END","cond":null}]},{"key":"丙","text":"尽诛诸子，旧臣一个不用。","tier":"fate","effects":{"prestige":2,"heart":-2},"flags":{},"next":[{"to":"END","cond":null}]},{"key":"丁","text":"都交给父皇处置。我不碰。","tier":"fate","effects":{"heart":3,"prestige":-2},"flags":{},"next":[{"to":"END","cond":null}]}]}],"edges":[{"from":"N01","key":"甲","text":"「儿什么都没听见。爹说什么？」","tier":"","cond":null,"fallback":false,"to":"N02","toEnd":false,"end":false,"effects":{"favor":1,"wit":1}},{"from":"N01","key":"乙","text":"「记住了。往后我要胜过大哥。」","tier":"","cond":null,"fallback":false,"to":"N02","toEnd":false,"end":false,"effects":{"prestige":1,"rift":1,"favor":-1}},{"from":"N01","key":"丙","text":"「这话要是传出去，会害了全家。」","tier":"","cond":null,"fallback":false,"to":"N02","toEnd":false,"end":false,"effects":{"wit":1,"favor":1}},{"from":"N01","key":"丁","text":"「术士看错了。爹才是这个家的天。」","tier":"","cond":null,"fallback":false,"to":"N02","toEnd":false,"end":false,"effects":{"heart":1,"prestige":-1}},{"from":"N02","key":"甲","text":"「听得懂。我不跟在谁后头。」","tier":"","cond":null,"fallback":false,"to":"N03","toEnd":false,"end":false,"effects":{"prestige":1,"rift":1,"heart":1}},{"from":"N02","key":"乙","text":"「娘，这话不该说。大哥是长子。」","tier":"","cond":null,"fallback":false,"to":"N03","toEnd":false,"end":false,"effects":{"favor":1,"heart":1}},{"from":"N02","key":"丙","text":"「儿听不懂。儿只求娘活着。」","tier":"","cond":null,"fallback":false,"to":"N03","toEnd":false,"end":false,"effects":{"heart":2,"prestige":-1}},{"from":"N02","key":"丁","text":"不说话，只是握着她的手。","tier":"","cond":null,"fallback":false,"to":"N03","toEnd":false,"end":false,"effects":{"wit":1,"heart":1}},{"from":"N03","key":"甲","text":"「儿愿领本部骑从，先赴军前。」","tier":"","cond":null,"fallback":false,"to":"N04","toEnd":false,"end":false,"effects":{"merit":1,"prestige":1,"favor":-1}},{"from":"N03","key":"乙","text":"「大哥说得稳。只是——稳到什么时候？」","tier":"","cond":null,"fallback":false,"to":"N04","toEnd":false,"end":false,"effects":{"wit":1,"prestige":1}},{"from":"N03","key":"丙","text":"「先遣斥候，摸清雁门城下有多少骑，再定进退。」","tier":"","cond":null,"fallback":false,"to":"N04","toEnd":false,"end":false,"effects":{"wit":1,"favor":1}},{"from":"N03","key":"丁","text":"不表态，等父亲先定。","tier":"","cond":null,"fallback":false,"to":"N04","toEnd":false,"end":false,"effects":{"favor":1,"prestige":-1}},{"from":"N04","key":"甲","text":"冲上去，从侧后撞突厥的骑，替前锋营解围。","tier":"fate","cond":{"stat":"merit","op":">=","value":1},"fallback":false,"to":"N05","toEnd":false,"end":false,"effects":{"merit":2,"heart":1,"prestige":1}},{"from":"N04","key":"甲","text":"冲上去，从侧后撞突厥的骑，替前锋营解围。","tier":"fate","cond":null,"fallback":true,"to":"E10","toEnd":true,"end":false,"effects":{"merit":2,"heart":1,"prestige":1}},{"from":"N04","key":"乙","text":"不动，占住山口，等前锋营自己收拢。","tier":"fate","cond":null,"fallback":false,"to":"N05","toEnd":false,"end":false,"effects":{"wit":2,"merit":1,"heart":-1}},{"from":"N04","key":"丙","text":"往山上退，把旗子举高，继续做疑兵。","tier":"fate","cond":null,"fallback":false,"to":"N05","toEnd":false,"end":false,"effects":{"wit":1,"prestige":1}},{"from":"N04","key":"丁","text":"派人回主力报信，自己留三十骑断后。","tier":"fate","cond":null,"fallback":false,"to":"N05","toEnd":false,"end":false,"effects":{"heart":1,"merit":1,"prestige":1}},{"from":"N05","key":"甲","text":"「把家谱、往来、田产全都具上，让朝廷看个明白。」","tier":"","cond":null,"fallback":false,"to":"N06","toEnd":false,"end":false,"effects":{"favor":1,"prestige":1,"wit":-1}},{"from":"N05","key":"乙","text":"「不答。拖。江都自顾不暇，一道诏压不出什么。」","tier":"","cond":null,"fallback":false,"to":"N06","toEnd":false,"end":false,"effects":{"wit":1,"rift":1}},{"from":"N05","key":"丙","text":"「让爹从此饮酒纳贿，不问兵事，做个不成器的人。」","tier":"","cond":null,"fallback":false,"to":"N06","toEnd":false,"end":false,"effects":{"wit":2,"favor":1,"prestige":-1}},{"from":"N05","key":"丁","text":"「先不答。爹该先见一见突厥那边来的人。」","tier":"","cond":null,"fallback":false,"to":"N06","toEnd":false,"end":false,"effects":{"merit":1,"favor":-1,"rift":1}},{"from":"N06","key":"甲","text":"「先动手，杀王威、高君雅，占晋阳宫，举兵。」","tier":"fate","cond":null,"fallback":false,"to":"N07","toEnd":false,"end":false,"effects":{"prestige":2,"merit":1,"favor":-1,"rift":1}},{"from":"N06","key":"乙","text":"「再等等。等刘武周南下，朝廷就顾不上太原了。」","tier":"fate","cond":{"stat":"wit","op":">=","value":4},"fallback":false,"to":"N07","toEnd":false,"end":false,"effects":{"favor":1,"merit":-1}},{"from":"N06","key":"乙","text":"「再等等。等刘武周南下，朝廷就顾不上太原了。」","tier":"fate","cond":null,"fallback":true,"to":"E11","toEnd":true,"end":false,"effects":{"favor":1,"merit":-1}},{"from":"N06","key":"丙","text":"「爹别动。儿子带兵出城，做防备突厥的样子，把兵权抓到手。」","tier":"fate","cond":null,"fallback":false,"to":"N07","toEnd":false,"end":false,"effects":{"wit":2,"merit":1,"prestige":1}},{"from":"N06","key":"丁","text":"「劝父亲赴江都，自缚请罪。君臣之分，不能乱。」","tier":"fate","cond":null,"fallback":false,"to":"E11","toEnd":true,"end":false,"effects":{"favor":1,"prestige":-2}},{"from":"N07","key":"甲","text":"直说：「挡爹。这兵不能退。」","tier":"fate","cond":null,"fallback":false,"to":"N08","toEnd":false,"end":false,"effects":{"prestige":2,"favor":-2,"merit":2}},{"from":"N07","key":"乙","text":"不求他改主意，只求三千人断后。","tier":"fate","cond":null,"fallback":false,"to":"N08","toEnd":false,"end":false,"effects":{"wit":2,"merit":1}},{"from":"N07","key":"丙","text":"先附议，退下来再私下劝。","tier":"fate","cond":null,"fallback":false,"to":"N08","toEnd":false,"end":false,"effects":{"favor":1,"merit":-1}},{"from":"N07","key":"丁","text":"「爹要退，儿子带自己那部走，不回头。」","tier":"fate","cond":{"stat":"favor","op":"<=","value":2},"fallback":false,"to":"E11","toEnd":true,"end":false,"effects":{"prestige":1,"favor":-2,"merit":1,"rift":1}},{"from":"N07","key":"丁","text":"「爹要退，儿子带自己那部走，不回头。」","tier":"fate","cond":null,"fallback":true,"to":"N08","toEnd":false,"end":false,"effects":{"prestige":1,"favor":-2,"merit":1,"rift":1}},{"from":"N08","key":"甲","text":"严令固守，谁也不许出。等他粮尽。","tier":"","cond":null,"fallback":false,"to":"N09","toEnd":false,"end":false,"effects":{"wit":2,"merit":2,"heart":1}},{"from":"N08","key":"乙","text":"抱病出帐，亲自督阵，正面破他。","tier":"","cond":null,"fallback":false,"to":"N09","toEnd":false,"end":false,"effects":{"merit":2,"prestige":1,"heart":-1}},{"from":"N08","key":"丙","text":"派人绕到敌后，煽动羌人部落，让他自己乱。","tier":"","cond":null,"fallback":false,"to":"N09","toEnd":false,"end":false,"effects":{"wit":2,"merit":1,"prestige":1,"heart":1}},{"from":"N08","key":"丁","text":"分兵抄他粮道，正面只守不攻。","tier":"","cond":null,"fallback":false,"to":"N09","toEnd":false,"end":false,"effects":{"merit":1,"wit":1,"heart":1}},{"from":"N09","key":"甲","text":"「疑人不用。他若反，我担着。」当众赐马、赐酒。","tier":"","cond":null,"fallback":false,"to":"N10","toEnd":false,"end":false,"effects":{"heart":2,"prestige":1}},{"from":"N09","key":"乙","text":"先分其兵，再授其职。稳一点。","tier":"","cond":null,"fallback":false,"to":"N10","toEnd":false,"end":false,"effects":{"wit":2,"heart":-1}},{"from":"N09","key":"丙","text":"不受降。强攻介休，斩草除根。","tier":"","cond":null,"fallback":false,"to":"N10","toEnd":false,"end":false,"effects":{"merit":2,"prestige":1,"heart":-1}},{"from":"N09","key":"丁","text":"放他走。不勉强。","tier":"","cond":null,"fallback":false,"to":"N10","toEnd":false,"end":false,"effects":{"heart":1,"merit":-1}},{"from":"N10","key":"甲","text":"冲其中军。他正在议事，就打那一刻。","tier":"","cond":null,"fallback":false,"to":"N11","toEnd":false,"end":false,"effects":{"merit":3,"prestige":2,"heart":-1}},{"from":"N10","key":"乙","text":"先谈。他要一个台阶，就给他一个台阶。","tier":"","cond":null,"fallback":false,"to":"N11","toEnd":false,"end":false,"effects":{"wit":2,"merit":1,"heart":2}},{"from":"N10","key":"丙","text":"奉诏班师。这一仗，不打了。","tier":"","cond":null,"fallback":false,"to":"N11","toEnd":false,"end":false,"effects":{"merit":-2,"favor":2,"prestige":-1}},{"from":"N10","key":"丁","text":"不打他，抄他的粮道。饿也把他饿退。","tier":"","cond":null,"fallback":false,"to":"N11","toEnd":false,"end":false,"effects":{"merit":2,"wit":1,"heart":1}},{"from":"N11","key":"甲","text":"交出兵权，退居王府。让父亲放心。","tier":"pivot","cond":{"stat":"merit","op":">=","value":7},"fallback":false,"to":"E07","toEnd":true,"end":false,"effects":{"favor":2,"merit":-1,"rift":-2}},{"from":"N11","key":"甲","text":"交出兵权，退居王府。让父亲放心。","tier":"pivot","cond":null,"fallback":true,"to":"N12","toEnd":false,"end":false,"effects":{"favor":2,"merit":-1,"rift":-2}},{"from":"N11","key":"乙","text":"拒绝交权。兵是我的，将也是我的。","tier":"pivot","cond":{"stat":"favor","op":"<=","value":2},"fallback":false,"to":"E12","toEnd":true,"end":false,"effects":{"prestige":1,"rift":2,"favor":-2}},{"from":"N11","key":"乙","text":"拒绝交权。兵是我的，将也是我的。","tier":"pivot","cond":null,"fallback":true,"to":"N12","toEnd":false,"end":false,"effects":{"prestige":1,"rift":2,"favor":-2}},{"from":"N11","key":"丙","text":"「好。我去洛阳。」","tier":"pivot","cond":{"stat":"favor","op":">=","value":5},"fallback":false,"to":"E05","toEnd":true,"end":false,"effects":{"prestige":1,"favor":-1,"rift":1}},{"from":"N11","key":"丙","text":"「好。我去洛阳。」","tier":"pivot","cond":null,"fallback":true,"to":"E12","toEnd":true,"end":false,"effects":{"prestige":1,"favor":-1,"rift":1}},{"from":"N11","key":"丁","text":"称病不出，暗中结交将领。","tier":"pivot","cond":null,"fallback":false,"to":"N12","toEnd":false,"end":false,"effects":{"wit":1,"rift":1,"favor":-1}},{"from":"N12","key":"甲","text":"举杯，喝了。","tier":"","cond":null,"fallback":false,"to":"N13","toEnd":false,"end":false,"effects":{"heart":1,"prestige":-1}},{"from":"N12","key":"乙","text":"举杯，不喝。「大哥，这一杯我记着。酒，我不喝。」","tier":"","cond":null,"fallback":false,"to":"N13","toEnd":false,"end":false,"effects":{"rift":2,"prestige":1}},{"from":"N12","key":"丙","text":"转手把杯子递给李元吉：「四弟也喝一杯。」","tier":"","cond":null,"fallback":false,"to":"N13","toEnd":false,"end":false,"effects":{"rift":3,"prestige":1,"heart":-1}},{"from":"N12","key":"丁","text":"起身就走。一句话也不留。","tier":"","cond":null,"fallback":false,"to":"N13","toEnd":false,"end":false,"effects":{"rift":1}},{"from":"N13","key":"甲","text":"先发。就在玄武门。","tier":"fate","cond":null,"fallback":false,"to":"N14","toEnd":false,"end":false,"effects":{"prestige":1,"rift":2,"wit":1}},{"from":"N13","key":"乙","text":"告发。明日面见父皇，把昆明池的事捅出去。","tier":"fate","cond":{"stat":"favor","op":">=","value":6},"fallback":false,"to":"N14","toEnd":false,"end":false,"effects":{"favor":1,"prestige":1,"rift":1}},{"from":"N13","key":"乙","text":"告发。明日面见父皇，把昆明池的事捅出去。","tier":"fate","cond":null,"fallback":true,"to":"E06","toEnd":true,"end":false,"effects":{"favor":1,"prestige":1,"rift":1}},{"from":"N13","key":"丙","text":"走。连夜出长安，回洛阳。","tier":"fate","cond":{"stat":"favor","op":">=","value":5},"fallback":false,"to":"E04","toEnd":true,"end":false,"effects":{"prestige":-1,"rift":-1}},{"from":"N13","key":"丙","text":"走。连夜出长安，回洛阳。","tier":"fate","cond":null,"fallback":true,"to":"E09","toEnd":true,"end":false,"effects":{"prestige":-1,"rift":-1}},{"from":"N13","key":"丁","text":"按兵不动。他们未必真敢动手。","tier":"fate","cond":{"stat":"rift","op":">=","value":6},"fallback":false,"to":"E09","toEnd":true,"end":false,"effects":{"wit":-1,"rift":1}},{"from":"N13","key":"丁","text":"按兵不动。他们未必真敢动手。","tier":"fate","cond":null,"fallback":true,"to":"N14","toEnd":false,"end":false,"effects":{"wit":-1,"rift":1}},{"from":"N14","key":"甲","text":"递假奏，逼他们入宫自辩。","tier":"fate","cond":null,"fallback":false,"to":"N15","toEnd":false,"end":false,"effects":{"wit":2,"prestige":1}},{"from":"N14","key":"乙","text":"直陈昆明池之谋，请父皇召三人对质。","tier":"fate","cond":null,"fallback":false,"to":"N15","toEnd":false,"end":false,"effects":{"favor":1,"prestige":1,"rift":1}},{"from":"N14","key":"丙","text":"不等了。今夜就带兵围东宫。","tier":"fate","cond":{"stat":"merit","op":"<=","value":4},"fallback":false,"to":"E08","toEnd":true,"end":false,"effects":{"merit":1,"prestige":1,"heart":-2}},{"from":"N14","key":"丙","text":"不等了。今夜就带兵围东宫。","tier":"fate","cond":null,"fallback":true,"to":"N15","toEnd":false,"end":false,"effects":{"merit":1,"prestige":1,"heart":-2}},{"from":"N14","key":"丁","text":"什么都别做了。连夜出城，回洛阳。","tier":"fate","cond":{"stat":"favor","op":">=","value":5},"fallback":false,"to":"E04","toEnd":true,"end":false,"effects":{"prestige":-2}},{"from":"N14","key":"丁","text":"什么都别做了。连夜出城，回洛阳。","tier":"fate","cond":null,"fallback":true,"to":"E09","toEnd":true,"end":false,"effects":{"prestige":-2}},{"from":"N15","key":"甲","text":"放箭。射李建成。","tier":"fate","cond":null,"fallback":false,"to":"N16","toEnd":false,"end":false,"effects":{"prestige":2,"heart":-1,"rift":2}},{"from":"N15","key":"乙","text":"先喊一声「大哥」。","tier":"fate","cond":{"stat":"heart","op":">=","value":7},"fallback":false,"to":"N16","toEnd":false,"end":false,"effects":{"prestige":1,"heart":1,"rift":1}},{"from":"N15","key":"乙","text":"先喊一声「大哥」。","tier":"fate","cond":null,"fallback":true,"to":"N16","toEnd":false,"end":false,"effects":{"prestige":1,"heart":1,"rift":1}},{"from":"N15","key":"丙","text":"先封门，再动手。","tier":"fate","cond":null,"fallback":false,"to":"N16","toEnd":false,"end":false,"effects":{"wit":2,"prestige":1}},{"from":"N15","key":"丁","text":"放他们走。今天不动手。","tier":"fate","cond":{"stat":"favor","op":">=","value":5},"fallback":false,"to":"E04","toEnd":true,"end":false,"effects":{"prestige":-2,"heart":1}},{"from":"N15","key":"丁","text":"放他们走。今天不动手。","tier":"fate","cond":null,"fallback":true,"to":"E09","toEnd":true,"end":false,"effects":{"prestige":-2,"heart":1}},{"from":"N16","key":"甲","text":"尽诛诸子，但用东宫旧臣。留魏征。","tier":"fate","cond":null,"fallback":false,"to":"END","toEnd":false,"end":true,"effects":{"prestige":2,"heart":1}},{"from":"N16","key":"乙","text":"只诛首恶，幼者流放。旧臣量才录用。","tier":"fate","cond":null,"fallback":false,"to":"END","toEnd":false,"end":true,"effects":{"heart":2,"prestige":-1}},{"from":"N16","key":"丙","text":"尽诛诸子，旧臣一个不用。","tier":"fate","cond":null,"fallback":false,"to":"END","toEnd":false,"end":true,"effects":{"prestige":2,"heart":-2}},{"from":"N16","key":"丁","text":"都交给父皇处置。我不碰。","tier":"fate","cond":null,"fallback":false,"to":"END","toEnd":false,"end":true,"effects":{"heart":3,"prestige":-2}}],"endings":[{"id":"E01","title":"贞观","rank":"S","kind":"皇帝","hint":"玄武门之后，人心未散，且用了东宫旧人。"},{"id":"E02","title":"天可汗","rank":"A","kind":"皇帝","hint":"得了天下，但人心未附。"},{"id":"E03","title":"血冠","rank":"A","kind":"皇帝","hint":"得位，但人心尽失。"},{"id":"E04","title":"善终的秦王","rank":"B","kind":"藩王","hint":"没有走进玄武门，带着兵去了封地。"},{"id":"E05","title":"洛阳天子","rank":"B","kind":"半壁之君","hint":"分陕而治，去了洛阳。"},{"id":"E06","title":"废为庶人","rank":"C","kind":"幽禁","hint":"告发失败，父亲不再信你。"},{"id":"E07","title":"功高不赏","rank":"C","kind":"闲废","hint":"交出兵权，且军功太高。"},{"id":"E08","title":"玄武门之败","rank":"D","kind":"身死","hint":"动手太早，手里的牌不够。"},{"id":"E09","title":"东宫之刃","rank":"D","kind":"身死","hint":"没有先发，被人先动了手。"},{"id":"E10","title":"雁门不归","rank":"D","kind":"身死","hint":"十六岁，三十骑，冲进了数万骑。"},{"id":"E11","title":"晋阳之败","rank":"D","kind":"身死","hint":"起兵这一步，走错了。"},{"id":"E12","title":"囚徒","rank":"D","kind":"幽禁","hint":"兵权被夺，困在府里。"}],"chapters":[{"n":1,"title":"少年","year":"598 — 614","place":"武功 · 长安","epigraph":"他生下来的时候，这个家已经有太子了。"},{"n":2,"title":"雁门","year":"615","place":"河东 · 崞县","epigraph":"十六岁，他第一次看见十万人的阵。"},{"n":3,"title":"晋阳","year":"616 — 617","place":"太原 · 霍邑","epigraph":"父亲还在犹豫的时候，刀已经架在脖子上了。"},{"n":4,"title":"秦王","year":"618 — 621","place":"陇右 · 河东 · 洛阳","epigraph":"天下是他打下来的。打出天下的人，往往没有好下场。"},{"n":5,"title":"东宫","year":"621 — 626","place":"长安","epigraph":"同一个父亲，同一座城，两个人都在等对方先死。"},{"n":6,"title":"玄武门","year":"626 年 六月","place":"长安 · 太极宫","epigraph":"六月初四的早上，玄武门的门闩落下去，只响了一声。"}],"stats":{"prestige":{"name":"威望","desc":"朝野眼里的分量","initial":2},"merit":{"name":"军功","desc":"战场上挣来的资本","initial":0},"heart":{"name":"人心","desc":"有多少人愿意为你死","initial":3},"wit":{"name":"谋略","desc":"看局、布局、识人","initial":3},"favor":{"name":"父宠","desc":"李渊对你的信任","initial":4},"rift":{"name":"嫌隙","desc":"与东宫的裂痕。越高，越近刀兵","initial":1}},"meta":{"title":"李世民：加冕之前","subtitle":"六章 · 十六个抉择 · 十二种结局","version":"1.0","start":"N01","chapterCount":6,"notice":"历史推演，不是历史教科书。主干依史，分支为虚构。","flagLabels":{"yuchi":"尉迟归心","blood":"杀降","douLive":"夏王未死","jian":"纳谏之名","tujue":"暗通突厥"}},"rankColor":{"S":"#c2a05a","A":"#8fa9cf","B":"#7f9c81","C":"#b08d6a","D":"#a8443a"},"layout":{"nodePos":{"N01":{"x":90,"y":80,"w":236,"h":66},"N02":{"x":90,"y":188,"w":236,"h":66},"N03":{"x":440,"y":296,"w":236,"h":66},"N04":{"x":440,"y":404,"w":236,"h":66},"N05":{"x":790,"y":512,"w":236,"h":66},"N06":{"x":790,"y":620,"w":236,"h":66},"N07":{"x":790,"y":728,"w":236,"h":66},"N08":{"x":1140,"y":836,"w":236,"h":66},"N09":{"x":1140,"y":944,"w":236,"h":66},"N10":{"x":1140,"y":1052,"w":236,"h":66},"N11":{"x":1490,"y":1160,"w":236,"h":66},"N12":{"x":1490,"y":1268,"w":236,"h":66},"N13":{"x":1490,"y":1376,"w":236,"h":66},"N14":{"x":1840,"y":1484,"w":236,"h":66},"N15":{"x":1840,"y":1592,"w":236,"h":66},"N16":{"x":1840,"y":1700,"w":236,"h":66}},"endPos":{"E01":{"x":2190,"y":80,"w":210,"h":60},"E02":{"x":2190,"y":154,"w":210,"h":60},"E03":{"x":2190,"y":228,"w":210,"h":60},"E04":{"x":2190,"y":302,"w":210,"h":60},"E05":{"x":2190,"y":376,"w":210,"h":60},"E06":{"x":2190,"y":450,"w":210,"h":60},"E07":{"x":2190,"y":524,"w":210,"h":60},"E08":{"x":2190,"y":598,"w":210,"h":60},"E09":{"x":2190,"y":672,"w":210,"h":60},"E10":{"x":2190,"y":746,"w":210,"h":60},"E11":{"x":2190,"y":820,"w":210,"h":60},"E12":{"x":2190,"y":894,"w":210,"h":60}},"W":2440,"H":1848,"NODE_W":236,"NODE_H":66}};
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('svg');
+const view = { x: 0, y: 0, k: 1 };
+let gRoot, gEdges, gNodes, gEnds, gBands;
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function build() {
+  svg.setAttribute('viewBox', '0 0 ' + G.layout.W + ' ' + G.layout.H);
+  gRoot = el('g', { id: 'root' }, svg);
+  gBands = el('g', {}, gRoot);
+  gEdges = el('g', {}, gRoot);
+  gNodes = el('g', {}, gRoot);
+  gEnds = el('g', {}, gRoot);
+
+  // 章节底纹
+  G.chapters.forEach(ch => {
+    const x = 90 + (ch.n - 1) * 350 - 26;
+    const w = 350 - 30;
+    el('rect', { x, y: 0, width: w, height: G.layout.H, class: 'ch-band' }, gBands);
+    el('text', { x: x + 14, y: 34, class: 'ch-label' }, gBands).textContent = '第' + ch.n + '章 ' + ch.title;
+    el('text', { x: x + 14, y: 52, class: 'ch-year' }, gBands).textContent = ch.year;
+  });
+
+  // 节点
+  G.nodes.forEach(n => {
+    const p = G.layout.nodePos[n.id];
+    const g = el('g', { 'data-node': n.id, style: 'cursor:pointer' }, gNodes);
+    const hasFate = n.tier === 'fate';
+    const hasPivot = n.tier === 'pivot';
+    el('rect', {
+      x: p.x, y: p.y, width: p.w, height: p.h,
+      class: 'node-box' + (hasFate ? ' fate' : hasPivot ? ' pivot' : '')
+    }, g);
+    el('text', { x: p.x + 14, y: p.y + 26, class: 'node-id' }, g).textContent = n.id;
+    el('text', { x: p.x + 14, y: p.y + 46, class: 'node-label' }, g).textContent = n.title;
+    el('text', { x: p.x + p.w - 14, y: p.y + 26, class: 'node-id', 'text-anchor': 'end' }, g)
+      .textContent = (hasFate ? '命途' : hasPivot ? '抉择' : '') + ' · ' + n.choices.length + '项';
+    el('text', { x: p.x + p.w - 14, y: p.y + 46, class: 'node-pt', 'text-anchor': 'end' }, g)
+      .textContent = n.place;
+    g.addEventListener('click', ev => { ev.stopPropagation(); detail(n.id); });
+  });
+
+  // 结局
+  G.endings.forEach((e, i) => {
+    const p = G.layout.endPos[e.id];
+    const c = G.rankColor[e.rank] || '#7e7568';
+    const g = el('g', { 'data-end': e.id }, gEnds);
+    el('rect', { x: p.x, y: p.y, width: p.w, height: p.h, class: 'end-box', stroke: c }, g);
+    el('text', { x: p.x + 12, y: p.y + 24, class: 'end-rank' }, g).textContent = e.id + ' · ' + e.rank;
+    el('text', { x: p.x + 12, y: p.y + 44, class: 'end-label', fill: c }, g).textContent = e.title;
+    g.addEventListener('click', () => showEnding(e.id));
+  });
+
+  // 边
+  G.edges.forEach((ed, i) => {
+    const s = G.layout.nodePos[ed.from];
+    const t = ed.toEnd ? G.layout.endPos[ed.to] : (G.layout.nodePos[ed.to] || null);
+    if (!t) return;
+    let d, sx, sy, tx, ty;
+    if (!ed.toEnd && t.x === s.x) {
+      sx = s.x + s.w / 2; sy = s.y + s.h;
+      tx = t.x + t.w / 2; ty = t.y;
+      d = 'M' + sx + ',' + sy + ' C' + sx + ',' + (sy + 30) + ' ' + tx + ',' + (ty - 30) + ' ' + tx + ',' + ty;
+    } else {
+      sx = s.x + s.w; sy = s.y + s.h / 2;
+      tx = t.x; ty = t.y + t.h / 2;
+      const mx = (sx + tx) / 2;
+      d = 'M' + sx + ',' + sy + ' C' + mx + ',' + sy + ' ' + mx + ',' + ty + ' ' + tx + ',' + ty;
+    }
+    let cls = 'edge';
+    if (ed.cond) cls += ' cond';
+    if (ed.tier === 'fate') cls += ' fate';
+    const p = el('path', { d, class: cls, 'data-from': ed.from, 'data-to': ed.to || '' }, gEdges);
+    if (ed.toEnd) {
+      p.setAttribute('stroke', G.rankColor[G.endings.find(x => x.id === ed.to).rank] || '#333a44');
+      p.setAttribute('opacity', '0.18');
+    } else {
+      p.setAttribute('opacity', '0.55');
+    }
+  });
+
+  detail(G.nodes[0].id);
+}
+
+function clearHi() {
+  document.querySelectorAll('.edge').forEach(p => { p.classList.remove('hi', 'dim'); });
+}
+function highlight(id) {
+  clearHi();
+  document.querySelectorAll('.edge').forEach(p => {
+    if (p.getAttribute('data-from') === id) p.classList.add('hi');
+    else p.classList.add('dim');
+  });
+}
+
+function detail(id) {
+  const n = G.nodes.find(x => x.id === id);
+  if (!n) return;
+  highlight(id);
+  const rows = n.choices.map(c => {
+    const eff = Object.keys(c.effects).map(k => G.stats[k].name + (c.effects[k] > 0 ? '+' : '−') + Math.abs(c.effects[k])).join('、') || '—';
+    const dest = c.next.map(x => x.to === 'END' ? '结局判定' : (G.endings.find(e => e.id === x.to) ? '结局 ' + x.to : x.to)).join(' / ');
+    return '<div class="choice-row"><span class="key">' + c.key + '</span><b>' + c.text + '</b>' +
+      '<div class="dt">' + (n.tier === 'fate' ? '命途' : n.tier === 'pivot' ? '抉择' : '处置') +
+      '　' + eff + '</div>' +
+      '<div class="dt"><span class="arrow">→</span> ' + dest + '</div></div>';
+  }).join('');
+  document.getElementById('detail').innerHTML =
+    '<div style="font-family:\'Songti SC\',serif;font-size:20px;letter-spacing:.08em;margin-bottom:6px">' + n.title + '</div>' +
+    '<div class="dt">' + n.id + ' · 第' + n.chapter + '章 · ' + n.place + '</div>' +
+    '<div class="dt">' + n.beats + ' 幕 · ' + n.paras + ' 段</div>' +
+    '<div style="margin:14px 0 8px;font-size:12.5px;color:#c2b9a8;font-family:\'Songti SC\',serif">' + n.prompt + '</div>' +
+    rows;
+}
+
+function showEnding(id) {
+  const e = G.endings.find(x => x.id === id);
+  if (!e) return;
+  document.getElementById('detail').innerHTML =
+    '<div style="font-family:\'Songti SC\',serif;font-size:20px;color:' + G.rankColor[e.rank] +
+    ';letter-spacing:.08em;margin-bottom:6px">' + e.title + '</div>' +
+    '<div class="dt">' + e.id + ' · ' + e.rank + ' · ' + e.kind + '</div>' +
+    '<div style="margin-top:14px;font-size:12.5px;line-height:2;color:#a9a094">' + e.hint + '</div>';
+}
+
+function endingList() {
+  document.getElementById('ending-list').innerHTML = G.endings.map(e =>
+    '<div class="endrow"><span class="rank-badge" style="color:' + G.rankColor[e.rank] +
+    ';border-color:' + G.rankColor[e.rank] + '">' + e.id + '</span>' +
+    '<span style="color:' + G.rankColor[e.rank] + '">' + e.title + '</span>' +
+    '<span style="margin-left:auto;color:#5d5648;font-size:10px">' + e.rank + '</span></div>'
+  ).join('');
+}
+
+/* 平移缩放 */
+let dragging = false, lx = 0, ly = 0;
+const canvas = document.getElementById('canvas');
+canvas.addEventListener('mousedown', e => {
+  if (e.target.closest('[data-node]') || e.target.closest('[data-end]')) return;
+  dragging = true; lx = e.clientX; ly = e.clientY; canvas.classList.add('drag');
+});
+window.addEventListener('mouseup', () => { dragging = false; canvas.classList.remove('drag'); });
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  view.x += e.clientX - lx; view.y += e.clientY - ly;
+  lx = e.clientX; ly = e.clientY; apply();
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = svg.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const k2 = Math.max(0.25, Math.min(2.6, view.k * (e.deltaY < 0 ? 1.1 : 1 / 1.1)));
+  view.x = mx - (mx - view.x) * (k2 / view.k);
+  view.y = my - (my - view.y) * (k2 / view.k);
+  view.k = k2; apply();
+}, { passive: false });
+
+function apply() {
+  gRoot.setAttribute('transform',
+    'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')');
+}
+
+function fit() {
+  const r = canvas.getBoundingClientRect();
+  const k = Math.min(r.width / G.layout.W, r.height / G.layout.H) * 0.95;
+  view.k = k;
+  view.x = (r.width - G.layout.W * k) / 2;
+  view.y = (r.height - G.layout.H * k) / 2;
+  apply();
+}
+
+document.getElementById('fit').addEventListener('click', fit);
+document.getElementById('reset').addEventListener('click', () => { view.x = 0; view.y = 0; view.k = 1; apply(); fit(); });
+
+build();
+endingList();
+if (window.innerWidth < 860) { fit(); }
+else { view.k = 0.62; view.x = 18; view.y = 6; apply(); }
+
+let lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; fit(); }
+});
+</script>
+</body>
+</html>

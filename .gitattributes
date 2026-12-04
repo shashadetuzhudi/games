@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.xlsx binary
+*.docx binary
+
+# 构建产物：不参与 GitHub 语言统计，diff 默认折叠
+li-shimin/dist/*.html linguist-generated=true
+catherine/dist/*.html linguist-generated=true

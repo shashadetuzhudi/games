@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叶卡捷琳娜：加冕之前</title>
+<meta name="description" content="八章，十二个抉择，十二种结局。一个关于叶卡捷琳娜二世上位之前的历史推演故事。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="screen is-active" id="screen-home">
+    <div class="hero">
+      <h1 class="hero-title">叶卡捷琳娜</h1>
+      <p class="hero-sub">加冕之前</p>
+      <div class="hero-rule"></div>
+      <p class="hero-pitch">
+        1744 年，一个十四岁的德国公主被带到俄国。<br>
+        她没有钱，没有兵，没有靠山。<br>
+        八章之后，她将坐在那把椅子上。
+      </p>
+      <div class="hero-actions">
+        <button class="btn primary" id="btn-continue" hidden>继续上回</button>
+        <button class="btn primary" id="btn-start">开始游戏</button>
+        <div class="hero-row">
+          <button class="btn" id="btn-graph">分支图谱</button>
+          <button class="btn" id="btn-endings">结局图鉴</button>
+        </div>
+      </div>
+      <p class="hero-foot" id="hero-foot"></p>
+    </div>
+  </section>
+
+  <!-- ==================== 阅读 ==================== -->
+  <section class="screen" id="screen-read">
+    <header class="readbar">
+      <button class="link" id="btn-home">← 返回</button>
+      <div class="readbar-mid">
+        <span id="chapter-label">第一章</span>
+        <div class="pbar"><i id="pbar-fill"></i></div>
+      </div>
+      <button class="link" id="btn-recap">回顾</button>
+    </header>
+
+    <main class="stage" id="stage">
+      <div class="page" id="page"></div>
+    </main>
+
+    <div class="hint" id="hint" title="继续">
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+        <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== 回顾 ==================== -->
+  <section class="screen" id="screen-recap">
+    <header class="readbar">
+      <button class="link" id="btn-home4">← 返回</button>
+      <div class="readbar-mid"><span>回顾</span></div>
+      <div class="readbar-right"><span class="muted" id="recap-sub"></span></div>
+    </header>
+    <div class="recap-wrap">
+      <section class="recap-block">
+        <h2 class="recap-title">当前局势</h2>
+        <div class="stats" id="recap-stats"></div>
+        <div class="flags" id="recap-flags"></div>
+      </section>
+      <section class="recap-block">
+        <h2 class="recap-title">抉择回顾</h2>
+        <div id="recap-list" class="recap-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== 图谱 ==================== -->
+  <section class="screen" id="screen-graph">
+    <header class="readbar">
+      <button class="link" id="btn-home2">← 返回</button>
+      <div class="readbar-mid"><span>分支图谱</span></div>
+      <div class="readbar-right"><button class="link" id="btn-fit">适应</button></div>
+    </header>
+    <div class="graph-wrap">
+      <div class="graph-canvas" id="graph-canvas">
+        <svg id="graph" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="graph-hint">只显示你走到过的部分 · 拖拽平移 · 滚轮缩放</div>
+      </div>
+      <aside class="graph-side" id="graph-side"></aside>
+    </div>
+  </section>
+
+  <!-- ==================== 结局 ==================== -->
+  <section class="screen" id="screen-endings">
+    <header class="readbar">
+      <button class="link" id="btn-home3">← 返回</button>
+      <div class="readbar-mid"><span id="ending-counter">结局图鉴</span></div>
+      <button class="link" id="btn-graph3">图谱</button>
+    </header>
+    <div class="endings-wrap">
+      <div class="ending-grid" id="ending-grid"></div>
+      <p class="ending-empty" id="ending-empty" hidden>还没有解锁任何结局。<br>去把故事走完一遍吧。</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="../data/story.js"></script>
+<script src="../data/stats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
